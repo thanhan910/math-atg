@@ -1,0 +1,5 @@
+node_modules/
+reader.html
+*.log
+test-reader.html
+site/

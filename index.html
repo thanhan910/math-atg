@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Arithmetic tensor geometry</title>
+<link rel="icon" href="data:,">
+<!-- styles -->
+<!-- vendor -->
+</head>
+<body>
+<div id="shade"></div>
+<aside id="rail">
+  <header><div class="brand"><svg viewBox="0 0 30 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M15 2 28 9.5v13L15 30 2 22.5v-13Z M2 9.5l13 7.4 13-7.4M15 17v13 M8.5 5.75l13 7.5v13M8.5 26.25v-13l13-7.5"/></svg><span data-t="Lectures">Lectures</span></div><button data-action="toggle" data-icon="panel" title="Toggle sidebar"></button></header>
+  <button class="find" data-action="search"><span data-icon="search"></span><span data-t="Search lectures">Search lectures</span> <kbd>Ctrl K</kbd></button>
+  <button class="mapbtn" data-action="map"><span data-icon="map"></span><span data-t="Course map">Course map</span></button>
+  <div class="outline"><strong data-t="Arithmetic tensor geometry">Arithmetic tensor geometry</strong><span id="progress"></span><progress id="bar" value="0"></progress></div>
+  <nav aria-label="Lectures"></nav>
+  <button class="saved" data-action="saved"><span data-icon="bookmark"></span><span data-t="Saved lectures">Saved lectures</span> <span id="count"></span></button>
+</aside>
+<div id="workspace">
+  <header id="top">
+    <button id="show" data-action="toggle" data-icon="panel" title="Toggle sidebar"></button>
+    <div id="crumb"></div>
+    <button class="lang" data-action="lang" title="English / Tiếng Việt"><span data-l="en">EN</span><span data-l="vi">VI</span></button>
+    <button data-action="bookmark" data-icon="bookmark" title="Save lecture"></button>
+    <button data-action="note" data-icon="note" title="Lecture notes"></button>
+    <button data-action="settings" title="Reading settings">Aa</button>
+  </header>
+  <div id="layout"><main tabindex="-1"></main><div id="margin"></div></div>
+  <div id="dock">
+    <section hidden id="response" aria-live="polite"></section>
+    <form id="ask"><button type="button" title="Study tools" data-icon="plus" data-action="help"></button>
+    <input aria-label="Ask the local study guide" data-t-placeholder="Ask the study guide or find a concept" placeholder="Ask the study guide or find a concept" autocomplete="off">
+    <button type="submit" title="Ask" data-icon="up"></button></form>
+    <small data-t="Local study guide · Answers from these lectures">Local study guide · Answers from these lectures</small>
+  </div>
+</div>
+<dialog><header><strong></strong><button data-action="close" data-icon="close" title="Close"></button></header><div id="modal"></div></dialog>
+<div id="toast" role="status"></div>
+<!-- reader -->
+</body>
+</html>

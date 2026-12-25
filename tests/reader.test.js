@@ -1,0 +1,84 @@
+// A small DOM test double exercises the reader controller without a browser package.
+// This tests state transitions, not layout, browser parsing or typography.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import vm from 'node:vm'
+import { lessons, page } from '../course.js'
+
+function start(saved = {}) {
+  const nodes = new Map(), handlers={}, events={}
+  function node(selector) {
+    if(!nodes.has(selector)) nodes.set(selector,{
+      dataset:{},style:{setProperty(){}},classList:{toggle(){},remove(){}},
+      setAttribute(k,v){this[k]=v},close(){this.open=false},showModal(){this.open=true},
+      focus(){},querySelector:node,offsetTop:0,offsetHeight:30,clientHeight:550,scrollTop:0
+    })
+    return nodes.get(selector)
+  }
+  const document={querySelector:node,querySelectorAll:()=>[],body:node('body'),
+    documentElement:node('html'),addEventListener:(k,fn)=>handlers[k]=fn}
+  const context=vm.createContext({
+    document,location:{hash:''},history:{},window:{addEventListener:(k,fn)=>events[k]=fn},
+    matchMedia:()=>({matches:false}),scrollTo(){},scrollY:0,clearTimeout(){},setTimeout(){},
+    localStorage:{getItem:k=>saved[k]??null,setItem:(k,v)=>saved[k]=v}
+  })
+  vm.runInContext(page(false,false).match(/<script>([\s\S]*?)<\/script>/)[1],context)
+  const click=action=>handlers.click({target:{closest:s=>s==='button'?{dataset:{action}}:null}})
+  function submit(value,answer){
+    const target={id:answer?'':'ask',querySelector:()=>({value}),dataset:{answer},nextElementSibling:{},reset(){}}
+    handlers.submit({preventDefault(){},target})
+    return target.nextElementSibling
+  }
+  return {node,context,events,submit,click}
+}
+
+test('render every route, check every answer, recover from unknown route',()=>{
+  const {node,context,events,submit}=start()
+  for(const l of lessons()){
+    context.location.hash='#'+l.id
+    events.hashchange()
+    assert.ok(node('main').innerHTML.includes('<h1>'+l.title.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</h1>'),l.id)
+    const answer=node('main').innerHTML.match(/data-answer="([^"]+)"/)[1].replaceAll('&quot;','"').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&')
+    for (const accepted of answer.split('|')) assert.equal(submit(accepted,answer).className,'correct',l.id+' '+accepted)
+    assert.equal(submit('wrong',answer).className,'retry')
+  }
+  context.location.hash='#missing'
+  events.hashchange()
+  assert.match(node('main').innerHTML,/What is a matrix/)
+})
+
+test('bookmarks, completion, notes, and reading position survive a new session',async()=>{
+  const stored={}
+  const a=start(stored)
+  a.context.location.hash='#rank'
+  a.events.hashchange()
+  await a.click('done')
+  await a.click('bookmark')
+  await a.click('note')
+  a.node('textarea').value='Why does the kernel grow?'
+  a.node('textarea').oninput()
+  a.context.scrollY=240
+  a.events.pagehide()
+  const b=start(stored)
+  assert.match(b.node('main').innerHTML,/Rank and kernel/)
+  assert.equal(b.node('#count').textContent,1)
+  assert.equal(b.node('#bar').value,1)
+  assert.equal(JSON.parse(stored['atg-reader-1']).positions.rank,240)
+  await b.click('note')
+  assert.equal(b.node('textarea').value,'Why does the kernel grow?')
+  await b.click('done')
+  assert.equal(b.node('#bar').value,0)
+})
+
+test('study guide cites matching text and handles missing content',async()=>{
+  const {node,submit,click}=start()
+  submit('what is a kernel?')
+  assert.match(node('#response').innerHTML,/href="#rank"/)
+  submit('zzzzzz')
+  assert.match(node('#response').innerHTML,/No matching/)
+  await click('search')
+  const field=node('dialog input')
+  field.value='ma tran'
+  field.oninput()
+  assert.match(node('#matches').innerHTML,/href="#matrix"/)
+})

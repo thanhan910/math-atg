@@ -1,0 +1,105 @@
+# Arithmetic tensor geometry · lecture reader
+
+A chat-style reader for a slow, complete course that starts at "what is a matrix?" and ends at the arithmetic tensor geometry (ATG) preprint and open questions around it. The interface follows the layout of ChatGPT and Claude desktop: a compact sidebar, a centred reading column, a composer at the bottom, a charcoal theme by default, and 14 px body text.
+
+Lectures render Markdown (lists, tables, links), LaTeX via KaTeX, highlighted code with a copy button, Mermaid diagrams, coloured definition/theorem/claim callouts, quick checks with answer checking, and interactive labs.
+
+## Open the course
+
+With Node.js 22 or later, run once:
+
+```powershell
+npm install --ignore-scripts
+```
+
+This installs `katex`, `markdown-it` and `mermaid` from registry.npmjs.org. Then double-click **Open lectures.cmd**, or run `npm run build` and open `reader.html`. The build inlines KaTeX (with its fonts), markdown-it and Mermaid, so `reader.html` is a single self-contained file of about 4.5 MB that works offline.
+
+For live editing run `npm start` and open http://127.0.0.1:4173. The server rereads the Markdown on every refresh.
+
+Without `node_modules`, the build falls back to a portable renderer (native MathML and simple SVG flowcharts) that handles most of the course.
+
+## The eleven stages
+
+| Stage | Topic | What it builds |
+| --- | --- | --- |
+| 1 | Linear algebra | Vectors, independence, rank and dimension |
+| 2 | Matrix decomposition | How complicated matrices arise from simple rank-one pieces |
+| 3 | Tensors | Arrays with three or more indices and the tensor product |
+| 4 | Tensor rank | Measuring tensor complexity: rank, border rank, restrictions |
+| 5 | Tensor networks | Connecting tensors by shared indices and bounding cut ranks |
+| 6 | Abstract algebra | Groups, rings, ideals, fields, polynomials, extensions and modules |
+| 7 | Number theory | Divisibility, primes, modular arithmetic and quadratic reciprocity |
+| 8 | p-adic numbers | Measuring size by divisibility: valuations, Z_p and Q_p |
+| 9 | Arithmetic geometry | Projective space, varieties, points over finite fields, elliptic curves and number fields |
+| 10 | Arithmetic tensor geometry | The ATG model, an elementary two-site proof and the planar statement |
+| 11 | Research | Testing claims, open questions and reading the manuscript |
+
+Open **Course map** in the sidebar for a diagram of how the stages and topics depend on each other, and the same table with your progress. The arrows live in `topicMap` in `src/reader.js`.
+
+## Established mathematics versus preprint claims
+
+Every lecture carries a label:
+
+- **Established**: standard, reviewed mathematics.
+- **Elementary proof**: proved in full in the course (the two-site bound in stage 9).
+- **Model definitions**: definitions taken from the ATG preprint.
+- **Preprint claim**: stated in the preprint and not verified here. Such statements also sit in amber "Preprint claim · not verified here" callouts.
+- **Research**: questions to investigate, not results.
+
+The ATG material follows the December 11, 2026 edition of [Arithmetic tensor geometry](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026). The course does not verify the full preprint.
+
+## How to study
+
+Ctrl+K searches all lectures. The **EN / VI** switch in the top bar changes the whole course, interface included, between English and Vietnamese, and keeps your place. **Aa** changes language, theme (charcoal, light or system) and text size. Try each quick check before opening the hint. Bookmarks, notes, completion and reading position are stored in the browser's local storage. The composer at the bottom is a local study guide: it finds passages in the course by keyword and links to them. It does not call any model or service.
+
+## Authoring
+
+Each stage is one file in `lectures/`. The first line is `# N. Stage title | goal`. Each lecture starts with `## Title | id | Vietnamese title | Level`. Separate blocks with blank lines.
+
+The Vietnamese edition lives in `lectures/vi/`, one file per stage with the same file name. Its headers read `# N. Tên chặng | mục tiêu` and `## Vietnamese title | id | English title | Level`, with the id and level unchanged. Each Vietnamese lecture must mirror its English one: the same math, callouts, checks, exercises, labs and diagrams in the same order. Check answers keep the English answer and may add Vietnamese alternatives after `|`. `npm test` fails when a lecture has no translation or the two versions drift apart. A lecture without a translation is shown in English with a notice.
+
+````text
+## An example | example | Một ví dụ | Established
+
+One opening paragraph.
+
+:::definition Square
+The **square** of $x$ is $x\cdot x$.
+
+### A calculation
+
+$$3^2=9.$$
+
+- Lists and | tables | work.
+
+```python
+print(3 ** 2)  # 9
+```
+
+```lab
+rank
+```
+
+:::check
+What is $3^2$?
+Multiply three by itself.
+The product is nine.
+9
+
+:::exercise
+Can a different real number have the same square?
+Try the other sign.
+Yes. $(-3)^2=9$.
+````
+
+Callout kinds: `definition`, `theorem`, `proof`, `example`, `note`, `warning`, `claim`. Each check and exercise field is one line. Several accepted answers are separated by `|`. Register new labs in `src/labs.js`.
+
+## Validation
+
+`npm test` runs the Node tests: course structure, rendering with the real KaTeX and markdown-it, every check answer, links, labs and their arithmetic, persistence and the study guide.
+
+`npm run test:browser` writes `test-reader.html`. Opening it renders every lecture in a real browser, checks KaTeX layout, Mermaid output, labs at slider extremes, answers, horizontal overflow, bookmarks, the course map and the study guide, then prints PASS or FAIL. Run it at desktop and phone widths.
+
+## Publishing
+
+`.github/workflows/pages.yml` tests, builds and publishes the reader to GitHub Pages on every push to `main` of a public repository, and skips private ones. It needs **Settings → Pages → Source: GitHub Actions**. `npm run build:site` writes the same files to `site/`, including the licence notices of the bundled libraries. A Pages site on a personal account is visible to anyone with the link, even when the repository is private.

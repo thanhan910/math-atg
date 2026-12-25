@@ -1,0 +1,355 @@
+const $ = s=>document.querySelector(s)
+const all = s=>[...document.querySelectorAll(s)]
+const icons={
+  panel:'M4 3H20Q22 3 22 5V19Q22 21 20 21H4Q2 21 2 19V5Q2 3 4 3ZM9 3V21',
+  search:'M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10M16 16L22 22',
+  bookmark:'M5 21V5Q5 3 7 3H17Q19 3 19 5V21L12 16Z',
+  note:'M12 3H5Q3 3 3 5V19Q3 21 5 21H19Q21 21 21 19V12M9 15L10 11L19 2L22 5L13 14Z',
+  up:'M5 11L12 4L19 11M12 4V21', map:'M9 4L3 6V20L9 18L15 20L21 18V4L15 6L9 4ZM9 4V18M15 6V20', plus:'M12 4V20M4 12H20',close:'M5 5L19 19M5 19L19 5'
+}
+all('[data-icon]').forEach(el=>{
+  el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="'+icons[el.dataset.icon]+'"/></svg>'
+  if(el.title) el.setAttribute('aria-label',el.title)
+})
+all('[title]').forEach(el=>el.dataset.titleEn=el.title)
+let state={done:[],saved:[],notes:{},positions:{},theme:'dark',size:14,lang:'en'}
+try {if(!smokeMode) Object.assign(state,JSON.parse(localStorage.getItem('atg-reader-1')))} catch {}
+// Version 2 of the reader starts in charcoal at 16 px. Older saved sizes were 18 px or more.
+if(!state.v2){state.v2=true;if(state.theme==='auto')state.theme='dark';if(state.size>=18)state.size=16}
+if(!['en','vi'].includes(state.lang)) state.lang='en'
+// Version 3 reads at 14 px by default. Larger saved sizes move down once; the slider still sets any size.
+if(!state.v3){state.v3=true;if(state.size>14)state.size=14}
+// The lecture as shown in the chosen language. Untranslated lectures fall back to English.
+const L=l=>state.lang==='vi'&&l.tr?.vi?{...l,...l.tr.vi,shown:'vi'}:{...l,shown:'en'}
+let current,idx,timeout,scrollTimer
+const number = n=>String(n+1).padStart(2,'0')
+function notify(msg) {
+  $('#toast').textContent=msg
+  clearTimeout(timeout)
+  timeout=setTimeout(()=>$('#toast').textContent='',2400)
+}
+function save() {
+  if(smokeMode) return
+  try {localStorage.setItem('atg-reader-1', JSON.stringify(state))}
+  catch {notify('Storage unavailable. Changes last for this session only.')}
+}
+const isDark=()=>state.theme==='dark'||(state.theme==='auto'&&!matchMedia('(prefers-color-scheme: light)').matches)
+function appearance() {
+  document.documentElement.dataset.mode=state.theme
+  window.mermaid?.initialize({startOnLoad:false,securityLevel:'strict',theme:isDark()?'dark':'neutral',fontFamily:'ui-sans-serif,system-ui,Segoe UI,sans-serif',themeVariables:{fontSize:'15px'},flowchart:{nodeSpacing:40,rankSpacing:70,padding:10,curve:'basis'}})
+  document.documentElement.style.setProperty('--size',state.size+'px')
+  uiLang=state.lang
+  document.documentElement.lang=state.lang
+  all('[data-t]').forEach(el=>el.textContent=tr(el.dataset.t))
+  all('[data-t-placeholder]').forEach(el=>el.placeholder=tr(el.dataset.tPlaceholder))
+  all('[data-title-en]').forEach(el=>{el.title=tr(el.dataset.titleEn);if(el.hasAttribute('aria-label'))el.setAttribute('aria-label',el.title)})
+}
+const small=matchMedia('(max-width: 850px)')
+function sidebar() {
+  const opened=all('nav details[open]').map(d=>d.dataset.part)
+  const parts=[...new Set(course.map(l=>l.part))]
+  $('nav').innerHTML=parts.map((part,i)=>'<details data-part="'+i+'" '+(current.part===part||opened.includes(String(i))?'open':'')+'><summary title="'+esc(L(course.find(l=>l.part===part)).goal)+'">'+esc(L(course.find(l=>l.part===part)).part)+'</summary>'+
+    course.map((l,n)=>l.part===part?'<a href="#'+l.id+'" '+(l===current?'aria-current="page"':'')+'><span>'+number(n)+'</span><i>'+esc(L(l).title)+'</i>'+(state.done.includes(l.id)?'<b>✓</b>':'')+'</a>':'').join('')+'</details>').join('')
+  $('#progress').textContent=state.done.length+' '+tr('of')+' '+course.length+' '+tr('completed')
+  $('#bar').max=course.length
+  $('#bar').value=state.done.length
+  $('#count').textContent=state.saved.length
+  $('[data-action="bookmark"]').setAttribute('aria-pressed',state.saved.includes(current.id))
+  $('[data-action="note"]').setAttribute('aria-pressed',!!state.notes[current.id])
+  const link=$('nav [aria-current]')
+  const nav=$('nav')
+  if(link.offsetTop<nav.scrollTop || link.offsetTop+link.offsetHeight>nav.scrollTop+nav.clientHeight)
+    nav.scrollTop=link.offsetTop-nav.clientHeight/2
+}
+function updatePosition() {
+  let index=0
+  all('main h2').forEach((el,i)=>{if(el.getBoundingClientRect().top<155) index=i})
+  all('#margin button').forEach((el,i)=>el.classList.toggle('here',i===index))
+}
+function openLecture() {
+  clearTimeout(scrollTimer)
+  $('dialog').close()
+  $('#response').hidden=true
+  document.body.classList.remove('menu')
+  current=course.find(l=>l.id===(location.hash.slice(1)||state.last))||course[0]
+  idx=course.indexOf(current)
+  state.last=current.id
+  save()
+  const c=L(current)
+  document.title=c.title+' · '+tr('Lectures')
+  $('#crumb').innerHTML='<span>'+esc(c.part)+'</span> <i> / </i> '+tr('Lecture')+' '+number(idx)
+  const next=course[idx+1],prev=course[idx-1]
+  $('main').lang=c.shown
+  $('main').innerHTML='<div class="stagebar"><span>'+esc(c.part)+'</span><span class="badge '+levelClass(current.level)+'" title="'+esc(tr(levelNote(current.level)))+'">'+esc(tr(current.level))+'</span></div><h1>'+esc(c.title)+'</h1>'+
+    (c.shown!==state.lang?'<p class="fallback">'+tr('This lecture is not translated yet. Showing the English version.')+'</p>':'')+
+    render(c.body)+'<footer><button data-action="done"></button><div>'+
+    (prev?'<a href="#'+prev.id+'">'+tr('← Previous')+'</a>':'<span></span>')+
+    (next?'<a href="#'+next.id+'">'+esc(L(next).title)+' →</a>':'<a href="#'+course[0].id+'">'+tr('Back to the beginning ↑')+'</a>')+'</div></footer>'
+  all('.lab').forEach(mountLab)
+  if(window.mermaid) mermaid.run({nodes:all('.mermaid')}).catch(()=>notify('Check diagram syntax'))
+  $('#margin').innerHTML='<strong>'+tr('On this page')+'</strong>'+all('main h2').map((h,i)=>'<button data-heading="'+i+'">'+esc(h.textContent)+'</button>').join('')
+  refresh()
+  scrollTo(0,state.positions[current.id]||0)
+  updatePosition()
+}
+// Status labels keep established mathematics apart from definitions and claims taken from the preprint.
+function levelClass(level){
+  const l=level.toLowerCase()
+  return /claim/.test(l)?'claim':/research|open/.test(l)?'research':/proof|proved/.test(l)?'proof':/model|preprint/.test(l)?'model':'established'
+}
+function levelNote(level){
+  return {claim:'Stated in the preprint. Not proved or verified in this course.',research:'Questions and directions, not results.',
+    proof:'Proved in full in this course with elementary tools.',model:'Definitions from the arithmetic tensor geometry preprint.',
+    established:'Standard, reviewed mathematics.'}[levelClass(level)]
+}
+// Topic map: each node is a group of lectures (its first lecture is the link target); arrows mean "is used by".
+const topicMap={
+  nodes:[
+    [1,'LA1','vectors','Vectors, span and basis','Vectơ, không gian sinh và cơ sở'],
+    [1,'LA2','maps','Matrices as maps, elimination','Ma trận như ánh xạ, phép khử'],
+    [1,'LA3','rank','Rank, kernel, determinants','Hạng, hạt nhân, định thức'],
+    [2,'D1','rankone','Rank-one pieces, A = CR','Mảnh hạng một, A = CR'],
+    [2,'D2','orthogonal','Orthogonality and norms','Trực giao và chuẩn'],
+    [2,'D3','eigen','Eigenvalues, SVD, low rank','Giá trị riêng, SVD, hạng thấp'],
+    [3,'T1','tensor','Tensor product, contraction','Tích tensor, phép co'],
+    [3,'T2','mmtensor','Matrix multiplication tensor','Tensor nhân ma trận'],
+    [4,'R1','flatten','Flattening and tensor rank','Trải phẳng và hạng tensor'],
+    [4,'R2','border','Border rank, Strassen, restrictions','Hạng biên, Strassen, phép hạn chế'],
+    [5,'N1','diagrams','Diagrams, bonds, MPS','Sơ đồ, liên kết, MPS'],
+    [5,'N2','cutbound','The cut bound','Cận lát cắt'],
+    [6,'A1','groups','Groups and Lagrange','Nhóm và định lý Lagrange'],
+    [6,'A2','rings','Rings, ideals, fields','Vành, iđêan, trường'],
+    [6,'A3','polynomials','Polynomials and extensions','Đa thức và mở rộng trường'],
+    [6,'A4','modules','Modules, Smith form','Môđun, dạng chuẩn Smith'],
+    [7,'NT1','euclid','Divisibility, primes, Euclid','Chia hết, số nguyên tố, Euclid'],
+    [7,'NT2','residues','Congruences, CRT, Fermat','Đồng dư, CRT, Fermat'],
+    [7,'NT3','quadres','Quadratic reciprocity','Luật thuận nghịch bậc hai'],
+    [8,'P1','valuation','Valuations, absolute values','Định giá, giá trị tuyệt đối'],
+    [8,'P2','padics','ℤₚ, ℚₚ, Hensel','ℤₚ, ℚₚ, Hensel'],
+    [8,'P3','padicmatrix','Matrices over ℤₚ','Ma trận trên ℤₚ'],
+    [9,'G1','conics','Conics, projective space, varieties','Conic, không gian xạ ảnh, đa tạp'],
+    [9,'G2','localglobal','Local–global, points mod p','Địa phương–toàn cục, điểm mod p'],
+    [9,'G3','elliptic','Elliptic curves, Mordell–Weil','Đường cong elliptic, Mordell–Weil'],
+    [9,'G4','trace','Number fields, places, heights','Trường số, chỗ, độ cao'],
+    [10,'X1','atgintro','The model, two errors','Mô hình, hai loại sai số'],
+    [10,'X2','loss','Two-site proof','Chứng minh hai vị trí'],
+    [10,'X3','geometry','Hull weight, planar theorem, cuts','Trọng số bao, định lý phẳng, lát cắt'],
+    [11,'Y1','capstone','Audit, open questions, reading','Kiểm định, câu hỏi mở, đọc bản thảo'],
+  ],
+  // Stage overview: the tensor branch (2-5) and the arithmetic branch (6-9) meet in stage 10.
+  stages:[[1,2],[2,3],[3,4],[4,5],[1,6],[6,7],[7,8],[8,9],[5,10],[9,10],[10,11]],
+  edges:'LA1-LA2 LA2-LA3 LA3-D1 D1-D2 D2-D3 D1-T1 T1-T2 T1-R1 LA3-R1 R1-R2 T2-R2 T1-N1 R1-N1 N1-N2 LA3-A1 A1-A2 A2-A3 A2-A4 LA3-A4 A2-NT2 NT1-NT2 NT2-NT3 A3-NT3 NT1-P1 P1-P2 NT2-P2 P2-P3 A4-P3 A3-G1 G1-G2 NT3-G2 P2-G2 G1-G3 G2-G3 A3-G4 P1-G4 N1-X1 P1-X1 G4-X1 X1-X2 D2-X2 LA3-X2 P3-X2 X2-X3 N2-X3 X3-Y1'.split(' ').map(e=>e.split('-'))
+}
+const topicLabel=n=>state.lang==='vi'?n[4]:n[3]
+const stageStarts=()=>[...new Set(course.map(l=>l.part))].map(part=>course.find(l=>l.part===part))
+const quoted=t=>'"'+t.replace(/"/g,"'")+'"'
+function stageSource(){
+  return '%%{init:{"flowchart":{"wrappingWidth":270,"nodeSpacing":36,"rankSpacing":34}}}%%\nflowchart TD\n'+stageStarts().map((l,i)=>
+    '  S'+(i+1)+'['+quoted(L(l).part+'<br/>'+topicMap.nodes.filter(n=>n[0]===i+1).map(topicLabel).join(' · '))+']').join('\n')+'\n'+
+    topicMap.stages.map(([x,y])=>'  S'+x+' --> S'+y).join('\n')
+}
+function topicSource(){
+  // The number in front of each topic is its stage.
+  return '%%{init:{"flowchart":{"wrappingWidth":130,"nodeSpacing":16,"rankSpacing":36}}}%%\nflowchart TD\n'+topicMap.nodes.map(n=>'  '+n[1]+'['+quoted(n[0]+' · '+topicLabel(n))+']').join('\n')+'\n'+
+    topicMap.edges.map(([x,y])=>'  '+x+' --> '+y).join('\n')
+}
+// Draws a map at its natural size (the box scrolls), then links each node to a lecture.
+async function drawMap(box,source,links){
+  if(!box||!window.mermaid||box.querySelector('svg')) return
+  box.textContent=source
+  try {await mermaid.run({nodes:[box]})} catch {box.textContent='';return}
+  const svg=box.querySelector('svg')
+  svg.style.maxWidth='none'
+  svg.style.width=svg.viewBox.baseVal.width+'px'
+  svg.style.height=svg.viewBox.baseVal.height+'px'
+  for(const [id,lecture] of links){
+    const g=box.querySelector('g.node[id*="-'+id+'-"]')
+    if(!g) continue
+    const open=()=>{$('dialog').close();location.hash=lecture}
+    g.setAttribute('role','link')
+    g.setAttribute('tabindex','0')
+    g.onclick=open
+    g.onkeydown=e=>{if(e.key==='Enter')open()}
+  }
+}
+function drawMaps(){
+  const details=$('#alltopics')
+  if(!details) return
+  details.ontoggle=()=>{if(details.open)drawMap($('#topicmap'),topicSource(),topicMap.nodes.map(n=>[n[1],n[2]]))}
+  return drawMap($('#stagemap'),stageSource(),stageStarts().map((l,i)=>['S'+(i+1),l.id]))
+}
+function roadmap(){
+  const parts=[...new Set(course.map(l=>l.part))]
+  return '<p>'+tr('Read the stages in order. Each stage supplies the definitions the next one uses.')+'</p>'+(window.mermaid?'<h3>'+tr('Topic map')+'</h3><p><small>'+tr('Arrows point from a topic to the topics that use it. Select a box to open its first lecture.')+'</small></p><div class="topicmap" id="stagemap"></div><details id="alltopics"><summary>'+tr('Show how individual topics depend on each other')+'</summary><div class="topicmap" id="topicmap"></div></details><h3>'+tr('Stages')+'</h3>':'')+'<div class="table"><table class="roadmap"><thead><tr><th></th><th>'+tr('Stage')+'</th><th>'+tr('What it builds')+'</th><th>'+tr('Progress')+'</th></tr></thead><tbody>'+
+    parts.map(part=>{
+      const ls=course.filter(l=>l.part===part), done=ls.filter(l=>state.done.includes(l.id)).length
+      const first=L(ls[0]), [n,...name]=first.part.split('. ')
+      return '<tr><td>'+esc(n)+'</td><td><a href="#'+ls[0].id+'">'+esc(name.join('. '))+'</a><small> · '+ls.length+' '+tr('lectures')+'</small></td><td>'+esc(first.goal)+'</td><td><progress max="'+ls.length+'" value="'+done+'"></progress> <small>'+done+'/'+ls.length+'</small></td></tr>'
+    }).join('')+'</tbody></table></div><p><small>'+tr('Labels')+': '+[['established','Established'],['proof','Elementary proof'],['model','Model definitions'],['claim','Preprint claim'],['research','Research']].map(([k,t])=>'<span class="badge '+k+'">'+tr(t)+'</span>').join(' ')+'</small></p>'
+}
+function refresh(){
+  sidebar()
+  $('[data-action="done"]').textContent=tr(state.done.includes(current.id)?'✓ Completed · Undo':'Mark as complete')
+}
+window.addEventListener('scroll',()=>{
+  updatePosition()
+  clearTimeout(scrollTimer)
+  scrollTimer=setTimeout(record,180)
+})
+function record(){state.positions[current.id]=scrollY;save()}
+window.addEventListener('pagehide',record)
+history.scrollRestoration='manual'
+window.addEventListener('hashchange', openLecture)
+function modal(title,html,wide=false) {
+  $('dialog').classList?.toggle('wide',wide)
+  $('dialog strong').textContent=tr(title)
+  $('#modal').innerHTML=html
+  $('dialog').showModal()
+}
+function list(items){
+  return items.map(l=>'<a class="match" href="#'+l.id+'"><small>'+esc(L(l).part)+' · '+number(course.indexOf(l))+'</small>'+esc(L(l).title)+'</a>').join('')||'<p>'+tr('No lectures found.')+'</p>'
+}
+function normal(s) {
+  return s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d').replace(/[^a-z0-9]+/g,' ').trim()
+}
+function terms(query) {
+  const stop=new Set('what when is how why do a an the about does for me to of this are please i explain can you in la gi'.split(' '))
+  return [...new Set(normal(query).split(' ').filter(s=>s&&!stop.has(s)))]
+}
+function search(q) {
+  const words=terms(q)
+  const result=course.map(l=>{
+    const title=normal(l.title+' '+(l.tr?.vi.title||l.vi))
+    const body=normal(l.body+' '+(l.tr?.vi.body||''))
+    const score=words.reduce((n,w)=>n+(title.includes(w)?4:body.includes(w)?1:0),0)
+    return {l,score}
+  }).filter(x=>!words.length||x.score).sort((a,b)=>b.score-a.score).map(x=>x.l)
+  $('#matches').innerHTML=list(result)
+}
+function respond(html) {
+  const box=$('#response')
+  box.innerHTML='<button class="dismiss" data-action="dismiss" title="'+tr('Dismiss')+'">×</button>'+html
+  box.hidden=false
+  box.scrollTop=0
+}
+function study(query){
+  const words=terms(query)
+  const tool=normal(query)
+  if(!words.length || tool==='help') return respond('<strong>'+tr('Study this lecture')+'</strong><p>'+tr('Find a passage by topic, such as “kernel” or “2-adic distance”. This guide uses local text matching.')+'</p><button data-action="hint">'+tr('Show a hint')+'</button><button data-action="review">'+tr('What should I review?')+'</button>')
+  if(tool==='hint') {
+    const checks=all('.practice')
+    const check=checks.find(s=>s.getBoundingClientRect().bottom>80)||checks.at(-1)
+    return respond('<strong>'+check.querySelector('p').innerHTML+'</strong><p>'+check.querySelector('details p').innerHTML+'</p>')
+  }
+  if(tool==='review') {
+    const earlier=course.slice(0,idx).filter(l=>!state.done.includes(l.id))
+    return respond('<strong>'+tr(earlier.length?'Revisit these earlier lectures':'Review this lesson')+'</strong>'+list(earlier.length?earlier.slice(-3):[current]))
+  }
+  const candidates=[]
+  for(const l of course) {
+    let heading=''
+    for(const s of L(l).body.split('\n\n')) {
+      if(s.startsWith('### ')) {heading=s.slice(4); continue}
+      if(!/^[\p{L}*>]/u.test(s)) continue
+      const text=normal(s).split(' ')
+      const score=words.filter(w=>text.includes(w)||text.includes(w+'s')).length
+      const definition=words.some(w=>normal(s).includes(w+' is ')||normal(s).includes(w+' of '))?2:0
+      if(score) candidates.push({s,l,heading,score:score*10+definition+(l===current?1:0)+words.filter(w=>normal(l.title).includes(w)).length})
+    }
+  }
+  candidates.sort((a,b)=>b.score-a.score)
+  const hits=candidates.filter((x,i)=>candidates.findIndex(y=>y.l===x.l)===i).slice(0,3)
+  respond(hits.map(({s,l,heading})=>'<a class="citation" href="#'+l.id+'" data-section="'+esc(heading)+'">'+number(course.indexOf(l))+' · '+esc(L(l).title)+'</a>'+prose(s)).join('')||'<p>'+tr('No matching passage. Try “rank”, “tensor” or “wire”.')+'</p>')
+}
+function jump(h) { h?.scrollIntoView({block:'start'}) }
+document.addEventListener('click',async e=>{
+  const anchor=e.target.closest('a[href^="#"]')
+  if(anchor) {
+    $('dialog').close()
+    $('#response').hidden=true
+    document.body.classList.remove('menu')
+    if(anchor.hash==='#'+current.id) {e.preventDefault();scrollTo(0,0)}
+    else record()
+    const section=anchor.dataset.section
+    if(section!==undefined) {
+      const go=()=>section?jump(all('main h2').find(h=>h.textContent===section)):scrollTo(0,0)
+      if(anchor.hash==='#'+current.id) go()
+      else window.addEventListener('hashchange',go,{once:true})
+    }
+    return
+  }
+  if(e.target===$('#shade')) document.body.classList.remove('menu')
+  const btn=e.target.closest('button')
+  if(!btn) return
+  if(btn.dataset.heading!==undefined) jump(all('main h2')[btn.dataset.heading])
+  const action=btn.dataset.action
+  if(['bookmark','done'].includes(action)){
+    const k=action==='bookmark'?'saved':'done'
+    state[k]=state[k].includes(current.id)?state[k].filter(x=>x!==current.id):[...state[k],current.id]
+    save(); refresh()
+  }
+  if(action==='toggle') document.body.classList.toggle(small.matches?'menu':'collapsed')
+  if(action==='close') $('dialog').close()
+  if(action==='dismiss') $('#response').hidden=true
+  if(action==='search') {
+    modal('Search lectures','<input type="search" placeholder="'+tr('Search titles and text…')+'" aria-label="'+tr('Search lectures')+'"><div id="matches"></div>')
+    const field=$('dialog input')
+    field.oninput=()=>search(field.value)
+    field.focus();search('')
+  }
+  if(action==='map') {modal('Course map',roadmap(),true);drawMaps()}
+  if(action==='saved') modal('Saved lectures',list(course.filter(l=>state.saved.includes(l.id))))
+  if(action==='note') {
+    modal(tr('Notes')+' · '+L(current).title,'<textarea rows="10" aria-label="'+tr('Notes')+'" placeholder="'+tr('Write a question or your own proof…')+'"></textarea><small>'+tr('Saved automatically in this browser.')+'</small>')
+    const field=$('textarea')
+    field.value=state.notes[current.id]||''
+    field.oninput=()=>{state.notes[current.id]=field.value;save();sidebar()}
+    field.focus()
+  }
+  if(action==='settings') {
+    modal('Reading settings','<label>'+tr('Language')+'<select><option value="en">English</option><option value="vi">Tiếng Việt</option></select></label><label>'+tr('Theme')+'<select><option value="auto">'+tr('System')+'</option><option value="light">'+tr('Light')+'</option><option value="dark">'+tr('Dark')+'</option></select></label><label>'+tr('Text size')+'<input type="range" min="11" max="20"></label><small>'+(md?'KaTeX, markdown-it and Mermaid':'Portable rendering · MathML and SVG')+'</small>')
+    const [lang,theme,size]=all('dialog select,dialog input')
+    lang.value=state.lang;theme.value=state.theme;size.value=state.size
+    for(const el of [theme,size]) el.oninput=()=>{const t=state.theme;Object.assign(state,{theme:theme.value,size:size.value}); save(); appearance(); if(t!==state.theme&&window.mermaid) rerenderDiagrams()}
+    lang.oninput=()=>{setLanguage(lang.value);$('dialog').close()}
+  }
+  if(action==='lang') setLanguage(state.lang==='vi'?'en':'vi')
+  if(['help','review','hint'].includes(action)) study(action)
+  if(action==='latex') {
+    try {await navigator.clipboard.writeText(btn.dataset.tex);notify(tr('LaTeX copied'))}
+    catch {modal('LaTeX source','<textarea readonly rows="4" aria-label="LaTeX source"></textarea>');$('textarea').value=btn.dataset.tex;$('textarea').select()}
+  }
+  if(action==='copy') {
+    const code=btn.closest('.code').querySelector('code')
+    try {await navigator.clipboard.writeText(code.textContent); notify(tr('Code copied'))}
+    catch {window.getSelection().selectAllChildren(code);notify('Code selected. Use Ctrl+C or ⌘C to copy.')}
+  }
+})
+document.addEventListener('submit',e=>{
+  e.preventDefault()
+  const form=e.target
+  const value=form.querySelector('input').value.trim()
+  if(form.id==='ask') {study(value);form.reset();return}
+  // Numbers match to three significant decimals, so 2.2361 is accepted for 2.236.
+  const close=(x,y)=>Math.abs(x-y)<=1e-3*Math.max(1,Math.abs(y))
+  const ok=form.dataset.answer.split('|').some(a=>value.toLowerCase()===a.trim().toLowerCase() || (value!=='' && Number.isFinite(Number(a)) && Number.isFinite(Number(value)) && close(Number(value),Number(a))))
+  form.nextElementSibling.textContent=tr(ok?'Correct. Can you explain why?':'Try again. Open the hint for one step.')
+  form.nextElementSibling.className=ok?'correct':'retry'
+})
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('.find').click()}
+  if(e.key==='Escape'&&!$('dialog').open){$('#response').hidden=true;document.body.classList.remove('menu')}
+})
+function setLanguage(lang){
+  record()
+  state.lang=lang
+  save()
+  appearance()
+  openLecture()
+}
+function rerenderDiagrams(){
+  all('.mermaid').forEach(el=>{el.removeAttribute('data-processed');el.innerHTML=esc(el.nextElementSibling?.querySelector('code')?.textContent||'')})
+  mermaid.run({nodes:all('.mermaid')}).catch(()=>{})
+}
+appearance()
+openLecture()
