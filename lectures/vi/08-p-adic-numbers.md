@@ -755,7 +755,7 @@ Với $A\in M_n(\mathbb{Z}_p)$, **rút gọn** $\bar A\in M_n(\mathbb{F}_p)$ tha
 - Một **hoán vị** $\sigma$ của $\{1,\dots,n\}$ là một cách sắp xếp lại, và $\sigma(i)$ là số ở chỗ thứ $i$. **Dấu** của nó, $\operatorname{sgn}(\sigma)$, bằng $1$ nếu cần một số chẵn lần đổi chỗ để tạo ra nó và bằng $-1$ nếu cần một số lẻ lần.
 - $\overline a$ là thặng dư của số $a$ modulo $p$, giống như $\bar A$ đối với ma trận.
 
-Định thức là một đa thức hệ số nguyên theo các phần tử. Với ma trận $2\times2$ nó là $ad-bc$; với $n\times n$ nó là tổng Leibniz $\sum_\sigma\operatorname{sgn}(\sigma)a_{1\sigma(1)}\cdots a_{n\sigma(n)}$ trên các hoán vị $\sigma$. Rút gọn modulo $p$ tương thích với tổng và tích, nên
+Định thức là một đa thức hệ số nguyên theo các phần tử. Với ma trận $2\times2$ nó là $ad-bc$; với $n\times n$ nó là [công thức hoán vị](#determinants), còn gọi là tổng Leibniz, $\sum_\sigma\operatorname{sgn}(\sigma)a_{1\sigma(1)}\cdots a_{n\sigma(n)}$ trên các hoán vị $\sigma$. Rút gọn modulo $p$ tương thích với tổng và tích, nên
 
 $$\det(\bar A)=\overline{\det A}\quad\text{in }\mathbb{F}_p.$$
 

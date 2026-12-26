@@ -1,4 +1,4 @@
-# 10. Hình học tensor số học | Hai sai số, hạng qua lát cắt, cận phẳng và phép dựng chính xác trên tam giác
+# 10. Hình học tensor số học | Hai sai số, hạng qua lát cắt, phép dựng trên tam giác, cận phẳng và phác thảo chứng minh
 
 ## Hình học tensor số học đặt ra câu hỏi gì | atgintro | What arithmetic tensor geometry asks | Model definitions
 
@@ -8,7 +8,7 @@ Ba vị trí có thể chia sẻ năm bit với chi phí dây dưới mười đ
 
 - **Theo dõi chứng minh.** Ôn [định thức con](#minors), [chuẩn Frobenius](#norms), [tính chia hết](#residues) và [giới hạn](#growth). Bắt đầu từ [ma trận đơn vị](#errors), rồi mở rộng sang [một lát cắt cố định](#onecut).
 - **Dựng mô hình tam giác.** Ôn [tensor nhân ma trận](#mmtensor), [hạng dưới](#subrank) và [dây nối](#wires). Khảo sát [độ rộng hình chiếu](#geometry), rồi thử [ba ánh xạ cục bộ](#triangle-rate).
-- **Đọc bản thảo.** So sánh [lát cắt](#cuts) với [điểm phổ](#spectral). Để tìm hiểu ứng dụng trên trường số, xem lại [chỗ](#places) và [độ cao](#heights), rồi dùng [bảng hướng dẫn đọc](#reading).
+- **Đọc bản thảo.** So sánh [lát cắt](#cuts) với [điểm phổ](#spectral), đo [khoảng cách giữa các vị trí](#site-distance) và đi theo [phác thảo chứng minh](#proof-outline). Để tìm hiểu ứng dụng trên trường số, xem lại [chỗ](#places) và [độ cao](#heights), đọc [cận dưới dẫn đến lý thuyết số như thế nào](#trace-bound), rồi dùng [bảng hướng dẫn đọc](#reading).
 
 ### Lộ trình nâng cao
 
@@ -66,7 +66,7 @@ Với một dây nối, nửa chu vi của đoạn thẳng là độ dài của 
 Phần tóm tắt của bản thảo phát biểu rằng dưới các điều kiện trên, có một tích dây nối trong $Z_n$ có chi phí ít nhất $nw(Y)-o(n)$; với $n$ bit được chia sẻ tại các đỉnh của một tam giác đều cạnh đơn vị, điều này cho ít nhất $3n/2-o(n)$. Phần tóm tắt cũng phát biểu rằng cận này được áp dụng cho phép xấp xỉ đồng thời tại các chỗ archimedes và tại các chỗ nằm trên một số nguyên tố cố định ([paper.pdf](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf), phần tóm tắt và Hệ quả 1.2). Khóa học này không kiểm chứng các phát biểu đó.
 
 :::note Những điều ta chứng minh được ở đây
-[Chứng minh cho một lát cắt](#onecut) suy ra Định lý 2.1 bằng cách chọn một khối đơn vị. [Bài về tam giác](#triangle-rate) chứng minh chi phí tiệm cận tối ưu cho một số hạng chính xác. [Bài về điểm phổ](#spectral) suy ra cận tiệm cận tổng quát với giả thiết Định lý 1.1 đúng.
+[Chứng minh cho một lát cắt](#onecut) suy ra Định lý 2.1 bằng cách chọn một khối đơn vị. [Bài về tam giác](#triangle-rate) chứng minh chi phí tiệm cận tối ưu cho một số hạng chính xác. [Bài về điểm phổ](#spectral) suy ra cận tiệm cận tổng quát với giả thiết Định lý 1.1 đúng. [Phác thảo chứng minh](#proof-outline) mô tả cách bản thảo lập luận cho định lý đó.
 
 | Được chứng minh trong khóa học này | Định nghĩa từ bản thảo | Khẳng định của bản thảo không được kiểm chứng ở đây |
 |---|---|---|
@@ -79,7 +79,7 @@ flowchart LR
 S1["Chặng 1-2: hạng, định thức con, chuẩn"] --> P["Chứng minh hai vị trí"]
 S3["Chặng 3-4: tensor, trải phẳng"] --> M["Mô hình ATG"]
 S5["Chặng 5: dây nối, ánh xạ cục bộ"] --> M
-S7["Chặng 7: tính chia hết"] --> P
+S6["Chặng 6: tính chia hết"] --> P
 S8["Chặng 8: độ lớn 2-adic"] --> P
 S9["Chặng 9: chỗ, độ cao"] --> M
 P --> M
@@ -201,7 +201,7 @@ $$2^{bs}D=\det(U+V).$$
 
 ### Đếm các cột bắt buộc
 
-Trước hết giả sử $R=\operatorname{rank} Z\le s$. Khai triển bằng tính đa tuyến tính theo từng cột. Khi $s=3$ và $R=1$, các lựa chọn UUU, UUV, UVU và VUU triệt tiêu vì hai cột của $U$ phải phụ thuộc tuyến tính. Bốn lựa chọn còn lại đều chứa ít nhất hai cột của $V$.
+Trước hết giả sử $R=\operatorname{rank} Z\le s$. Khai triển bằng [tính tuyến tính theo từng cột](#determinants). Khi $s=3$ và $R=1$, các lựa chọn UUU, UUV, UVU và VUU triệt tiêu vì hai cột của $U$ phải phụ thuộc tuyến tính. Bốn lựa chọn còn lại đều chứa ít nhất hai cột của $V$.
 
 Tổng quát, bất kỳ nhiều hơn $R$ cột nào của $U$ đều phụ thuộc tuyến tính, vì lấy ma trận con không làm tăng hạng. Do đó mọi số hạng còn lại chứa ít nhất $s-R$ cột của $V$. Rút $2^{b+q}$ ra khỏi mỗi cột đó. Định thức còn lại là số nguyên.
 
@@ -376,9 +376,74 @@ Di chuyển vị trí thứ ba lên cạnh dài nhất của tam giác đó, gi�
 Bao lồi mới là một đoạn thẳng.
 Trọng số mới là $5\cdot3=15$. Ba đơn vị biến mất mặc dù cùng ba vị trí đó vẫn chia sẻ cùng chỉ số tám giá trị.
 
+## Chia sẻ năm bit bằng ba dây chín giá trị | triangle-rate | Sharing five bits with three nine-valued wires | Elementary proof
+
+Hai dây có thể chia sẻ năm bit tại các đỉnh tam giác đều cạnh một với chi phí $10$. Ba dây nhỏ hơn làm được điều đó với chi phí $3\log_2 9\approx9.51$. Ta sẽ dựng các ánh xạ cục bộ rồi chứng minh rằng chi phí mỗi bit có thể tiến tới $3/2$ với **một số hạng chính xác**.
+
+### Ba phép kiểm tra cục bộ
+
+Gán cho ba dây các chỉ số độc lập $i,j,k$ theo modulo $N$. Ba vị trí lần lượt thấy $(i,j),(j,k),(k,i)$. Đây là [tensor nhân ma trận](#mmtensor). Trích xuất một chỉ số chung là bài toán về [hạng dưới](#subrank).
+
+Chọn tập thặng dư $D$ sao cho nếu $a+b=2c$ theo modulo $N$ với $a,b,c\in D$ thì $a=b=c$. Đồng thời yêu cầu phép nhân đôi đơn ánh trên $D$. Mỗi vị trí gửi vectơ cơ sở không đạt về không, còn vectơ đạt được gửi tới vectơ cơ sở mang cặp chỉ số đầu ra. Sau đó mở rộng tuyến tính.
+
+| Vị trí | Giữ lại nếu | Đầu ra |
+|---|---|---|
+| $A$ | $a=j-i\in D$ | $(i,a)$ |
+| $B$ | $b=k-j\in D$ | $(j-b,b)$ |
+| $C$ | $k-i=2c$ với một $c\in D$ | $(i,c)$ |
+
+:::note Ký hiệu
+$|D|$ là số thặng dư trong tập $D$. $D_{ABC}(r)$ là chỉ số chung cỡ $r$ trên các vị trí $A,B,C$. Hai cách dùng chữ $D$ này không liên quan với nhau.
+
+Mọi bộ ba còn lại thỏa $a+b=k-i=2c$, nên ba đầu ra trùng nhau. Ngược lại, mỗi $(i,a)$ xuất hiện đúng một lần, từ $(i,i+a,i+2a)$. Kết quả chính là $D_{ABC}(N|D|)$.
+
+### Thử ba dây chín giá trị
+
+Lấy $N=9$ và $D=\{0,1,3,4\}$. Các giá trị sau khi nhân đôi là $0,2,6,8$. Tổng của hai phần tử phân biệt chỉ có thể là $1,3,4,5,7$, không trùng với danh sách trên. Hãy thử $(7,2,6)$, rồi chỉ đổi dây cuối thành $5$.
+
+```lab
+wiretest
+```
+
+Ta thu được $9\cdot4=36$ chỉ số đường chéo. Giữ cùng $32$ chỉ số ở cả ba vị trí rồi đánh lại chỉ số bằng các chuỗi năm bit. Cả hai sai số đều bằng không, $m=1$, $b=0$ và có thể chọn bất kỳ $q\ge1$.
+
+### Tiến tới chi phí giới hạn
+
+:::theorem Một số hạng chính xác trên tam giác đều cạnh một
+Với $n$ bit chung, chi phí nhỏ nhất khi dùng một tích dây duy nhất rồi áp dụng ánh xạ cục bộ tại ba vị trí này là $3n/2+o(n)$.
+
+:::proof Cận dưới
+Gọi $x,y,z$ là tổng logarit kích thước trên từng cạnh. Ba [cận theo lát cắt](#cutbound) cho $x+y,y+z,z+x\ge n$ vì mọi phép trải phẳng của đích đều có hạng $2^n$. Cộng lại được $2(x+y+z)\ge3n$. Lập luận này dùng cùng một số hạng trên cả ba lát cắt.
+
+Để có cận trên, ta cần các tập $D$ lớn. Phép dựng dùng các vectơ cùng bán kính sau đây là một dạng của phương pháp Behrend. Lấy số nguyên dương $t$, đặt $h=2^t$ và $N=(2h)^t$. Viết số bằng $t$ chữ số trong cơ số $2h$, chỉ dùng các chữ số $0,\ldots,h-1$.
+
+1. Nhóm $h^t$ vectơ chữ số theo tổng bình phương các chữ số. Chọn một nhóm đông nhất làm $D$. Có nhiều nhất $1+t(h-1)^2\le th^2$ nhóm, nên $|D|\ge h^t/(th^2)$.
+2. Cộng hai số như vậy không phát sinh nhớ và tổng luôn nhỏ hơn $N$. Vì thế phép nhân đôi đơn ánh và $a+b=2c$ theo modulo $N$ đúng trên từng chữ số. Vectơ chữ số của $c$ là trung điểm của hai vectơ ứng với $a,b$.
+3. Trung điểm của hai vectơ phân biệt trên cùng mặt cầu nằm hẳn bên trong vì $\Vert(u+v)/2\Vert^2=(\Vert u\Vert^2+\Vert v\Vert^2)/2-\Vert u-v\Vert^2/4$. Vậy $a=b=c$.
+
+Ba phép kiểm tra cục bộ cho ta
+
+$$\log_2(N|D|)\ge2t^2-t-\log_2 t\ge2t^2-2t.$$
+
+Chọn $t$ nhỏ nhất sao cho $2t^2-2t\ge n$ và giữ đúng $2^n$ chỉ số. Vì $2(t-1)(t-2)<n\le2t(t-1)$ nên $n/t^2\to2$. Chi phí là $3\log_2 N=3(t^2+t)$, chia cho $n$ cho ta giới hạn cần tìm.
+
+:::note Phạm vi và tài liệu đọc thêm
+Phép dựng chính xác này hợp lệ trong mô hình rộng hơn. Cận dưới cho **tổng với hai loại sai số** vẫn dựa vào [kết quả phẳng trong bản thảo](#planar). Về định lý cổ điển cho hạng dưới tiệm cận, xem kết quả của Strassen trong [Wigderson và Zuiddam, Định lý 4.22](https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_2025.pdf#page=58).
+
+:::check
+Trước khi cắt bớt, có bao nhiêu bộ ba trong $9^3$ bộ được giữ lại?
+Chọn chỉ số đầu và bước nhảy.
+$9\cdot4=36$.
+36
+
+:::exercise
+Vì sao thêm $2$ vào tập của ví dụ chín giá trị lại làm hỏng phép dựng?
+Thử $a=0,b=2,c=1$.
+Bộ ba $(0,0,2)$ vượt qua cả ba phép kiểm tra nhưng tạo các cặp khác nhau $(0,0),(7,2),(0,1)$. Do đó xuất hiện một phần tử ngoài đường chéo.
+
 ## Đọc định lý trong mặt phẳng | planar | Reading the planar theorem | Preprint claim · Dec 11, 2026
 
-Bài giảng này phân tích [phát biểu của các tác giả](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026). Ta dùng nó như một kết quả được thuật lại. Lập luận sơ cấp ở các bước 1–3 của chặng này chứng minh một trường hợp hai vị trí. Kết quả tổng quát cần thêm công cụ toán học.
+Bài giảng này phân tích [phát biểu của các tác giả](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026). Ta dùng nó như một kết quả được thuật lại. Lập luận sơ cấp ở các bước 1–3 của chặng này chứng minh một trường hợp hai vị trí. Kết quả tổng quát cần thêm công cụ toán học, được mô tả trong bài [phác thảo chứng minh](#proof-outline).
 
 ### Cố định mục tiêu trước
 
@@ -507,67 +572,421 @@ Dùng [hạng dưới](#subrank) để chứng minh $Q(T)\le\varphi(T)\le R(T)$.
 Viết tensor đường chéo thành tổng trực tiếp của các tensor đơn vị cỡ một.
 Vì $\varphi(D_r)=r$, áp dụng tính đơn điệu cho $D_{Q(T)}\le T\le D_{R(T)}$.
 
-## Chia sẻ năm bit bằng ba dây chín giá trị | triangle-rate | Sharing five bits with three nine-valued wires | Elementary proof
+## Khoảng cách giữa các vị trí | site-distance | Distance between sites | Elementary proof
 
-Hai dây có thể chia sẻ năm bit tại các đỉnh tam giác đều cạnh một với chi phí $10$. Ba dây nhỏ hơn làm được điều đó với chi phí $3\log_2 9\approx9.51$. Ta sẽ dựng các ánh xạ cục bộ rồi chứng minh rằng chi phí mỗi bit có thể tiến tới $3/2$ với **một số hạng chính xác**.
+Một [điểm phổ](#spectral) tuân theo ba quy tắc đại số, và không quy tắc nào nhắc đến mặt phẳng. Bài này chỉ ra rằng mỗi điểm phổ vẫn chứa một hình học. Hãy xem giá của một dây nối giữa hai vị trí là khoảng cách giữa chúng. Khi đó các quy tắc buộc phải có bất đẳng thức tam giác, và chúng chặn giá của mọi chỉ số chung bằng các độ dài.
 
-### Ba phép kiểm tra cục bộ
+### Giá của một dây nối
 
-Gán cho ba dây các chỉ số độc lập $i,j,k$ theo modulo $N$. Ba vị trí lần lượt thấy $(i,j),(j,k),(k,i)$. Đây là [tensor nhân ma trận](#mmtensor). Trích xuất một chỉ số chung là bài toán về [hạng dưới](#subrank).
+Cố định một tập hữu hạn $S$ gồm ít nhất hai vị trí và một điểm phổ $\varphi$ cho các tensor trên $S$. Chọn một tỉ lệ $a>0$ và đặt $H(T)=a\log_2\varphi(T)$ với $T\ne0$. Theo ba quy tắc, $H$ không thể tăng qua phép hạn chế, và $H(T\otimes U)=H(T)+H(U)$. Một tensor đơn khác không có $H=0$.
 
-Chọn tập thặng dư $D$ sao cho nếu $a+b=2c$ theo modulo $N$ với $a,b,c\in D$ thì $a=b=c$. Đồng thời yêu cầu phép nhân đôi đơn ánh trên $D$. Mỗi vị trí gửi vectơ cơ sở không đạt về không, còn vectơ đạt được gửi tới vectơ cơ sở mang cặp chỉ số đầu ra. Sau đó mở rộng tuyến tính.
+:::definition Khoảng cách và giá của chỉ số chung
+Với một tập con khác rỗng $P\subseteq S$, gọi $D_P(q)$ là [chỉ số chung](#atgintro) cỡ $q$ trên $P$, với một vectơ cố định khác không tại mọi vị trí còn lại. **Giá trên mỗi bit** của nó là
+$$\delta(P)=H(D_P(2)).$$
+Với hai vị trí, viết $d(x,y)=\delta(\{x,y\})$, giá của một dây nối nhị phân. Ta gọi nó là **khoảng cách** mà $\varphi$ và $a$ gán cho $x$ và $y$.
 
-| Vị trí | Giữ lại nếu | Đầu ra |
-|---|---|---|
-| $A$ | $a=j-i\in D$ | $(i,a)$ |
-| $B$ | $b=k-j\in D$ | $(j-b,b)$ |
-| $C$ | $k-i=2c$ với một $c\in D$ | $(i,c)$ |
+Nếu $P$ chỉ gồm một vị trí thì $D_P(2)$ là tensor đơn, nên $\delta(P)=0$ và $d(x,x)=0$. Hai vị trí khác nhau cũng có thể có khoảng cách $0$; bên dưới có một ví dụ.
 
-:::note Ký hiệu
-$|D|$ là số thặng dư trong tập $D$. $D_{ABC}(r)$ là chỉ số chung cỡ $r$ trên các vị trí $A,B,C$. Hai cách dùng chữ $D$ này không liên quan với nhau.
+:::theorem Chỉ số lớn hơn
+Với mọi cỡ $q\ge1$, $H(D_P(q))=\delta(P)\log_2q$.
 
-Mọi bộ ba còn lại thỏa $a+b=k-i=2c$, nên ba đầu ra trùng nhau. Ngược lại, mỗi $(i,a)$ xuất hiện đúng một lần, từ $(i,i+a,i+2a)$. Kết quả chính là $D_{ABC}(N|D|)$.
+:::proof
+Các chỉ số độc lập trên cùng các vị trí ghép lại được: $D_P(q)\otimes D_P(r)=D_P(qr)$ sau khi nhóm lại. Bỏ bớt giá trị của chỉ số là một phép hạn chế, nên $H(D_P(q))$ không giảm khi $q$ tăng. Với mỗi $n$, chọn số nguyên $k$ sao cho $2^k\le q^n<2^{k+1}$. Khi đó
+$$k\,\delta(P)\le n\,H(D_P(q))\le(k+1)\,\delta(P).$$
+Chia cho $n$. Vì $k/n$ và $(k+1)/n$ đều tiến tới $\log_2q$, ta có điều cần chứng minh.
 
-### Thử ba dây chín giá trị
+Vậy một dây nối cỡ $r$ có giá $d(x,y)\log_2r$, tức độ dài nhân số bit. Đây là [quy tắc chi phí](#atgintro) của mô hình, với khoảng cách của $\varphi$ thay cho khoảng cách trong mặt phẳng.
 
-Lấy $N=9$ và $D=\{0,1,3,4\}$. Các giá trị sau khi nhân đôi là $0,2,6,8$. Tổng của hai phần tử phân biệt chỉ có thể là $1,3,4,5,7$, không trùng với danh sách trên. Hãy thử $(7,2,6)$, rồi chỉ đổi dây cuối thành $5$.
+### Bất đẳng thức tam giác
 
-```lab
-wiretest
-```
+:::theorem Nối hai dây
+Với mọi vị trí $x,y,z$ trong $S$, $d(x,z)\le d(x,y)+d(y,z)$.
 
-Ta thu được $9\cdot4=36$ chỉ số đường chéo. Giữ cùng $32$ chỉ số ở cả ba vị trí rồi đánh lại chỉ số bằng các chuỗi năm bit. Cả hai sai số đều bằng không, $m=1$, $b=0$ và có thể chọn bất kỳ $q\ge1$.
+:::proof
+Lấy một dây nối nhị phân giữa $x$ và $y$ và một dây khác giữa $y$ và $z$. Tổng giá của chúng là $d(x,y)+d(y,z)$. Tại $y$, áp dụng ánh xạ tuyến tính gửi $e_i\otimes e_j$ tới $1$ nếu $i=j$ và tới $0$ nếu không. Phần còn lại là một dây nối nhị phân giữa $x$ và $z$. Phép hạn chế không thể làm tăng $H$.
 
-### Tiến tới chi phí giới hạn
+:::example Khoảng cách của một lát cắt
+Cho $\varphi$ là hạng trải phẳng qua một lát cắt $A\mid B$ và cho $a=1$. Một dây nối nhị phân có hạng $2$ nếu lát cắt tách hai đầu của nó và hạng $1$ nếu không. Vậy $d(x,y)=1$ với hai vị trí bị tách và $d(x,y)=0$ với hai vị trí cùng phía. Tổng quát, $\delta(P)=1$ khi $P$ có vị trí ở cả hai phía, và $\delta(P)=0$ trong trường hợp còn lại.
 
-:::theorem Một số hạng chính xác trên tam giác đều cạnh một
-Với $n$ bit chung, chi phí nhỏ nhất khi dùng một tích dây duy nhất rồi áp dụng ánh xạ cục bộ tại ba vị trí này là $3n/2+o(n)$.
+Một lát cắt chỉ cho biết một vị trí nằm ở phía nào. Lấy trung bình khoảng cách của nhiều lát cắt có thể cho độ dài thông thường, như trong [lập luận hình chiếu](#geometry). Nhưng bài [một lát cắt chưa đủ](#cuts) đã chỉ ra rằng trung bình các log hạng vi phạm quy tắc cho tổng. Việc cần làm là tìm **một** $\varphi$ duy nhất mà khoảng cách của chính nó là độ dài trong mặt phẳng.
 
-:::proof Cận dưới
-Gọi $x,y,z$ là tổng logarit kích thước trên từng cạnh. Ba [cận theo lát cắt](#cutbound) cho $x+y,y+z,z+x\ge n$ vì mọi phép trải phẳng của đích đều có hạng $2^n$. Cộng lại được $2(x+y+z)\ge3n$. Lập luận này dùng cùng một số hạng trên cả ba lát cắt.
+### Chỉ số chung nằm giữa hai độ dài
 
-Để có cận trên, ta cần các tập $D$ lớn. Phép dựng dùng các vectơ cùng bán kính sau đây là một dạng của phương pháp Behrend. Lấy số nguyên dương $t$, đặt $h=2^t$ và $N=(2h)^t$. Viết số bằng $t$ chữ số trong cơ số $2h$, chỉ dùng các chữ số $0,\ldots,h-1$.
+:::theorem Cận theo đường kính và theo cây
+Cho $P\subseteq S$ có ít nhất hai vị trí. Nối các vị trí của $P$ bằng một cây có tập đỉnh đúng là các vị trí này, và gọi $E$ là tập cạnh của nó. Khi đó
+$$\max_{x,y\in P}d(x,y)\ \le\ \delta(P)\ \le\ \sum_{xy\in E}d(x,y).$$
 
-1. Nhóm $h^t$ vectơ chữ số theo tổng bình phương các chữ số. Chọn một nhóm đông nhất làm $D$. Có nhiều nhất $1+t(h-1)^2\le th^2$ nhóm, nên $|D|\ge h^t/(th^2)$.
-2. Cộng hai số như vậy không phát sinh nhớ và tổng luôn nhỏ hơn $N$. Vì thế phép nhân đôi đơn ánh và $a+b=2c$ theo modulo $N$ đúng trên từng chữ số. Vectơ chữ số của $c$ là trung điểm của hai vectơ ứng với $a,b$.
-3. Trung điểm của hai vectơ phân biệt trên cùng mặt cầu nằm hẳn bên trong vì $\Vert(u+v)/2\Vert^2=(\Vert u\Vert^2+\Vert v\Vert^2)/2-\Vert u-v\Vert^2/4$. Vậy $a=b=c$.
+:::proof
+*Cận dưới.* Bắt đầu từ $D_P(2)$ và giữ lại hai vị trí $x,y$. Tại mọi vị trí khác, gửi mỗi vectơ cơ sở tới $1$. Còn lại một dây nối nhị phân giữa $x$ và $y$.
+*Cận trên.* Đặt một dây nối nhị phân trên mỗi cạnh của cây. Tại mỗi vị trí chỉ giữ các tổ hợp trong đó mọi chỉ số đi tới vị trí đó bằng nhau. Cây là liên thông nên mọi chỉ số bằng nhau, và kết quả là $D_P(2)$. Giá của các dây là tổng độ dài của chúng.
 
-Ba phép kiểm tra cục bộ cho ta
+:::theorem Ba vị trí tốn nhiều nhất nửa chu vi
+Với ba vị trí bất kỳ $x,y,z$ và một điểm phổ bất kỳ,
+$$2\,\delta(\{x,y,z\})\le d(x,y)+d(y,z)+d(z,x).$$
 
-$$\log_2(N|D|)\ge2t^2-t-\log_2 t\ge2t^2-2t.$$
+:::proof
+[Phép dựng ba dây](#triangle-rate) biến ba dây nối cỡ $N$ thành một chỉ số chung cỡ $N|D|$. Các ánh xạ cục bộ của nó không hề nhắc đến độ dài, nên nó dùng được cho mọi cách đặt ba vị trí. Với lựa chọn $\log_2N=t^2+t$, nó đạt $\log_2(N|D|)\ge2t^2-2t$. Do đó
+$$(2t^2-2t)\,\delta(\{x,y,z\})\le(t^2+t)\bigl(d(x,y)+d(y,z)+d(z,x)\bigr).$$
+Chia cho $t^2$ rồi cho $t\to\infty$.
 
-Chọn $t$ nhỏ nhất sao cho $2t^2-2t\ge n$ và giữ đúng $2^n$ chỉ số. Vì $2(t-1)(t-2)<n\le2t(t-1)$ nên $n/t^2\to2$. Chi phí là $3\log_2 N=3(t^2+t)$, chia cho $n$ cho ta giới hạn cần tìm.
+Cận theo cây cho tổng hai cạnh ngắn hơn. Theo bất đẳng thức tam giác, nửa chu vi không bao giờ lớn hơn tổng đó.
 
-:::note Phạm vi và tài liệu đọc thêm
-Phép dựng chính xác này hợp lệ trong mô hình rộng hơn. Cận dưới cho **tổng với hai loại sai số** vẫn dựa vào [kết quả phẳng trong bản thảo](#planar). Về định lý cổ điển cho hạng dưới tiệm cận, xem kết quả của Strassen trong [Wigderson và Zuiddam, Định lý 4.22](https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_2025.pdf#page=58).
+### Di chuyển một chỉ số
+
+:::theorem Giá của việc di chuyển
+Cho $T\ne0$ có một chỉ số cỡ $q$ tại vị trí $x$, và gọi $T'$ là cùng tensor đó sau khi chỉ số này được chuyển đến $y$. Khi đó $|H(T')-H(T)|\le d(x,y)\log_2q$.
+
+:::proof
+Gắn thêm một dây nối cỡ $q$ giữa $x$ và $y$. Tại $x$, giữ các cặp trong đó chỉ số của $T$ trùng với đầu dây, và gửi mỗi cặp như vậy tới $1$. Đầu kia của dây giờ mang chỉ số đó tại $y$. Vậy $T'$ là một hạn chế của tích tensor giữa $T$ và dây nối, và $H(T')\le H(T)+d(x,y)\log_2q$. Chuyển ngược lại cho bất đẳng thức còn lại.
+
+Điều này biến $H$ thành một hàm liên tục theo vị trí. Nếu các vị trí dịch chuyển một chút, giá trị của một tensor cố định thay đổi một chút.
+
+### Không gian phẳng: khi khoảng cách là Euclid
+
+Bây giờ cho các vị trí là những điểm của $\mathbb{R}^k$ và đòi hỏi có giá trị $H$ cho mọi cách đặt hữu hạn. Các giá trị ứng với những cách đặt khác nhau phải **tương thích**: thêm hoặc bớt một vị trí chỉ mang một vectơ cố định không làm thay đổi gì.
+
+:::definition Không gian phẳng
+Một **không gian phẳng phổ $k$ chiều** (spectral flat) là một hệ giá trị tương thích như vậy cho mọi tập hữu hạn điểm trong $\mathbb{R}^k$, với $d(x,y)=|x-y|$ cho mọi cặp điểm.
+
+Trên một không gian phẳng, giá của một dây nối bằng độ dài thật của nó nhân số bit. Các cận ở trên vẫn đúng, nhưng riêng chúng chưa xác định được giá của một tam giác.
+
+:::claim Giá trên không gian phẳng
+Định lý 4.2 của [bản thảo](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf) phát biểu rằng trên một không gian phẳng, $\delta(P)$ bằng độ rộng trung bình chuẩn hóa của $P$. Với $k=2$, đó là nửa chu vi của bao lồi, tức [trọng số](#geometry) dùng trong khóa học này. Định lý 1.1 phát biểu rằng có những hệ như vậy trên mặt phẳng, và Định lý 5.8 phát biểu rằng có không gian phẳng ở mọi số chiều, ngay cả với phép so sánh cho phép cả hai loại sai số.
+
+:::claim Mặt phẳng là trường hợp cực trị
+Giả sử các vị trí thuộc một không gian đầy đủ loại này, trong đó hai điểm bất kỳ được nối bằng một đường ngắn nhất. Định lý 3.4 phát biểu rằng với trung điểm $m$ của $x$ và $y$ và mọi điểm $z$,
+$$d(z,m)^2\le\tfrac12d(z,x)^2+\tfrac12d(z,y)^2-\tfrac14d(x,y)^2.$$
+Trong mặt phẳng, đây là đẳng thức. Vậy hình học của giá có thể phẳng, hoặc tỏa ra nhanh hơn mặt phẳng, nhưng không bao giờ cong như mặt cầu.
 
 :::check
-Trước khi cắt bớt, có bao nhiêu bộ ba trong $9^3$ bộ được giữ lại?
-Chọn chỉ số đầu và bước nhảy.
-$9\cdot4=36$.
-36
+Một điểm phổ gán khoảng cách $3$ cho hai vị trí $x$ và $y$. $H$ có thể thay đổi nhiều nhất bao nhiêu khi một chỉ số cỡ $16$ chuyển từ $x$ đến $y$?
+Nhân khoảng cách với số bit.
+Chỉ số có $\log_216=4$ bit, nên thay đổi nhiều nhất là $3\cdot4=12$.
+12
+
+:::check
+Trên một không gian phẳng, ba vị trí tạo thành tam giác có các cạnh $3$, $4$ và $5$. Với cây tốt nhất, cận theo cây cho $\delta$ của ba vị trí là bao nhiêu?
+Một cây trên ba vị trí có hai cạnh.
+Dùng hai cạnh ngắn hơn: $3+4=7$.
+7
 
 :::exercise
-Vì sao thêm $2$ vào tập của ví dụ chín giá trị lại làm hỏng phép dựng?
-Thử $a=0,b=2,c=1$.
-Bộ ba $(0,0,2)$ vượt qua cả ba phép kiểm tra nhưng tạo các cặp khác nhau $(0,0),(7,2),(0,1)$. Do đó xuất hiện một phần tử ngoài đường chéo.
+Ba điểm của một không gian phẳng nằm trên một đường thẳng tại các tọa độ $0$, $1$ và $3$. Tìm $\delta$ của ba điểm mà không dùng khẳng định nào của bản thảo.
+So sánh cận theo đường kính với cây nằm dọc theo đường thẳng.
+Đường kính là $3$. Cây có các cạnh từ $0$ đến $1$ và từ $1$ đến $3$ có độ dài $1+2=3$. Hai cận trùng nhau, nên $\delta=3$, bằng nửa chu vi của bao lồi suy biến thành đoạn thẳng.
+
+:::exercise
+Lấy lát cắt tách $x$ khỏi $y$ và $z$, với $a=1$. Tính cả hai vế của định lý ba vị trí.
+Tìm ba khoảng cách trước.
+$d(x,y)=d(z,x)=1$ và $d(y,z)=0$, nên vế phải bằng $2$. Chỉ số chung đi qua lát cắt, nên $\delta=1$ và vế trái bằng $2$. Định lý đúng với dấu bằng.
+
+### Tóm tắt
+
+- $d(x,y)=H(D_{\{x,y\}}(2))$ đối xứng, không âm và thỏa mãn bất đẳng thức tam giác.
+- Một chỉ số chung cỡ $q$ trên $P$ có giá $\delta(P)\log_2q$, và $\delta(P)$ nằm giữa đường kính của $P$ và độ dài của mọi cây trên $P$.
+- Với mọi điểm phổ, ba vị trí tốn nhiều nhất nửa chu vi trên mỗi bit. Việc giá đúng bằng nửa chu vi trên không gian phẳng là một khẳng định của bản thảo.
+- Di chuyển một chỉ số cỡ $q$ qua khoảng cách $d$ làm $H$ thay đổi nhiều nhất $d\log_2q$.
+
+Bài tiếp theo phác thảo cách bản thảo kết hợp một không gian phẳng với hai loại sai số.
+
+## Bản thảo chứng minh cận dưới như thế nào | proof-outline | How the preprint proves the bound | Preprint claim
+
+[Định lý trong mặt phẳng](#planar) nói rằng phép xấp xỉ với hai loại sai số không thể rẻ hơn trọng số nửa chu vi. Khóa học đã chứng minh trường hợp [một lát cắt cố định](#onecut) và dùng phát biểu tổng quát như một kết quả được thuật lại. Bài này đi theo lập luận của chính bản thảo: nó kết hợp những ý tưởng nào, theo thứ tự nào, và những bước nào bạn đã có thể tự kiểm tra. Đây là một bản đồ của chứng minh, không phải một chứng minh.
+
+### Vì sao hạng qua các lát cắt là chưa đủ
+
+Bản thảo so sánh hai tensor trên tam giác đều cạnh một. Tensor thứ nhất là chỉ số chung $Y=D_{ABC}(d)$. Tensor thứ hai là
+$$U=\sum_{j=2}^{d}\bigl(e_1\otimes e_j\otimes e_j+e_j\otimes e_1\otimes e_j+e_j\otimes e_j\otimes e_1\bigr).$$
+
+Cả hai có hạng $d$ qua mỗi lát cắt trong ba lát cắt. Với $U$, các hàng tại mỗi vị trí đều khác không và có các giá rời nhau. Nhưng $U$ là tổng của ba dây nối cỡ $d-1$, mỗi dây kèm một vectơ cố định tại vị trí thứ ba. Số hạng lớn nhất của nó tốn $\log_2(d-1)$, trong khi $Y$ có trọng số $\tfrac32\log_2d$. Vậy không lập luận nào chỉ nhìn vào ba hạng theo lát cắt có thể chứng minh cận trong mặt phẳng. Cần có [quy tắc cho tổng](#spectral) của một điểm phổ, cùng với một điểm phổ có [khoảng cách](#site-distance) là độ dài trong mặt phẳng.
+
+### Bất đẳng thức cần chứng minh
+
+:::note Ký hiệu
+- $w(Y)$ là trọng số nửa chu vi, $\operatorname{diam}(S)$ là khoảng cách lớn nhất giữa hai vị trí, và $\Delta(S)$ là nửa chu vi bao lồi của mọi vị trí.
+- $\mathcal P(T)$ là cận trên nhỏ nhất (supremum) của $H(T)$ trên mọi hệ tương thích trên mặt phẳng gán cho mỗi dây nối nhị phân đúng độ dài của nó.
+- $D_Y$ là số tất cả các phần tử của $Y$, kể cả các số không.
+
+:::claim Cận với hai loại sai số, phương trình (1.1)
+Cho $Y$ là tích của các chỉ số chung và $Y=Z+G+L$ với $2^bZ$ nguyên và $G$ chia hết cho $2^q$. Đặt
+$$\alpha=\log_2\!\Bigl(1+3\,\frac{\Vert L\Vert_F}{\Vert Y\Vert_F}\Bigr),\qquad\beta=\frac{b}{b+q}.$$
+Nếu $\alpha+\beta<1$ thì
+$$(1-\alpha-\beta)\bigl(w(Y)-\mathcal P(Z)\bigr)\le(\alpha+\beta)\operatorname{diam}(S)\log_2D_Y+\Delta(S)\log_23.$$
+
+Áp dụng cho $n$ bản sao, bất đẳng thức này cho cận tiệm cận của định lý trong mặt phẳng. [Bài về điểm phổ](#spectral) thực hiện phép suy diễn đó.
+
+### Bước 1: một phép so sánh cho phép cả hai loại sai số
+
+Một điểm phổ thông thường tôn trọng các phép hạn chế chính xác. Chứng minh cần những điểm phổ còn chịu được hai loại sai số.
+
+:::definition So sánh modular (dạng giản lược)
+Viết $X\preceq Y$ nếu với mọi $\varepsilon>0$ và mọi số nguyên $c\ge1$, mọi $n$ đủ lớn đều có một phân tích
+$$X^{\otimes n}=P_n+G_n+L_n.$$
+Ở đây $P_n$ là tổng của nhiều nhất $2^{\varepsilon n}$ hạn chế của $Y^{\otimes n}$, các phần tử của $G_n$ là bội nguyên của $2^{cn}$, và các phần tử của $L_n$ có giá trị tuyệt đối nhiều nhất $2^{-cn}$. Các ánh xạ cục bộ có phần tử nhị nguyên, tức là phân số có mẫu là lũy thừa của hai, với $O(n)$ bit. Một **điểm phổ modular** là một điểm phổ còn thỏa mãn $\varphi(X)\le\varphi(Y)$ mỗi khi $X\preceq Y$.
+
+Cả hai sai số phải tốt ở **mọi** tốc độ mũ $c$. Các hạng trải phẳng thỏa mãn điều kiện này. Chứng minh là lập luận định thức của [trường hợp hai vị trí](#lower): một số nguyên khác không modulo hai không thể gần bằng không.
+
+:::claim Có những khoảng cách Euclid
+Với mọi số chiều $k$, có một không gian phẳng phổ $k$ chiều tạo từ các điểm phổ modular (Định lý 5.8). Đây là phần khó nhất của bản thảo, và Bước 4 sẽ quay lại với nó.
+
+Trên một không gian phẳng như vậy, một tổng các mạng rẻ xấp xỉ $m$ bản sao với sai số tốt hơn mọi tốc độ $2^{-cm}$ phải tốn ít nhất $m\,w(Y)-o(m)$ (Định lý 6.1). Các sai số cho trước trong (1.1) là những số cố định, không nhỏ theo hàm mũ. Bước tiếp theo tạo ra độ chính xác còn thiếu.
+
+### Bước 2: lặp lại phép xấp xỉ trong một hộp lớn
+
+Trước hết lấy một dây nối trên đường thẳng, tức $Y=I_d$ với hai đầu ở các vị trí $0$ và $1$. Cắt đoạn thẳng thành $R$ phần. Ma trận đơn vị là tích của $R$ ma trận đơn vị, mỗi phần một ma trận:
+
+$$I_d=I_d\,I_d\cdots I_d.$$
+
+Thay $I_d=Z+G+L$ vào mỗi thừa số rồi khai triển. Kết quả là một tổng gồm $3^R$ từ viết bằng các chữ Z, G và L. Có thể bỏ đi hai loại từ.
+
+:::theorem Các từ có nhiều sai số
+Giả sử một từ có độ dài $n$ chứa $g$ chữ G và $l$ chữ L.
+1. Nếu $g>un$ với $u>\beta$, các phần tử của nó chia hết cho $2^{cn}$ với một $c>0$ cố định.
+2. Giả sử mỗi chữ L đóng góp một thừa số $\epsilon$ vào độ lớn của từ và mỗi chữ khác nhiều nhất $1+\epsilon$. Khi đó các từ có $l>vn$ có tổng độ lớn nhiều nhất $\bigl(2^{-v}(1+3\epsilon)\bigr)^n$, và đại lượng này tiến tới không theo hàm mũ khi $v>\alpha=\log_2(1+3\epsilon)$.
+
+:::proof
+1. Mỗi chữ G đóng góp thừa số $2^q$. Các chữ Z và L có mẫu nhiều nhất $2^b$, vì $L=Y-Z-G$. Từ đó chia hết cho $2^{qg-b(n-g)}$, và số mũ lớn hơn $(uq-(1-u)b)n$. Đại lượng này dương đúng khi $u>b/(b+q)$.
+2. Tổng nhiều nhất là $\sum_{j>vn}\binom nj\epsilon^j(1+\epsilon)^{n-j}$. Với $j>vn$ ta có thể chèn thêm thừa số $2^{j-vn}\ge1$. Khi đó định lý nhị thức cho cận $2^{-vn}(2\epsilon+1+\epsilon)^n$.
+
+Vậy số ô lát $n$ tạo ra độ chính xác, dù $\epsilon$ và $q$ được giữ cố định. Giả thiết trong phần thứ hai không đúng với mọi ma trận. Bản thảo làm cho nó đúng theo nghĩa trung bình bằng cách đổi nhãn các chỉ số bên trong với dấu và hoán vị ngẫu nhiên.
+
+Trong mặt phẳng, cùng ý tưởng đó dùng một hộp gồm $R\times R$ bản sao thu nhỏ, gọi là các ô lát (tile). Với một chỉ số được ba vị trí trở lên dùng chung, một chuỗi là không đủ. Bản thảo nối các ô lát kề nhau bằng các **phép kiểm tra chẵn lẻ** (parity check): tại mỗi điểm lưới, các ký hiệu cỡ $q_\nu$ đi tới đó phải có tổng bằng không modulo $q_\nu$. Nếu biết mọi ký hiệu trừ một, ký hiệu cuối cùng được xác định.
+
+:::example Thể tích so với biên
+Một hộp $R\times R$ ô lát có $R^2$ ô nhưng chỉ có khoảng $4R$ ô ở biên. Độ chính xác tăng theo thể tích. Số chỉ số mở tăng theo biên. Với $R=100$, đó là $10000$ so với khoảng $400$, nên có khoảng $25$ ô lát cho mỗi ô ở biên. Tỉ số này tăng không giới hạn.
+
+### Bước 3: đếm những gì đi qua biên
+
+Chọn một hướng trong mặt phẳng và quét hộp theo hướng đó. Các chỉ số đi vào ở biên xác định mọi chỉ số bên trong, từng ô lát một, thông qua các phép kiểm tra chẵn lẻ. Vậy tensor lý tưởng trên biên mang đúng số bit độc lập của các chỉ số đi vào.
+
+:::claim Thông lượng qua biên, Bổ đề 7.1
+Trên một không gian phẳng modular, một xấp xỉ có độ chính xác cao của tensor biên này tốn ít nhất trung bình, trên mọi hướng, của tổng vị trí theo hướng đó nhân số bit trên các chỉ số đi vào. Với hộp đang xét, trung bình này là $w(Y)$ cho mỗi ô lát trước khi thu nhỏ. Đây chính là phép lấy trung bình đã biến [độ rộng hình chiếu](#geometry) thành nửa chu vi.
+
+Các từ được giữ lại cho một cận trên. Trên toàn hộp, tỉ lệ chữ L nhiều nhất khoảng $\alpha$, tỉ lệ chữ G nhiều nhất khoảng $\beta$, và phần còn lại là chữ Z. Mọi vị trí của một ô lát đều phải biết chữ nào được chọn, nên lựa chọn đó lại là một chỉ số chung trên $S$. Cỡ của nó trên mỗi ô lát do [entropy](#entropy) của ba tỉ lệ quyết định, nhiều nhất là $\log_23$ bit. Các số hạng sai số tốn nhiều nhất $w(Y)+\operatorname{diam}(S)\log_2D_Y$, bằng cách dồn mọi chỉ số về một vị trí. So sánh chi phí và thông lượng cho mỗi ô lát ta được
+
+$$w(Y)\le(1-\alpha-\beta)\,\mathcal P(Z)+(\alpha+\beta)\bigl(w(Y)+\operatorname{diam}(S)\log_2D_Y\bigr)+\Delta(S)\log_23.$$
+
+Chuyển $(\alpha+\beta)w(Y)$ sang vế trái, ta được (1.1).
+
+### Bước 4: vì sao có không gian phẳng
+
+Phép dựng là một quy nạp theo số chiều $k$. Có một đường thẳng modular vì một hạng trải phẳng cho khoảng cách một giữa hai vị trí bị tách, và đoạn thẳng giữa chúng có thể được lấp đầy rồi phóng to. Giả sử có một không gian phẳng modular $k$ chiều nhưng không có không gian phẳng modular $(k+1)$ chiều.
+
+1. **Không có hình lập phương.** Khi đó các đỉnh của một hình lập phương Euclid $(k+1)$ chiều thậm chí không thể được xấp xỉ bằng khoảng cách của bất kỳ điểm phổ modular nào. Bản thảo dùng điều này để thay các nhóm dây nối xếp như một hình lập phương bằng một nguồn dây có tổng độ dài nhỏ hơn, sai khác hai loại sai số.
+2. **Nén một phép tính.** Lấy một chương trình rất lớn dựng từ các cổng nhỏ, có ít đầu vào và đầu ra. Xem các dây bên trong nó như cạnh của những hình lập phương và thay chúng bằng những dây rẻ hơn.
+3. **Mô phỏng kết quả.** Mạng đã nén được chạy như một phép tính có bộ nhớ. Mỗi lần truy cập bộ nhớ được xác minh bằng cách kiểm tra rằng một danh sách địa chỉ là một hoán vị, như trong một mạng sắp xếp.
+4. **Lặp lại.** Các hoán vị được định tuyến với địa chỉ ngày càng ngắn, mỗi vòng tiết kiệm một lũy thừa cố định.
+5. **Mâu thuẫn.** Cuối cùng, $E$ dây nối dài $2$ có thể được mô phỏng với chi phí nhiều nhất $(2-\delta)E$, với $\delta>0$ cố định. Các sai số nhỏ theo hàm mũ, và các mẫu số có nhiều nhất $E^{1+o(1)}$ bit. Bước 2 và Bước 3 trên không gian phẳng $k$ chiều sẵn có không cho phép điều này.
+
+Nói ngắn gọn: nếu không gian hết chiều, mọi phép tính đều có thể được nén mãi mãi, kể cả một phép tính chỉ chuyển tiếp đầu vào của nó.
+
+Với $k=1$, cận dưới cần dùng ở điểm 5 là một phát biểu về một ma trận, và nó suy ra từ [định lý cho một lát cắt cố định](#onecut) đã được chứng minh trong khóa học này.
+
+### Thứ tự của lập luận
+
+```mermaid
+flowchart TD
+A["Cận cho một lát cắt<br/>Mục 2"] --> L["Đường thẳng modular, k = 1"]
+L --> F["Không gian phẳng modular k chiều"]
+F --> H["Độ chính xác cao và thông lượng qua biên<br/>Mục 6-7"]
+H --> B["Hộp ô lát, cận với hai loại sai số<br/>Mục 8"]
+B --> I["Lập luận nén<br/>Mục 9-15"]
+I --> F
+B --> T["Định lý trong mặt phẳng, k = 2"]
+B --> N["Trường số<br/>Mục 16"]
+```
+
+| Bước | Tình trạng trong khóa học |
+|---|---|
+| Cận hạng trên một lát cắt | Đã chứng minh: [loss](#loss), [lower](#lower), [compare](#compare), [onecut](#onecut) |
+| Quy tắc cho tổng, khoảng cách, cận trên cho ba vị trí | Đã chứng minh: [spectral](#spectral), [site-distance](#site-distance), [triangle-rate](#triangle-rate) |
+| Tính chia hết và độ lớn của các từ | Đã chứng minh ở trên, với giả thiết về độ lớn của L |
+| Không gian phẳng, giá của chỉ số chung trên đó, thông lượng qua biên, phép nén | Khẳng định của bản thảo, chưa được kiểm chứng ở đây |
+
+:::check
+Cho $b=1$ và $q=3$. $\beta$ bằng bao nhiêu?
+Dùng $\beta=b/(b+q)$.
+$1/(1+3)=0.25$.
+0.25|1/4|0,25
+
+:::check
+Giữ $b=1$ và $q=3$. Một từ có $100$ chữ, trong đó $40$ chữ là G. Từ đó chắc chắn chia hết cho lũy thừa nào của hai? Nhập số mũ.
+Mỗi chữ G đóng góp $3$, và mỗi chữ còn lại có thể làm mất $1$.
+Số mũ là $3\cdot40-1\cdot60=60$.
+60
+
+:::exercise
+Suy ra (1.1) từ phép so sánh chi phí và thông lượng ở Bước 3.
+Gom các số hạng chứa $w(Y)$.
+Viết $\gamma=\alpha+\beta$. Phép so sánh nói rằng $w(Y)\le(1-\gamma)\mathcal P(Z)+\gamma w(Y)+\gamma\operatorname{diam}(S)\log_2D_Y+\Delta(S)\log_23$. Trừ $\gamma w(Y)$ và $(1-\gamma)\mathcal P(Z)$ ở cả hai vế. Vế trái trở thành $(1-\gamma)(w(Y)-\mathcal P(Z))$, và đó chính là (1.1).
+
+:::exercise
+Chứng minh rằng cả ba phép trải phẳng của $U$ có hạng $d$.
+Xét các hàng tại vị trí $A$ và dùng tính đối xứng của $U$.
+Hàng ứng với $e_1$ có các số một ở các cột $(j,j)$ với $2\le j\le d$. Hàng ứng với $e_j$, $j\ge2$, có các số một ở $(1,j)$ và $(j,1)$. Cả $d$ hàng này khác không và không có hai hàng nào cùng có số một ở một cột, nên chúng độc lập. Tensor không đổi khi hoán vị ba vị trí, nên các lát cắt khác cho cùng hạng.
+
+### Tóm tắt
+
+- Hạng qua các lát cắt không phân biệt được $Y$ với tổng rẻ hơn $U$, nên chứng minh cần một phiếm hàm duy nhất có quy tắc cho tổng và có khoảng cách Euclid.
+- Lặp lại phép xấp xỉ trong một hộp biến các sai số cố định thành các sai số nhỏ theo hàm mũ. Thể tích cung cấp độ chính xác, còn biên cung cấp các chỉ số.
+- So sánh chi phí của các từ được giữ lại với thông lượng qua biên cho cận với hai loại sai số.
+- Các không gian phẳng được dựng bằng quy nạp theo số chiều. Nếu thiếu chiều tiếp theo, các phép tính có thể được nén xuống dưới một cận đã chứng minh.
+- Các bước được ghi là khẳng định chưa được kiểm tra ở đây, và bản thảo chưa qua bình duyệt.
+
+Bài tiếp theo cho thấy vì sao một cận về tensor lại nói được điều gì đó về các con số.
+
+## Từ cận dưới đến lý thuyết số | trace-bound | From the bound to number theory | Preprint claim
+
+Chặng 9 gặp đi gặp lại một trở ngại: một số nguyên không thể nhỏ tại mọi [chỗ](#places) cùng một lúc. Bài này biến trở ngại đó thành một giới hạn cho phép xấp xỉ, trước hết với từng con số rồi với tensor. Phiên bản tensor dùng cả hai loại sai số của [mô hình](#atgintro) cùng một lúc, và đó là lý do bản thảo gọi chủ đề của mình là số học.
+
+### Một số tại hai chỗ
+
+Lấy $\alpha=a+b\sqrt2$ với $a,b$ nguyên. Hai phép nhúng thực gửi nó tới $\sigma_1(\alpha)=a+b\sqrt2$ và $\sigma_2(\alpha)=a-b\sqrt2$. Tổng của chúng là [vết](#trace) $2a$.
+
+:::theorem Hai mục tiêu loại trừ nhau
+Không có $\alpha=a+b\sqrt2$ nào với $a,b$ nguyên thỏa mãn cả $|\sigma_1(\alpha)-1|<\tfrac12$ và $|\sigma_2(\alpha)|<\tfrac12$.
+
+:::proof
+Giả sử cả hai bất đẳng thức đều đúng. Khi đó vết $\sigma_1(\alpha)+\sigma_2(\alpha)$ nằm thực sự giữa $0$ và $2$. Nhưng nó bằng $2a$, một số nguyên chẵn. Không có số nguyên chẵn nào nằm giữa $0$ và $2$.
+
+Chứng minh có hai phần, và mọi phiên bản về sau đều giữ chúng. Số học nói rằng vết **chia hết**. Giải tích nói rằng vết **gần mục tiêu**. Không số nào làm được cả hai.
+
+Mẫu số làm kết luận yếu đi. Số $\tfrac12+\tfrac5{14}\sqrt2$ cách $1$ không quá $0.006$ tại chỗ thứ nhất và cách $0$ không quá $0.006$ tại chỗ thứ hai. Vì vậy một phiên bản định lượng phải tính đến [độ cao](#heights) của $\alpha$.
+
+### Chọn một nhân tử
+
+Giả sử chỉ một trong các chỗ cho thông tin hữu ích về $\alpha$. Ta có thể thay $\alpha$ bằng $\xi\alpha$, trong đó nhân tử $\xi$ là một phần tử của trường do ta chọn. Ta muốn
+
+- $\xi$ chia hết cho $2^q$, để vết của $\xi\alpha$ chia hết cho $2^q$ mỗi khi $\alpha$ không có mẫu số;
+- $\sigma(\xi)$ gần $1$ tại chỗ mà ta quan tâm;
+- $\sigma(\xi)$ gần $0$ tại các chỗ khác.
+
+:::example Cái giá của một nhân tử
+Lấy $\xi=8(27-19\sqrt2)$. Nó chia hết cho $2^3$, và
+$$\sigma_1(\xi)\approx1.0395,\qquad\sigma_2(\xi)\approx430.96,\qquad\sigma_1(\xi)\,\sigma_2(\xi)=64\cdot(27^2-2\cdot19^2)=448.$$
+Hai mong muốn đầu được thỏa mãn. Mong muốn thứ ba thất bại nặng nề, và buộc phải như vậy. Với $\xi=2^q\eta$ khác không và $\eta$ thuộc $\mathbb{Z}[\sqrt2]$, tích bằng $4^q$ nhân với số nguyên khác không $N(\eta)$. Vậy $|\sigma_1(\xi)|\approx1$ buộc $|\sigma_2(\xi)|$ phải vào khoảng $4^q$ hoặc lớn hơn.
+
+Việc nhỏ tại số nguyên tố $2$ và được kiểm soát tại một chỗ thực phải được trả giá bằng việc lớn ở một nơi khác. Trên $\mathbb{Q}$, cái giá đó có thể chuyển sang một số nguyên tố khác.
+
+:::theorem Một nhân tử trên các số hữu tỉ
+Với mọi $q\ge1$ và $\eta>0$, có một phân số $\xi=2^qm/3^k$ với các số nguyên $m$ và $k\ge0$ sao cho $|\xi-1|\le\eta$.
+
+:::proof
+Chọn $k$ sao cho $2^q/(2\cdot3^k)\le\eta$, và gọi $m$ là một số nguyên gần $3^k/2^q$ nhất. Khi đó $|m-3^k/2^q|\le\tfrac12$. Nhân với $2^q/3^k$.
+
+Với $q=3$ và $k=4$, $3^4/8=10.125$, nên $m=10$ và $\xi=80/81$. Số $\xi$ này chia hết cho $8$ và gần $1$, và mẫu số $3^4$ làm nó lớn tại số nguyên tố $3$.
+
+:::claim Bổ đề phủ, Bổ đề 16.3
+Trên một trường số $K$ bậc $r$, tại mỗi chỗ $v$ hãy cho trước một mục tiêu và một sai số cho phép cỡ $2^{r_v}$ quanh nó, trong đó tại hầu hết các số nguyên tố chỉ yêu cầu tính nguyên. Viết $d_v$ cho bậc địa phương tại $v$ chia cho $r$. Có một phần tử của $K$ thỏa mãn mọi điều kiện này nếu
+$$\sum_vd_vr_v\ge\log_2\bigl(r\,|\operatorname{disc}K|^{1/r}\bigr).$$
+Ở đây $\operatorname{disc}K$ là biệt thức của $K$, một số nguyên chỉ phụ thuộc vào trường. Với $\mathbb{Q}(\sqrt2)$ nó bằng $8$.
+
+Tổng này là một ngân sách. Yêu cầu chặt có $r_v$ âm, và yêu cầu rộng rãi có $r_v$ dương. Chứng minh kết hợp định lý thặng dư Trung Hoa tại các số nguyên tố với một phát biểu về dàn (lattice) tại các chỗ thực và phức.
+
+### Cùng lập luận đó cho tensor
+
+Bây giờ cho $T$ là một tensor có các phần tử thuộc một trường số $K$. Áp dụng một phép nhúng $\sigma$ vào mọi phần tử cho một tensor phức $\sigma(T)$. Giả sử tại một phép nhúng thực $\iota$, tensor $\iota(T)$ rất gần một tích $Y$ của các chỉ số chung. Cũng giả sử rằng tại một số chỗ khác, gọi là các chỗ **được chọn**, $\sigma(T)$ rất gần một mạng rẻ $A_\sigma$. Viết $C$ cho tập các phép nhúng ứng với những chỗ này.
+
+Chọn $\xi$ sao cho vết chia hết cho $2^q$, với $\sigma(\xi)$ gần $1$ tại $\iota$, gần $0$ tại các chỗ không được chọn, và lớn đến mức cần thiết tại các chỗ được chọn. Cộng các số hạng theo từng phần tử:
+
+$$G=\sum_\sigma\sigma(\xi)\,\sigma(T)=Y+A+R,\qquad A=\sum_{\sigma\in C}\sigma(\xi)\,A_\sigma.$$
+
+Ở đây $R$ gom mọi thứ đã bị xấp xỉ. Sắp xếp lại ta được
+
+$$Y=(-A)+G-R.$$
+
+Đây là một phân tích thuộc loại được nghiên cứu ở chặng 10. Phần $-A$ là một tổng các mạng rẻ, $G$ chia hết cho $2^q$, và $R$ nhỏ theo chuẩn.
+
+Hãy so sánh với trường hợp từng con số. Ở đó, mọi số hạng của vết trừ một số hạng đều phải nhỏ. Ở đây, các số hạng tại những chỗ được chọn có thể **rất lớn**, vì một thừa số vô hướng không làm thay đổi chi phí của một mạng. Chúng chỉ cần rẻ. Nếu mẫu số của $A$ và số số hạng của nó cũng được kiểm soát, cận dưới nói rằng $A$ không thể tốn ít hơn $w(Y)$ một cách đáng kể.
+
+### Phép xấp xỉ rẻ có thể chính xác đến đâu?
+
+Tại một chỗ được chọn, sai số trong $\sigma(T)$ bị nhân với $\sigma(\xi)$. Nếu $\sigma(T)$ khớp với $A_\sigma$ tới $Q$ bit và $|\sigma(\xi)|=2^h$, sai số thu được vào khoảng $2^{h-Q}$. Vậy lập luận cần $Q$ lớn hơn $h$. Ngân sách ở trên quyết định $h$ phải lớn đến đâu: chia hết nhiều hơn và triệt tiêu nhiều hơn tại các chỗ khác cần $h$ lớn hơn. Nếu các chỗ được chọn có tổng trọng số $\rho$, mỗi chỗ nhận khoảng tổng nhu cầu chia cho $\rho$.
+
+:::definition Chứng nhận đa thức (dạng giản lược)
+Một tensor $V$ có một **chứng nhận với cận $u$** (polynomial certificate) nếu nó thuộc một họ tensor cho bởi các đa thức hệ số nguyên theo một số tham số, và mọi thành viên của họ có $\mathcal P\le u$. Với một mạng, các tham số là các phần tử của những ánh xạ cục bộ, và $u$ là chi phí dây nối của nó.
+
+Cần đến chứng nhận vì $Z$ phải có các phần tử nhị nguyên. Bản thảo đổi các tham số thành tham số nhị nguyên, đôi khi thay đổi rất nhiều. Cận vẫn còn đúng vì nó đúng cho cả họ.
+
+:::claim Chuyển qua các chỗ archimedes, Định lý 16.4
+Cho mục tiêu có trọng số $w$, và cho $g>0$ là một khoảng hở có thể giảm chậm dọc theo dãy. Xét các tensor $T$ trên các trường số có cỡ nhiều nhất $H$, trong đó cỡ đếm số bit của các phần tử và của mẫu số chung. Dưới các điều kiện tăng trưởng cụ thể, không có dãy $T$ nào có đủ các tính chất sau.
+1. Mọi liên hợp $\sigma(T)$ có một chứng nhận với cận $w+1$.
+2. Tại một phép nhúng, $T$ cực kỳ gần mục tiêu.
+3. Tại các chỗ thực hoặc phức khác có tổng trọng số $\rho$, $T$ khớp tới $Q$ bit với các tensor có chứng nhận với cận $w-g$, và $\rho Q\ge H/g^4$.
+
+Nói bằng lời: một tensor cỡ $H$ trông giống mục tiêu đắt tại một chỗ thì không thể trông rẻ với độ chính xác cao tại quá nhiều chỗ khác. Định lý 16.7 là một phát biểu tương tự, trong đó các phép xấp xỉ rẻ nằm tại những chỗ trên một số nguyên tố cố định.
+
+### Điều này cho gì và không cho gì
+
+Định lý hạn chế các tensor đại số có dạng đặc biệt. Để áp dụng nó cho một câu hỏi cổ điển, trước hết phải dựng các tensor như vậy từ câu hỏi đó và kiểm tra mọi điều kiện tăng trưởng. [Chặng ứng dụng](#omega) xem xét các bản thảo thử làm điều này. Không bước nào trong số đó được kiểm chứng trong khóa học.
+
+:::check
+Số nguyên $m$ nào làm cho $\xi=8m/27$ gần $1$ nhất?
+So sánh $m$ với $27/8$.
+$27/8=3.375$, và số nguyên gần nhất là $3$, với $\xi=24/27$. Với $m=4$, khoảng cách lớn hơn: $32/27-1=5/27$ so với $3/27$.
+3
+
+:::check
+Tại một chỗ được chọn, $|\sigma(\xi)|=2^{20}$. $\sigma(T)$ phải khớp với phép xấp xỉ rẻ của nó tới bao nhiêu bit để sai số thu được nhiều nhất là $2^{-10}$?
+Nhân tử tiêu tốn đúng số bit của chính nó.
+Ta cần $2^{20-Q}\le2^{-10}$, nên $Q\ge30$.
+30
+
+:::exercise
+Cho $d\ge2$ là một số nguyên không chính phương. Chứng minh rằng định lý đầu tiên vẫn đúng khi thay $\sqrt2$ bằng $\sqrt d$. Sau đó giải thích vì sao nó sai với phần tử $\alpha=\tfrac{1+\sqrt5}2$ nếu cận $\tfrac12$ được thay bằng $0.62$.
+Tính cả hai vết.
+Với $a+b\sqrt d$, vết vẫn là $2a$, nên cùng chứng minh đó dùng được. Số $\tfrac{1+\sqrt5}2\approx1.618$ có giá trị kia là $\tfrac{1-\sqrt5}2\approx-0.618$. Cả hai khoảng cách đều vào khoảng $0.618$, nhỏ hơn $0.62$. Vết của nó là $1$, một số lẻ. Số này không có dạng $a+b\sqrt5$ với $a,b$ nguyên, mặc dù nó là một [số nguyên đại số](#integers).
+
+:::exercise
+Trong lập luận cho từng con số, mọi số hạng trừ một số hạng đều phải nhỏ. Hãy cho một tổng $G=Y+A+R$ các ma trận $2\times2$ với $Y=I_2$ và $G$ chia hết cho $2^q$, trong đó $A$ có hạng một, một số phần tử của $A$ có giá trị tuyệt đối ít nhất $2^q$, và $R$ nhỏ.
+Dùng phép ["gần như gian lận"](#errors).
+Đặt $M=2^q$. Phép đó viết $I_2=Z+G+L$ với $Z=\begin{bmatrix}1&1/M\\M&1\end{bmatrix}$, $G=\begin{bmatrix}0&0\\-M&0\end{bmatrix}$ và $L=\begin{bmatrix}0&-1/M\\0&0\end{bmatrix}$. Đặt $A=-Z$ và $R=-L$. Khi đó $Y+A+R=I_2-Z-L=G$. Ở đây $A$ có hạng một và có một phần tử $-M$. Cận dưới không bị vi phạm, vì $Z$ cần $q$ bit mẫu số. Đây là lý do bản thảo phải kiểm soát mẫu số khi thay $-A$ bằng một tensor nhị nguyên.
+
+### Tóm tắt
+
+- Một vết vừa chia hết cho $2^q$ vừa gần mục tiêu thì ngăn cản phép xấp xỉ đồng thời, ngay cả với các số trong $\mathbb{Z}[\sqrt2]$.
+- Một nhân tử thêm tính chia hết và triệt tiêu các chỗ không mong muốn. Công thức tích làm nó lớn tại một chỗ khác.
+- Với tensor, các số hạng lớn được cho phép miễn là chúng là các mạng rẻ. Điều này tạo ra đúng phân tích $Y=Z+G+L$ của mô hình.
+- Các định lý chuyển của bản thảo làm điều này trở nên định lượng. Ở đây chúng là các khẳng định, không phải kết quả đã được kiểm chứng.
+
+Bài tiếp theo dùng cả chặng này để kiểm tra một khẳng định về chỉ số chung.
+
+## Bài tổng kết · Kiểm tra một khẳng định | capstone | Capstone · Audit a claim | Guided synthesis
+
+Có người đề xuất lối tắt sau. “Tôi có thể chia sẻ tám nhãn trên một tam giác 3–4–5 với chi phí 15 đơn vị cho mỗi bản sao. Tôi chỉ cần một dây nối dọc theo cạnh dài nhất. Tôi có thể làm cho đỉnh còn lại khớp bằng xử lý cục bộ.” Bạn sẽ xem xét khẳng định đó như thế nào?
+
+### Xét một bản sao trước
+
+Gọi đỉnh thứ ba là C. Một dây nối giữa A và B, với C cố định, có hạng trải phẳng bằng một qua lát cắt C với AB. Các ánh xạ cục bộ bảo toàn chặn trên bằng một qua lát cắt này. Tensor bằng nhau ba chiều mong muốn có tám hàng độc lập trong phép trải phẳng đó. Điều này lập tức loại bỏ cách xây dựng chính xác một số hạng được đề xuất.
+
+### Sau đó kiểm tra một phiên bản mạnh hơn
+
+Giả sử có $n^3$ số hạng đã xử lý cục bộ cho $n$ bản sao. Mỗi số hạng có chi phí nhiều nhất $15n$. Cho phép $Z_n$ nguyên, lấy $q_n=n$, cho phép $G_n$ chia hết cho $2^n$ và $L_n$ có chuẩn tương đối nhiều nhất $1/n$. Giả sử mọi điều kiện về tensor đích và về phân tích trong [định lý phẳng](#planar) đều được thỏa mãn.
+
+Số số hạng thỏa điều kiện vì $3\log_2(n)/n\to0$. Ta có thể lấy $b_n=0$. Trọng số hình học bằng 18. Chọn $\eta=1$, định lý đã phát biểu về sau sẽ đòi hỏi một chi phí nào đó ít nhất bằng $17n$. Điều đó mâu thuẫn với mức trần được đề xuất. Kết luận thứ hai này có điều kiện, phụ thuộc vào kết quả của bản thảo (preprint).
+
+```mermaid
+flowchart TD
+A[Đọc khẳng định được đề xuất] --> B[Một dây nối chính xác]
+A --> C[Nhiều số hạng xấp xỉ]
+B --> D[So sánh hạng qua lát cắt]
+C --> E[Kiểm tra mọi giả thiết]
+E --> F[Áp dụng chặn đã công bố]
+```
+
+:::check
+Giữ mức trần chi phí 15 cho mỗi bản sao. Hiệu giữa mức 17 bắt buộc và mức trần được đề xuất cho mỗi bản sao là bao nhiêu?
+Trừ hai tốc độ, không nhân với số bản sao.
+Khoảng cách là hai cho mỗi bản sao, hay $2n$ tổng cộng.
+2
+
+:::exercise
+Xây dựng một cách xây dựng chính xác hợp lệ cho cùng tam giác và so sánh chi phí của nó với 18. Sau đó giải thích tác động của việc cho phép $8^n$ số hạng.
+Dùng hai cạnh ngắn hơn và phép kiểm tra bằng nhau tại đỉnh chung của chúng.
+Hai dây tốn $3(3+4)=21$ mỗi bản sao. [Phương pháp ba dây](#triangle-rate) chia sẻ $3n$ bit với $3n/2+o(n)$ bit trên mỗi cạnh. Tổng chi phí bằng $(3+4+5)(3n/2+o(n))=18n+o(n)$. Với $8^n$ số hạng, khai triển theo cơ sở không cần dây nhưng $\log_2(8^n)/n=3$ vi phạm điều kiện về số số hạng.
+
+### Cách tiếp tục đọc
+
+Về đại số tuyến tính, hãy xem lại [khóa Linear Algebra của MIT](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) song song với chặng 1 và 2. Về số học, hãy xem [khóa Introduction to Arithmetic Geometry của MIT](https://ocw.mit.edu/courses/18-782-introduction-to-arithmetic-geometry-fall-2013/) sau khi đã học xong các chặng 6–9.
+
+Đọc [ấn bản ngày 11 tháng 12](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026) với ghi chép ba cột. Ghi lại các định nghĩa, các phát biểu mà giờ bạn đã chứng minh được, và các kết quả bạn tiếp nhận từ các tác giả. Hãy thử dựng lại chứng minh ba bước của chặng 10 mà không nhìn tài liệu. Khi đến lập luận phẳng, hãy xác định chính xác bước nào đòi hỏi nhiều hơn một định thức con của một ma trận. Khóa học này chứng minh trường hợp một lát cắt cố định, [phác thảo lập luận tổng quát](#proof-outline) và suy ra các hệ quả. Khóa học không xác nhận toàn bộ chứng minh của bản thảo.

@@ -1,4 +1,4 @@
-# 17. Chu kỳ và cấu trúc Hodge | Tích phân dọc chu trình và mô tả phép lọc bằng đại số tuyến tính
+# 16. Chu kỳ và cấu trúc Hodge | Tích phân dọc chu trình và mô tả phép lọc bằng đại số tuyến tính
 
 ## Chu kỳ của xuyến phức | periods | Periods of a complex torus | Established
 

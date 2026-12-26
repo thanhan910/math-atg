@@ -1,4 +1,4 @@
-# 13. Phổ tiệm cận | Từ phép toán nửa vành đến đối ngẫu Strassen
+# 12. Phổ tiệm cận | Từ phép toán nửa vành đến đối ngẫu Strassen
 
 ## Nửa vành tensor | semiring | Tensors as a semiring | Established
 

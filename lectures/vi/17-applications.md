@@ -1,4 +1,4 @@
-# 18. Đọc các ứng dụng | Kiểm tra khẳng định về nhân ma trận, Schanuel, abc và BSD
+# 17. Đọc các ứng dụng | Kiểm tra khẳng định về nhân ma trận, Schanuel, abc và BSD
 
 ## Số mũ nhân ma trận | omega | The matrix multiplication exponent | Guided synthesis
 

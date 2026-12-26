@@ -277,4 +277,4 @@ The surviving terms have $(i,j,k)$ equal to 111, 121, 212, 222, giving $A_{11}B_
 - Bilinear algorithms with $r$ multiplications correspond exactly to decompositions into $r$ simple tensors.
 - The naive algorithm gives rank at most $n^3$, so $\operatorname{rank}\langle2,2,2\rangle\le8$.
 
-The next lecture studies tensor rank through small examples, and the Strassen lecture later uses this dictionary to turn seven products into a rank bound.
+Stage 4 measures the complexity of tensors like this one. It opens with [bits and growth rates](#growth), the units used for every cost in the course. Its Strassen lecture then uses this dictionary to turn seven products into a rank bound.

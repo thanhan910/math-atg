@@ -91,3 +91,68 @@ test('direct enumeration reproduces the kernel counts and exceptional primes', (
   const exceptional = [2,3,5,7,11].filter(p=>12%p===0 && 18%p===0)
   checkAnswer('rank-drop', exceptional.reduce((a,b)=>a*b,1))
 })
+
+// Determinants, distances, the proof outline and the trace argument.
+const permutations=n=>n?permutations(n-1).flatMap(p=>Array.from({length:n},(_,i)=>[...p.slice(0,i),n-1,...p.slice(i)])):[[]]
+const sign=p=>p.reduce((s,x,i)=>p.slice(i+1).reduce((t,y)=>x>y?-t:t,s),1)
+const det=a=>permutations(a.length).reduce((s,p)=>s+p.reduce((t,j,i)=>t*a[i][j],sign(p)),0)
+const rank=rows=>{
+  const m=rows.map(r=>[...r])
+  let r=0
+  for(let c=0;c<m[0].length&&r<m.length;c++){
+    const p=m.findIndex((row,i)=>i>=r&&Math.abs(row[c])>1e-9)
+    if(p<0) continue
+    ;[m[r],m[p]]=[m[p],m[r]]
+    for(let i=r+1;i<m.length;i++){const f=m[i][c]/m[r][c];m[i]=m[i].map((x,j)=>x-f*m[r][j])}
+    r++
+  }
+  return r
+}
+
+test('the permutation formula gives the determinants worked out in the lecture',()=>{
+  assert.equal(det([[2,1,1],[4,3,1],[2,3,5]]),12)
+  assert.equal(det([[5,1,1],[1,5,1],[1,1,5]]),112)
+  assert.equal(sign([2,0,1]),1)
+  assert.equal(sign([2,1,0]),-1)
+})
+
+test('few independent columns force divisibility of the determinant',()=>{
+  // U = xy^T has rank one and V is divisible by 2^e, so 2^(e(s-1)) divides det(U+V).
+  let seed=7
+  const next=()=>(seed=(seed*1103515245+12345)%2147483648)%7-3
+  for(const [s,e] of [[2,1],[3,1],[3,2],[4,1]])for(let k=0;k<40;k++){
+    const x=Array.from({length:s},next), y=Array.from({length:s},next)
+    const a=x.map(u=>y.map(v=>u*v+2**e*next()))
+    assert.equal(Math.abs(det(a)%2**(e*(s-1))),0)
+  }
+})
+
+test('the sum of three wires has the same cut ranks as one shared label',()=>{
+  for(const d of [2,3,5]){
+    const t=new Map()
+    const add=(a,b,c)=>t.set([a,b,c].join(),(t.get([a,b,c].join())||0)+1)
+    for(let j=1;j<d;j++){add(0,j,j);add(j,0,j);add(j,j,0)}
+    const range=[...Array(d).keys()]
+    const cut=order=>range.map(i=>range.flatMap(j=>range.map(k=>t.get(order(i,j,k).join())||0)))
+    for(const order of [(i,j,k)=>[i,j,k],(i,j,k)=>[j,i,k],(i,j,k)=>[j,k,i]]) assert.equal(rank(cut(order)),d)
+  }
+})
+
+test('words with many small letters have the stated total size',()=>{
+  const choose=(n,k)=>k?choose(n,k-1)*(n-k+1)/k:1
+  for(const e of [0.05,0.3,1])for(const v of [0.2,0.5,0.9]){
+    const n=30
+    let total=0
+    for(let j=0;j<=n;j++) if(j>v*n) total+=choose(n,j)*e**j*(1+e)**(n-j)
+    assert.ok(total<=(2**-v*(1+3*e))**n)
+  }
+})
+
+test('the trace excludes the two targets and the multipliers behave as stated',()=>{
+  const r=Math.SQRT2
+  for(let a=-60;a<=60;a++)for(let b=-60;b<=60;b++) assert.ok(Math.abs(a+b*r-1)>=0.5||Math.abs(a-b*r)>=0.5)
+  assert.ok(Math.abs(8*(27-19*r)-1.0395)<1e-4&&Math.abs(8*(27+19*r)-430.96)<1e-2)
+  assert.equal(64*(27**2-2*19**2),448)
+  assert.ok(Math.abs(5/14*r-0.5)<0.006)
+  assert.equal(Math.round(81/8),10)
+})

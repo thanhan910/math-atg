@@ -1,4 +1,4 @@
-# 15. Adeles and comparison | Combine local norms into a global height and interpret local losses
+# 14. Adeles and comparison | Combine local norms into a global height and interpret local losses
 
 ## Completions and the adele ring | adeles | Trường đầy đủ hóa và vành ađen | Established
 

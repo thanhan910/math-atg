@@ -108,8 +108,6 @@ $\operatorname{tr}(ABC)=\sum_{i,j,k}A_{ij}B_{jk}C_{ki}$. The diagram is a closed
 
 The next lecture, on local maps and wires, uses diagrams in which the nodes are sites and the bonds are shared labels.
 
-
-
 ## Local maps and wires | wires | Ánh xạ cục bộ và dây nối | Model definitions
 
 Take two sites A and B, each with a slot holding one of $r$ labels. A **wire** of size $r$ between them is the tensor in which both ends carry the same label. Its coefficient array is the $r\times r$ identity matrix.
@@ -366,8 +364,6 @@ The flattening of sites $\{1\}$ against $\{2,3\}$ is $\begin{bmatrix}1&0&0&0\\0&
 
 The next lecture proves the general statement behind these examples: a flattening rank is at most the product of the bond dimensions cut.
 
-
-
 ## The cut bound | cutbound | Cận theo lát cắt | Elementary proof
 
 This lecture proves the basic lower-bound tool for tensor networks: across any cut of the network, the rank of the corresponding flattening is at most the product of the dimensions of the bonds that cross the cut. It combines [flattening](#flatten), [bond dimension](#bonds) and the examples of [matrix product states](#mps). The result is standard, established mathematics, and the proof uses only the fact that a sum of $N$ matrices of rank at most 1 has rank at most $N$.
@@ -444,4 +440,4 @@ The cut crosses only bond $k$, of dimension 2, so the rank is at most 2. The fla
 - Read in reverse, a large flattening rank forces large bonds across every network that represents the tensor exactly.
 - The bound can be attained (triangle of wires) or strict (equality tensor across the site that does the matching), and it does not directly apply to sums of networks.
 
-The next stage leaves tensors for abstract algebra and number theory; stage 10 returns to the cut bound and asks how much of it survives for sums and approximations.
+The next stages leave tensors for number theory and abstract algebra; stage 10 returns to the cut bound and asks how much of it survives for sums and approximations.

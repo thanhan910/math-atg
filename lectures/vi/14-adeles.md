@@ -1,4 +1,4 @@
-# 15. Ađen và phép so sánh | Từ chuẩn địa phương đến độ cao toàn cục và độ hụt địa phương
+# 14. Ađen và phép so sánh | Từ chuẩn địa phương đến độ cao toàn cục và độ hụt địa phương
 
 ## Trường đầy đủ hóa và vành ađen | adeles | Completions and the adele ring | Established
 

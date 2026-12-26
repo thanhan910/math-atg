@@ -362,6 +362,118 @@ Giả sử $L$ tác động như ánh xạ đồng nhất trên một không gia
 Chọn một cơ sở trực chuẩn bắt đầu bằng bốn vectơ thuộc không gian con đó.
 Mỗi đầu ra trong số đó đóng góp một vào bình phương chuẩn. Các đóng góp còn lại không âm. Vậy bình phương chuẩn ít nhất là bốn và chuẩn ít nhất là hai.
 
+## Số phức | complex | Complex numbers | Established
+
+Đa thức $x^2+1$ không có nghiệm thực, vì $x^2\ge0$. Số phức thêm vào một số mới thỏa mãn phương trình này, và khi đó mọi đa thức khác hằng đều có nghiệm. Khóa học dùng số phức cho [giá trị riêng](#eigen), cho các phép nhúng của một [trường số](#trace), và cho các [điểm phổ](#spectral) ở chặng 10.
+
+### Một số mới
+
+:::definition Số phức
+Một **số phức** (complex number) là một biểu thức $z=a+bi$ với $a,b$ thực, trong đó $i^2=-1$. Số $a=\operatorname{Re}z$ là **phần thực** và $b=\operatorname{Im}z$ là **phần ảo**. Tập các số phức được ký hiệu là $\mathbb{C}$.
+
+Cộng và nhân như bình thường, rồi thay $i^2$ bằng $-1$:
+
+$$(a+bi)+(c+di)=(a+c)+(b+d)i,\qquad(a+bi)(c+di)=(ac-bd)+(ad+bc)i.$$
+
+Chẳng hạn $(2+3i)(1-i)=2-2i+3i+3=5+i$.
+
+### Cùng các số đó dưới dạng ma trận
+
+Giả thiết có một số $i$ như vậy có mâu thuẫn không? Các ma trận thực $2\times2$ cho một phép dựng trực tiếp. Biểu diễn $a+bi$ bằng
+
+$$M(a+bi)=\begin{bmatrix}a&-b\\b&a\end{bmatrix}.$$
+
+Tổng của hai ma trận như vậy biểu diễn tổng của hai số, và nhân chúng với nhau cho
+
+$$\begin{bmatrix}a&-b\\b&a\end{bmatrix}\begin{bmatrix}c&-d\\d&c\end{bmatrix}=\begin{bmatrix}ac-bd&-(ad+bc)\\ad+bc&ac-bd\end{bmatrix},$$
+
+ma trận biểu diễn tích. Số $i$ trở thành phép quay một góc vuông, và hai góc vuông cho $-I_2$. Vậy mọi quy tắc tính với ma trận đều đúng cho số phức, và ở đây phép nhân còn giao hoán.
+
+### Độ lớn và phép chia
+
+:::definition Liên hợp và môđun
+**Liên hợp** (conjugate) của $z=a+bi$ là $\bar z=a-bi$. **Môđun** (modulus), hay giá trị tuyệt đối, là $|z|=\sqrt{a^2+b^2}$, độ dài của mũi tên $(a,b)$.
+
+Nhân ra ta được $z\bar z=a^2+b^2=|z|^2$. Đây cũng là $\det M(z)$, nên [công thức định thức của tích](#determinants) cho
+
+$$|zw|=|z|\,|w|.$$
+
+Với $z\ne0$, nghịch đảo là $1/z=\bar z/|z|^2$. Vậy $\mathbb{C}$ là một [trường](#fields). Để chia, nhân tử và mẫu với liên hợp của mẫu:
+
+$$\frac{5}{2+i}=\frac{5(2-i)}{(2+i)(2-i)}=\frac{5(2-i)}{5}=2-i.$$
+
+### Góc
+
+Viết một số $z$ khác không theo độ dài $r=|z|$ và góc $\theta$ tính từ trục thực dương: $z=r(\cos\theta+i\sin\theta)$.
+
+:::note Ký hiệu
+$e^{i\theta}$ chỉ $\cos\theta+i\sin\theta$, điểm ở góc $\theta$ trên đường tròn bán kính $1$.
+
+Ma trận $M(e^{i\theta})$ là phép quay góc $\theta$. Hai phép quay liên tiếp cộng góc với nhau, nên $e^{i\theta}e^{i\eta}=e^{i(\theta+\eta)}$. Vì vậy nhân hai số phức là **nhân độ dài và cộng góc**.
+
+:::example Một lũy thừa bậc tám
+Số $1+i$ có độ dài $\sqrt2$ và góc $45^\circ$. Lũy thừa bậc tám của nó có độ dài $(\sqrt2)^8=16$ và góc $360^\circ$. Vậy $(1+i)^8=16$.
+
+### Mọi đa thức khác hằng đều có nghiệm
+
+:::theorem Định lý cơ bản của đại số
+Mọi đa thức bậc $d\ge1$ với hệ số phức là tích của $d$ nhân tử bậc nhất:
+$$c\,(x-z_1)(x-z_2)\cdots(x-z_d),\qquad c\ne0,\quad z_1,\dots,z_d\in\mathbb{C}.$$
+
+Ta dẫn định lý này mà không chứng minh. Nó nói rằng đa thức có đúng $d$ nghiệm khi tính cả nghiệm lặp.
+
+:::example Ba căn bậc ba của hai
+Đặt $\omega=e^{2\pi i/3}=-\tfrac12+\tfrac{\sqrt3}2i$, phép quay một phần ba vòng, nên $\omega^3=1$. Phương trình $x^3=2$ có ba nghiệm $\sqrt[3]2$, $\omega\sqrt[3]2$ và $\omega^2\sqrt[3]2$. Chỉ nghiệm thứ nhất là số thực. Hai nghiệm còn lại là liên hợp của nhau.
+
+:::theorem Nghiệm của đa thức thực
+Nếu một đa thức có hệ số thực và $z$ là một nghiệm thì $\bar z$ cũng là nghiệm.
+
+:::proof
+Phép liên hợp bảo toàn tổng và tích, và giữ nguyên các số thực. Vì vậy lấy liên hợp phương trình $p(z)=0$ ta được $p(\bar z)=0$.
+
+Hai định lý này giải thích các phép nhúng của trường số ở chặng 9. Một số như $\sqrt[3]2$ có thể được gửi tới bất kỳ nghiệm nào của đa thức của nó, và các lựa chọn không thực đi thành từng cặp liên hợp.
+
+### Vectơ và ma trận trên số phức
+
+Phép khử, hạng và định thức chỉ dùng các phép toán của trường, nên chúng dùng được trên $\mathbb{C}$ mà không cần thay đổi. Độ dài cần một điều chỉnh. Với $v=(1,i)$, tổng các bình phương là $1+i^2=0$, mặc dù $v\neq0$. Thay vào đó, ta dùng bình phương môđun.
+
+:::definition Tích vô hướng phức và chuyển vị liên hợp
+$$\langle u,v\rangle=\sum_j\overline{u_j}\,v_j,\qquad\Vert v\Vert^2=\langle v,v\rangle=\sum_j|v_j|^2.$$
+**Chuyển vị liên hợp** (conjugate transpose) $A^*$ là chuyển vị của $A$ với mọi phần tử được lấy liên hợp. Chuẩn Frobenius là $\Vert A\Vert_F^2=\sum_{i,j}|a_{ij}|^2$.
+
+Với vectơ và ma trận thực, đây chính là các định nghĩa về [tính trực giao](#orthogonal) và [chuẩn](#norms). Phiên bản phức của ma trận [đối xứng](#eigen) và ma trận [trực giao](#orthogonal) là các ma trận thỏa mãn $A^*=A$, gọi là **Hermite**, và các ma trận thỏa mãn $A^*A=I$, gọi là **unita**.
+
+:::check
+Tính $|3+4i|$.
+Dùng độ dài của mũi tên $(3,4)$.
+Môđun bằng $\sqrt{9+16}=5$.
+5
+
+:::check
+Bình phương độ dài của vectơ $(1+i,2)$ là bao nhiêu?
+Cộng bình phương môđun của các phần tử.
+$|1+i|^2=2$ và $|2|^2=4$, nên tổng bằng $6$.
+6
+
+:::exercise
+Chứng minh rằng tích của hai tổng hai bình phương số nguyên cũng là một tổng hai bình phương số nguyên. Áp dụng công thức của bạn cho $5=1^2+2^2$ và $13=2^2+3^2$.
+Viết mỗi tổng dưới dạng $|z|^2$ với một số phức có phần thực và phần ảo nguyên.
+$(a^2+b^2)(c^2+d^2)=|(a+bi)(c+di)|^2=(ac-bd)^2+(ad+bc)^2$. Với $1+2i$ và $2+3i$, tích là $-4+7i$, nên $65=4^2+7^2$.
+
+:::exercise
+Tìm mọi số phức thỏa mãn $z^4=1$ và kiểm tra rằng tổng của chúng bằng $0$.
+Độ dài phải bằng $1$, và bốn lần góc phải là một số nguyên vòng.
+Các góc là $0^\circ,90^\circ,180^\circ,270^\circ$, cho $1,i,-1,-i$. Tổng bằng $0$. Điều này cũng suy ra từ phân tích $x^4-1=(x-1)(x-i)(x+1)(x+i)$, vì hệ số của $x^3$ bằng trừ tổng các nghiệm.
+
+### Tóm tắt
+
+- $\mathbb{C}$ gồm các số $a+bi$ với $i^2=-1$; dưới dạng ma trận, chúng là các phép quay kèm co giãn của mặt phẳng.
+- $z\bar z=|z|^2$, và phép nhân nhân độ dài, cộng góc.
+- Một đa thức bậc $d$ có $d$ nghiệm phức, tính cả nghiệm lặp. Các nghiệm không thực của đa thức thực đi thành cặp liên hợp.
+- Độ dài của vectơ phức dùng bình phương môđun, và $A^*$ thay cho $A^T$.
+
+Bài tiếp theo, về giá trị riêng, tìm những hướng mà ma trận chỉ kéo giãn. Một số ma trận thực chỉ có những hướng như vậy trên $\mathbb{C}$.
+
 ## Giá trị riêng và chéo hóa | eigen | Eigenvalues and diagonalization | Established
 
 Bài giảng này định nghĩa giá trị riêng và vectơ riêng của một ma trận vuông và chỉ ra khi nào một ma trận viết được dưới dạng $A=PDP^{-1}$ với $D$ chéo. Bài dùng hạt nhân trong [Hạng và hạt nhân](#rank), định thức trong [Định thức và định thức con](#minors), và cơ sở trực chuẩn trong [Tích vô hướng, tính trực giao và phép chiếu](#orthogonal). Định lý phổ ở cuối bài là công cụ để xây dựng phân tích giá trị kỳ dị trong bài giảng sau.
@@ -386,7 +498,7 @@ Với ma trận $2\times2$ dạng $A=\begin{bmatrix}a&b\\c&d\end{bmatrix}$,
 
 $$\det(A-\lambda I)=(a-\lambda)(d-\lambda)-bc=\lambda^2-(a+d)\lambda+(ad-bc).$$
 
-Hệ số $a+d$ là **vết** của $A$ và số hạng tự do là $\det A$. Một ma trận thực có thể có nghiệm phức: phép quay $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ có $p(\lambda)=\lambda^2+1$, không có nghiệm thực. Trong bài giảng này mọi ví dụ đều có giá trị riêng thực.
+Hệ số $a+d$ là **vết** của $A$ và số hạng tự do là $\det A$. Một ma trận thực có thể có nghiệm phức: phép quay $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ có $p(\lambda)=\lambda^2+1$, không có nghiệm thực. Trên [số phức](#complex), các nghiệm của nó là $i$ và $-i$, và mọi ma trận vuông đều có giá trị riêng. Trong bài giảng này mọi ví dụ đều có giá trị riêng thực.
 
 :::example Một ma trận 2×2
 Cho $A=\begin{bmatrix}4&1\\2&3\end{bmatrix}$. Vết bằng $7$ và định thức bằng $4\cdot3-1\cdot2=10$, nên $p_A(\lambda)=\lambda^2-7\lambda+10=(\lambda-5)(\lambda-2)$. Các giá trị riêng là $5$ và $2$.

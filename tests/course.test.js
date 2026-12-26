@@ -219,7 +219,7 @@ test('advanced lectures keep matching formulas, links and lab order',()=>{
     links:s.match(/\]\([^)]+\)/g),
     labs:s.match(/\x60{3}lab\n\w+/g)
   })
-  for(const l of course.filter(l=>parseInt(l.part)>=12)){
+  for(const l of course.filter(l=>parseInt(l.part)>=11&&parseInt(l.part)<=17)){
     assert.deepEqual(extract(l.body),extract(l.tr.vi.body),l.id)
     for(const body of [l.body,l.tr.vi.body])assert.doesNotMatch(portable.render(body),/class="unsupported"/,l.id)
   }

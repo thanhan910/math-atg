@@ -101,6 +101,30 @@ test('study guide cites matching text and handles missing content',async()=>{
   assert.match(node('#matches').innerHTML,/href="#matrix"/)
 })
 
+test('the short route follows the course order and offers the next unread lecture',async()=>{
+  const stored={}
+  const {node,context,events,click}=start(stored)
+  const ids=lessons().map(l=>l.id)
+  const route=[...vm.runInContext('shortRoute',context)]
+  assert.equal(new Set(route).size,route.length)
+  const places=route.map(id=>ids.indexOf(id))
+  assert.ok(places.every((n,i)=>n>(i?places[i-1]:-1)),'known ids in course order')
+  assert.equal(node('nav').innerHTML.match(/class="short"/g).length,route.length)
+  await click('map')
+  assert.match(node('#modal').innerHTML,new RegExp('href="#'+route[0]+'">Start'))
+  assert.match(node('main').innerHTML,new RegExp('Short route · 1/'+route.length))
+  await click('done')
+  await click('map')
+  assert.match(node('#modal').innerHTML,new RegExp('href="#'+route[1]+'">Continue'))
+  // Determinants is followed by rank-one matrices, which the short route skips.
+  context.location.hash='#determinants'
+  events.hashchange()
+  assert.match(node('main').innerHTML,/class="hop"><a href="#orthogonal"/)
+  context.location.hash='#rankone'
+  events.hashchange()
+  assert.doesNotMatch(node('main').innerHTML,/class="hop"|badge route/)
+})
+
 test('roadmap routes and dependency graph target existing stages and lectures',()=>{
   const {context}=start()
   const {nodes,edges,stages}=vm.runInContext('topicMap',context)
@@ -112,7 +136,8 @@ test('roadmap routes and dependency graph target existing stages and lectures',(
   assert.equal(new Set(stages.flat()).size,18)
   for(const lang of ['en','vi']){
     const map=vm.runInContext("state.lang='"+lang+"';appearance();roadmap()",context)
-    assert.equal(map.match(/<progress /g).length,18)
+    // One bar for each stage and one for the short route.
+    assert.equal(map.match(/<progress /g).length,18+1)
     for(const [,id] of map.matchAll(/href="#([^"]+)"/g))assert.ok(parts.some(l=>l.id===id),id)
   }
 })

@@ -1,4 +1,4 @@
-# 12. Convex geometry | Recover perimeter weights from projections and cuts
+# 11. Convex geometry | Recover perimeter weights from projections and cuts
 
 ## Support functions and width | support | Hàm tựa và độ rộng | Established
 

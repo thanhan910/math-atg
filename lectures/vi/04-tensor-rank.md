@@ -1,4 +1,38 @@
-# 4. Hạng tensor | Đo độ phức tạp của tensor: hạng, hạng biên, phép hạn chế và hạng dưới
+# 4. Hạng tensor | Tốc độ tăng, hạng, hạng biên, phép hạn chế và hạng dưới
+
+## Bit, tốc độ tăng và giới hạn | growth | Bits, growth and limits | Established
+
+Hai lựa chọn cần một bit. Bốn lựa chọn cần hai bit. Chia sẻ nhiều nhãn độc lập làm nhân số khả năng lên, nên ta cần một cách biến tích thành tổng.
+
+### Đọc ngược một logarit
+
+Mệnh đề $\log_2 r=b$ nghĩa là $2^b=r$. Chẳng hạn, tám nhãn cần ba bit, và bốn nhãn cần hai bit. Một cặp được chọn độc lập có $8\cdot4=32$ khả năng và logarit bằng năm. Điều này suy ra từ $2^{a+b}=2^a2^b$.
+
+Với ba nhãn, $\log_2 3$ xấp xỉ 1.585. Một thông điệp nhị phân độ dài cố định sẽ cần hai bit nguyên. Chi phí toán học dùng logarit thực. Mã hóa chung $n$ lựa chọn độc lập cần số nguyên nhỏ nhất lớn hơn hoặc bằng $n\log_2 3$, nên phần dư do làm tròn trên mỗi lựa chọn tiến về không.
+
+### Nhỏ so với cái gì?
+
+Viết $a_n=o(n)$ nếu $a_n/n\to0$ khi $n$ tăng. Tử số có thể tăng. Chẳng hạn $\sqrt{n}/n=1/\sqrt{n}$ tiến về không. Một mất mát $0.01n$ không thỏa định nghĩa vì tỉ số của nó luôn bằng 0.01.
+
+:::note Ký hiệu
+$o(1)$ thay cho một số hạng tiến tới $0$. $a_n=O(b_n)$ nghĩa là $|a_n|\le c\,b_n$ với một hằng số $c$ nào đó và mọi $n$ đủ lớn. Vậy $0.01n$ là $O(n)$ nhưng không phải $o(n)$.
+
+Ở đây, một số đếm nguyên dương $m_n$ là **dưới mũ** khi $\log_2(m_n)/n\to0$. Ví dụ gồm $n^3$ và $2^{\sqrt n}$. Dãy $2^{0.01n}$ không thỏa, dù ban đầu nó trông tăng chậm.
+
+### Đọc một chặn dưới về sau
+
+Nói $C_n\ge nw-o(n)$ nghĩa là với mọi dung sai cố định $\eta>0$, mọi tỉ số $C_n/n$ đủ về sau đều ít nhất bằng $w-\eta$. Không hề khẳng định rằng $C_n$ có lúc bằng $nw$. Ngưỡng có thể phụ thuộc vào dung sai.
+
+:::check
+$\log_2(8\cdot16)$ bằng bao nhiêu?
+Cộng số bit lại.
+Ba cộng bốn bằng bảy. Quả thật $2^7=128$.
+7
+
+:::exercise
+Nếu $q_n=n^2$ và $b_n=n$, có phải $b_n=o(q_n)$ không? Còn nếu $q_n$ luôn bằng năm và $b_n$ là số nguyên không âm thì sao?
+Xét tỉ số. Một số nguyên dương không thể nhỏ hơn một.
+Trong trường hợp đầu tỉ số là $1/n$, do đó tiến về không. Trong trường hợp thứ hai mỗi $b_n$ dương cho tỉ số ít nhất $1/5$, nên điều kiện đòi hỏi dãy này về sau phải bằng không.
 
 ## Trải phẳng và hạng tensor | flatten | Flattening and tensor rank | Established
 

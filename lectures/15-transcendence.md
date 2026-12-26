@@ -1,4 +1,4 @@
-# 16. Algebraic independence | Detect polynomial relations and count independent parameters
+# 15. Algebraic independence | Detect polynomial relations and count independent parameters
 
 ## Linear and algebraic independence | alg-independence | Độc lập tuyến tính và độc lập đại số | Established
 

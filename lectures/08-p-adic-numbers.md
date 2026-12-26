@@ -755,7 +755,7 @@ For $A\in M_n(\mathbb{Z}_p)$, the **reduction** $\bar A\in M_n(\mathbb{F}_p)$ re
 - A **permutation** $\sigma$ of $\{1,\dots,n\}$ is a reordering, and $\sigma(i)$ is the number in place $i$. Its **sign** $\operatorname{sgn}(\sigma)$ is $1$ if an even number of swaps produces it and $-1$ if an odd number does.
 - $\overline a$ is the residue of the number $a$ modulo $p$, in the same way as $\bar A$ for matrices.
 
-The determinant is a polynomial in the entries with integer coefficients. For $2\times2$ matrices it is $ad-bc$; for $n\times n$ it is the Leibniz sum $\sum_\sigma\operatorname{sgn}(\sigma)a_{1\sigma(1)}\cdots a_{n\sigma(n)}$ over permutations $\sigma$. Reduction modulo $p$ respects sums and products, so
+The determinant is a polynomial in the entries with integer coefficients. For $2\times2$ matrices it is $ad-bc$; for $n\times n$ it is the [permutation formula](#determinants), also called the Leibniz sum, $\sum_\sigma\operatorname{sgn}(\sigma)a_{1\sigma(1)}\cdots a_{n\sigma(n)}$ over permutations $\sigma$. Reduction modulo $p$ respects sums and products, so
 
 $$\det(\bar A)=\overline{\det A}\quad\text{in }\mathbb{F}_p.$$
 
