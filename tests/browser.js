@@ -58,6 +58,19 @@ async function smokeTest() {
   verify(!course.find(l=>l.id==='padics').tr || $('h1').textContent===course.find(l=>l.id==='padics').tr.vi.title,'Lecture translated')
   $('[data-action="lang"]').click()
   verify(state.lang==='en' && $('[data-t="Course map"]').textContent==='Course map','Language switch back')
+  // Theme and font apply to the page, its controls and redrawn diagrams.
+  const color=(el,k)=>getComputedStyle(el)[k]
+  const dark=color(document.body,'backgroundColor')
+  $('[data-action="theme"]').click()
+  verify(state.theme==='light' && color(document.body,'backgroundColor')==='rgb(255, 255, 255)','Light mode')
+  verify(!/^Switch to light/.test($('[data-action="theme"]').title),'Theme button label')
+  $('[data-action="theme"]').click()
+  verify(state.theme==='dark' && color(document.body,'backgroundColor')===dark,'Dark mode')
+  for(const [font,family] of [['sans','Inter'],['serif','Source Serif 4']]) {
+    state.font=font; appearance(); await fontReady()
+    verify([...document.fonts].some(f=>f.family.replaceAll('"','')===family && f.status==='loaded'),'Font file '+family)
+    for(const el of ['h1','h2','main p','nav a i','#ask input','#top .lang','#margin button'].map($)) verify(color(el,'fontFamily').includes(family),'Font '+family)
+  }
   $('[data-action="bookmark"]').click()
   verify($('#count').textContent==='1','Bookmark')
   $('[data-action="done"]').click()

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-mode="dark">
+<html lang="en" data-mode="dark" data-font="serif">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,6 +7,10 @@
 <title>Arithmetic tensor geometry</title>
 <link rel="icon" href="data:,">
 <!-- styles -->
+<script data-early>
+// Apply the saved theme and font before the first paint, so light mode does not flash dark while the page loads.
+try{const s=JSON.parse(localStorage.getItem('atg-reader-1'))||{},d=document.documentElement.dataset;if(/^(light|dark|auto)$/.test(s.theme))d.mode=s.theme;if(s.font==='sans')d.font='sans'}catch{}
+</script>
 <!-- vendor -->
 </head>
 <body>
@@ -24,6 +28,7 @@
     <button id="show" data-action="toggle" data-icon="panel" title="Toggle sidebar"></button>
     <div id="crumb"></div>
     <button class="lang" data-action="lang" title="English / Tiếng Việt"><span data-l="en">EN</span><span data-l="vi">VI</span></button>
+    <button data-action="theme" data-icon="sun" title="Switch to light mode"></button>
     <button data-action="bookmark" data-icon="bookmark" title="Save lecture"></button>
     <button data-action="note" data-icon="note" title="Lecture notes"></button>
     <button data-action="settings" title="Reading settings">Aa</button>

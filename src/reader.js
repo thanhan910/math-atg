@@ -5,18 +5,23 @@ const icons={
   search:'M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10M16 16L22 22',
   bookmark:'M5 21V5Q5 3 7 3H17Q19 3 19 5V21L12 16Z',
   note:'M12 3H5Q3 3 3 5V19Q3 21 5 21H19Q21 21 21 19V12M9 15L10 11L19 2L22 5L13 14Z',
-  up:'M5 11L12 4L19 11M12 4V21', map:'M9 4L3 6V20L9 18L15 20L21 18V4L15 6L9 4ZM9 4V18M15 6V20', plus:'M12 4V20M4 12H20',close:'M5 5L19 19M5 19L19 5'
+  up:'M5 11L12 4L19 11M12 4V21', map:'M9 4L3 6V20L9 18L15 20L21 18V4L15 6L9 4ZM9 4V18M15 6V20', plus:'M12 4V20M4 12H20',close:'M5 5L19 19M5 19L19 5',
+  sun:'M16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.4 6.4M17.6 17.6L19 19M19 5L17.6 6.4M6.4 17.6L5 19',
+  moon:'M20 14A8.5 8.5 0 1 1 10 4A7 7 0 0 0 20 14Z'
 }
+const iconSvg=name=>'<svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="'+icons[name]+'"/></svg>'
 all('[data-icon]').forEach(el=>{
-  el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="'+icons[el.dataset.icon]+'"/></svg>'
+  el.innerHTML=iconSvg(el.dataset.icon)
   if(el.title) el.setAttribute('aria-label',el.title)
 })
 all('[title]').forEach(el=>el.dataset.titleEn=el.title)
-let state={done:[],saved:[],notes:{},positions:{},theme:'dark',size:14,lang:'en'}
+let state={done:[],saved:[],notes:{},positions:{},theme:'dark',font:'serif',size:14,lang:'en'}
 try {if(!smokeMode) Object.assign(state,JSON.parse(localStorage.getItem('atg-reader-1')))} catch {}
 // Version 2 of the reader starts in charcoal at 16 px. Older saved sizes were 18 px or more.
 if(!state.v2){state.v2=true;if(state.theme==='auto')state.theme='dark';if(state.size>=18)state.size=16}
 if(!['en','vi'].includes(state.lang)) state.lang='en'
+if(!['light','dark','auto'].includes(state.theme)) state.theme='dark'
+if(!['serif','sans'].includes(state.font)) state.font='serif'
 // Version 3 reads at 14 px by default. Larger saved sizes move down once; the slider still sets any size.
 if(!state.v3){state.v3=true;if(state.size>14)state.size=14}
 // The lecture as shown in the chosen language. Untranslated lectures fall back to English.
@@ -33,10 +38,17 @@ function save() {
   try {localStorage.setItem('atg-reader-1', JSON.stringify(state))}
   catch {notify('Storage unavailable. Changes last for this session only.')}
 }
-const isDark=()=>state.theme==='dark'||(state.theme==='auto'&&!matchMedia('(prefers-color-scheme: light)').matches)
+const systemLight=matchMedia('(prefers-color-scheme: light)')
+const isDark=()=>state.theme==='dark'||(state.theme==='auto'&&!systemLight.matches)
+// Mermaid measures its labels, so the reading font has to be loaded before a diagram is drawn.
+const fontReady=()=>Promise.all(['400','600'].map(w=>document.fonts?.load(w+' 14px '+getComputedStyle(document.body).fontFamily,'aạ→'))).catch(()=>{})
 function appearance() {
   document.documentElement.dataset.mode=state.theme
-  window.mermaid?.initialize({startOnLoad:false,securityLevel:'strict',theme:isDark()?'dark':'neutral',fontFamily:'ui-sans-serif,system-ui,Segoe UI,sans-serif',themeVariables:{fontSize:'15px'},flowchart:{nodeSpacing:40,rankSpacing:70,padding:10,curve:'basis'}})
+  document.documentElement.dataset.font=state.font
+  const themeButton=$('[data-action="theme"]')
+  themeButton.innerHTML=iconSvg(isDark()?'sun':'moon')
+  themeButton.dataset.titleEn=isDark()?'Switch to light mode':'Switch to dark mode'
+  window.mermaid?.initialize({startOnLoad:false,securityLevel:'strict',theme:isDark()?'dark':'neutral',fontFamily:getComputedStyle(document.body).fontFamily,themeVariables:{fontSize:'15px'},flowchart:{nodeSpacing:40,rankSpacing:70,padding:10,curve:'basis'}})
   document.documentElement.style.setProperty('--size',state.size+'px')
   uiLang=state.lang
   document.documentElement.lang=state.lang
@@ -88,7 +100,7 @@ function openLecture() {
     (prev?'<a href="#'+prev.id+'">'+tr('← Previous')+'</a>':'<span></span>')+
     (next?'<a href="#'+next.id+'">'+titleHTML(L(next).title)+' →</a>':'<a href="#'+course[0].id+'">'+tr('Back to the beginning ↑')+'</a>')+'</div></footer>'
   all('.lab').forEach(mountLab)
-  if(window.mermaid) mermaid.run({nodes:all('.mermaid')}).catch(()=>notify('Check diagram syntax'))
+  if(window.mermaid) drawDiagrams()
   $('#margin').innerHTML='<strong>'+tr('On this page')+'</strong>'+all('main h2').map((h,i)=>'<button data-heading="'+i+'">'+h.innerHTML+'</button>').join('')
   refresh()
   scrollTo(0,state.positions[current.id]||0)
@@ -174,6 +186,8 @@ function topicSource(){
 // Draws a map at its natural size (the box scrolls), then links each node to a lecture.
 async function drawMap(box,source,links){
   if(!box||!window.mermaid||box.querySelector('svg')) return
+  await fontReady()
+  if(box.querySelector('svg')) return
   box.textContent=source
   try {await mermaid.run({nodes:[box]})} catch {box.textContent='';return}
   const svg=box.querySelector('svg')
@@ -328,12 +342,13 @@ document.addEventListener('click',async e=>{
     field.focus()
   }
   if(action==='settings') {
-    modal('Reading settings','<label>'+tr('Language')+'<select><option value="en">English</option><option value="vi">Tiếng Việt</option></select></label><label>'+tr('Theme')+'<select><option value="auto">'+tr('System')+'</option><option value="light">'+tr('Light')+'</option><option value="dark">'+tr('Dark')+'</option></select></label><label>'+tr('Text size')+'<input type="range" min="11" max="20"></label><small>'+(md?'KaTeX, markdown-it and Mermaid':'Portable rendering · MathML and SVG')+'</small>')
-    const [lang,theme,size]=all('dialog select,dialog input')
-    lang.value=state.lang;theme.value=state.theme;size.value=state.size
-    for(const el of [theme,size]) el.oninput=()=>{const t=state.theme;Object.assign(state,{theme:theme.value,size:size.value}); save(); appearance(); if(t!==state.theme&&window.mermaid) rerenderDiagrams()}
+    modal('Reading settings','<label>'+tr('Language')+'<select><option value="en">English</option><option value="vi">Tiếng Việt</option></select></label><label>'+tr('Theme')+'<select><option value="auto">'+tr('System')+'</option><option value="light">'+tr('Light')+'</option><option value="dark">'+tr('Dark')+'</option></select></label><label>'+tr('Font')+'<select><option value="serif">'+tr('Book serif')+'</option><option value="sans">'+tr('Chat sans')+'</option></select></label><label>'+tr('Text size')+'<input type="range" min="11" max="20"></label><small>'+tr('Shown in Anthropic Serif or Anthropic Sans if they are installed on this device, otherwise in Source Serif 4 or Inter.')+'</small><br><small>'+(md?'KaTeX, markdown-it and Mermaid':'Portable rendering · MathML and SVG')+'</small>')
+    const [lang,theme,font,size]=all('dialog select,dialog input')
+    lang.value=state.lang;theme.value=state.theme;font.value=state.font;size.value=state.size
+    for(const el of [theme,font,size]) el.oninput=()=>{const redraw=el!==size;Object.assign(state,{theme:theme.value,font:font.value,size:size.value}); save(); appearance(); if(redraw) rerenderDiagrams()}
     lang.oninput=()=>{setLanguage(lang.value);$('dialog').close()}
   }
+  if(action==='theme') {state.theme=isDark()?'light':'dark';save();appearance();rerenderDiagrams()}
   if(action==='lang') setLanguage(state.lang==='vi'?'en':'vi')
   if(['help','review','hint'].includes(action)) study(action)
   if(action==='latex') {
@@ -368,9 +383,15 @@ function setLanguage(lang){
   appearance()
   openLecture()
 }
-function rerenderDiagrams(){
-  all('.mermaid').forEach(el=>{el.removeAttribute('data-processed');el.innerHTML=esc(el.nextElementSibling?.querySelector('code')?.textContent||'')})
-  mermaid.run({nodes:all('.mermaid')}).catch(()=>{})
+function drawDiagrams(){
+  return fontReady().then(()=>mermaid.run({nodes:all('.mermaid')})).catch(()=>notify('Check diagram syntax'))
 }
+// Diagrams carry their colours and font, so a new theme or font redraws them from their source.
+function rerenderDiagrams(){
+  if(!window.mermaid) return
+  all('.mermaid').forEach(el=>{el.removeAttribute('data-processed');el.innerHTML=esc(el.nextElementSibling?.querySelector('code')?.textContent||'')})
+  return drawDiagrams()
+}
+systemLight.onchange=()=>{if(state.theme==='auto'){appearance();rerenderDiagrams()}}
 appearance()
 openLecture()

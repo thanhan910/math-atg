@@ -44,6 +44,16 @@ function katexCss() {
     'src:url(data:font/woff2;base64,' + readFileSync(root + 'node_modules/katex/dist/fonts/' + name + '.woff2').toString('base64') + ') format("woff2")')
 }
 
+// Reading fonts from fonts/, embedded the same way. Their licences go into every page that carries them.
+function fontCss() {
+  return read('fonts/fonts.css').replace(/url\(([\w-]+\.woff2)\)/g, (_, file) =>
+    'url(data:font/woff2;base64,' + readFileSync(root + 'fonts/' + file).toString('base64') + ')')
+}
+const fontLicences = () => [['Source Serif 4', 'SourceSerif4'], ['Inter', 'Inter']].map(([name, file]) =>
+  name + ' (OFL-1.1)\n\n' + read('fonts/' + file + '-LICENSE.txt').trim())
+const separator = '\n\n' + '='.repeat(72) + '\n\n'
+const comment = text => '<!--\n' + text.replace(/--+/g, '-') + '-->\n'
+
 // Licence notices for the bundled libraries, which their licences require us to pass on.
 const licenceFile = dir => {
   const name = readdirSync(root + 'node_modules/' + dir).find(f => /^(licen[cs]e|copying)/i.test(f))
@@ -53,19 +63,19 @@ export function licences(all = false) {
   const names = all
     ? Object.keys(JSON.parse(read('package-lock.json')).packages).filter(k => k && existsSync(root + k)).map(k => k.replace(/^node_modules\//, ''))
     : ['katex', 'markdown-it', 'mermaid']
-  return names.map(name => {
+  return [...names.map(name => {
     const { version, license } = JSON.parse(read('node_modules/' + name + '/package.json'))
     return [name, version, license ? '(' + license + ')' : ''].join(' ').trim() + '\n\n' + (licenceFile(name) || 'No licence file in the package.')
-  }).join('\n\n' + '='.repeat(72) + '\n\n') + '\n'
+  }), ...fontLicences()].join(separator) + '\n'
 }
 
 export function page(test = false, full = enhanced) {
   const data = JSON.stringify(lessons()).replaceAll('<', '\\u003c')
   const code = ['render', 'labs', 'reader'].map(name => read('src/' + name + '.js')).join('\n')
-  const libs = full ? '<!--\nBundled libraries\n\n' + licences().replace(/--+/g, '-') + '-->\n<style>' + katexCss() + '</style>' +
-    [vendor.katex, vendor.markdownit, vendor.mermaid].map(p => inlineScript(lib(p))).join('') : ''
+  const libs = full ? comment('Bundled libraries and fonts\n\n' + licences()) + '<style>' + katexCss() + '</style>' +
+    [vendor.katex, vendor.markdownit, vendor.mermaid].map(p => inlineScript(lib(p))).join('') : comment('Bundled fonts\n\n' + fontLicences().join(separator) + '\n')
   return read('index.html')
-    .replace('<!-- styles -->', () => '<style>' + read('src/style.css') + '</style>')
+    .replace('<!-- styles -->', () => '<style>' + fontCss() + read('src/style.css') + '</style>')
     .replace('<!-- vendor -->', () => libs)
     .replace('<!-- reader -->', () => inlineScript('const course = ' + data + '\nconst smokeMode = ' + test + '\n' + code +
       (test ? '\n' + read('tests/browser.js') : '')))

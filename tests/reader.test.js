@@ -75,6 +75,19 @@ test('bookmarks, completion, notes, and reading position survive a new session',
   assert.equal(b.node('#bar').value,0)
 })
 
+test('light mode and font choice survive a new session',async()=>{
+  const stored={}
+  const a=start(stored)
+  assert.equal(a.node('html').dataset.mode,'dark')
+  assert.equal(a.node('html').dataset.font,'serif')
+  await a.click('theme')
+  assert.equal(JSON.parse(stored['atg-reader-1']).theme,'light')
+  assert.equal(start(stored).node('html').dataset.mode,'light')
+  const old=start({'atg-reader-1':JSON.stringify({theme:'dark',v2:true,v3:true,done:['rank']})})
+  assert.equal(old.node('html').dataset.font,'serif')
+  assert.equal(old.node('#bar').value,1)
+})
+
 test('study guide cites matching text and handles missing content',async()=>{
   const {node,submit,click}=start()
   submit('what is a kernel?')
