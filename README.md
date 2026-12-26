@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry · lecture reader
 
-A chat-style reader for a slow, complete course that starts at "what is a matrix?" and continues through the arithmetic tensor geometry (ATG) preprint to four applications. The interface follows the layout of ChatGPT and Claude desktop: a compact sidebar, a centred reading column, a composer at the bottom, a charcoal theme by default, and 14 px body text.
+A chat-style reader for a slow, complete course that starts at "what is a matrix?" and continues through the arithmetic tensor geometry (ATG) preprint to four applications. The interface follows the layout of ChatGPT and Claude desktop: a compact sidebar, a centred reading column, a composer at the bottom, a charcoal theme by default with a light mode, and 14 px body text in a book serif.
 
 Lectures render Markdown (lists, tables, links), LaTeX via KaTeX, highlighted code with a copy button, Mermaid diagrams, coloured definition/theorem/claim callouts, quick checks with answer checking, and interactive labs.
 
@@ -12,7 +12,7 @@ With Node.js 22 or later, run once:
 npm install --ignore-scripts
 ```
 
-This installs `katex`, `markdown-it` and `mermaid` from registry.npmjs.org. Then double-click **Open lectures.cmd**, or run `npm run build` and open `reader.html`. The build inlines KaTeX (with its fonts), markdown-it and Mermaid, so `reader.html` is a single self-contained file of about 4.5 MB that works offline.
+This installs `katex`, `markdown-it` and `mermaid` from registry.npmjs.org. Then double-click **Open lectures.cmd**, or run `npm run build` and open `reader.html`. The build inlines KaTeX, markdown-it, Mermaid and all fonts, so `reader.html` is a single self-contained file of about 6 MB that works offline.
 
 For live editing run `npm start` and open http://127.0.0.1:4173. The server rereads the Markdown on every refresh.
 
@@ -67,7 +67,7 @@ Start at [the ATG overview](https://thanhan910.github.io/math-atg/#atgintro) and
 
 ## How to study
 
-Ctrl+K searches all lectures. The **EN / VI** switch in the top bar changes the whole course, interface included, between English and Vietnamese, and keeps your place. **Aa** changes language, theme (charcoal, light or system) and text size. Try each quick check before opening the hint. Bookmarks, notes, completion and reading position are stored in the browser's local storage. The composer at the bottom is a local study guide: it finds passages in the course by keyword and links to them. It does not call any model or service.
+Ctrl+K searches all lectures. The **EN / VI** switch in the top bar changes the whole course, interface included, between English and Vietnamese, and keeps your place. The sun or moon button beside it switches between dark and light. **Aa** changes language, theme (charcoal, light or system), font (book serif or chat sans) and text size. Try each quick check before opening the hint. Bookmarks, notes, completion and reading position are stored in the browser's local storage. The composer at the bottom is a local study guide: it finds passages in the course by keyword and links to them. It does not call any model or service.
 
 ## Authoring
 
@@ -110,6 +110,17 @@ Yes. $(-3)^2=9$.
 ````
 
 Callout kinds: `definition`, `theorem`, `proof`, `example`, `note`, `warning`, `claim`. Each check and exercise field is one line. Several accepted answers are separated by `|`. Register new labs in `src/labs.js`.
+
+## Fonts
+
+Headings, text, controls and diagram labels share one font, set by `--font` in `src/style.css`. Code stays monospaced and formulas use KaTeX's own fonts.
+
+| Setting | First choice | Bundled fallback |
+| --- | --- | --- |
+| Book serif (default) | Anthropic Serif, if installed on the device | Source Serif 4 |
+| Chat sans | Anthropic Sans, if installed on the device | Inter |
+
+Anthropic's typefaces are proprietary, so their files must not be added to this repository. Source Serif 4 and Inter are under the SIL Open Font License. Their files, licences and `@font-face` rules are in `fonts/`, and both cover Vietnamese.
 
 ## Validation
 
