@@ -59,3 +59,42 @@ Mỗi thứ tự đóng góp một chiều, cho $2$.
 Tìm số chiều của $F^0,F^1,F^2,F^3$ trong bình phương tensor.
 Các số Hodge theo thứ tự giảm của chỉ số đầu là $1,2,1$.
 Cộng số chiều của các thành phần có chỉ số đầu ít nhất bằng ngưỡng. Ta được $4,3,1,0$. Tổng số chiều khớp với $2^2$.
+
+## Tensor hữu tỉ kiểu $(1,1)$ | rational-hodge | Rational tensors of type $(1,1)$ | Elementary proof
+
+Hai [cấu trúc trọng số một](#hodge) có thể có cùng các số Hodge nhưng số tensor hữu tỉ độc lập thuộc một kiểu lại khác nhau. Ta có thể thấy khác biệt ngay trong không gian bốn chiều.
+
+### Một đường thẳng phức thay đổi
+
+Lấy $V=\mathbb Q^2$ với cơ sở $e,f$. Với số thực dương $t$, đặt $\tau=it$ trong [ví dụ xuyến phức](#periods). Đặt $u=e+itf$. Không gian phức sinh bởi vectơ này có kiểu $(1,0)$ và không gian sinh bởi $\bar u$ có kiểu $(0,1)$. Trong bình phương tensor, hai tích hỗn hợp
+
+$$u\otimes\bar u,\qquad\bar u\otimes u$$
+
+sinh ra toàn bộ thành phần kiểu $(1,1)$. Số chiều phức của nó luôn bằng hai. Ở đây **tensor hữu tỉ** là phần tử có cả bốn hệ số hữu tỉ trong cơ sở tensor ban đầu.
+
+### Tách phần đối xứng và phản đối xứng
+
+Cộng hai tích rồi chia cho hai. Lấy tích thứ hai trừ tích thứ nhất rồi chia cho $2it$. Ta được cơ sở phức mới
+
+$$S=e\otimes e+t^2 f\otimes f,\qquad A=e\otimes f-f\otimes e.$$
+
+:::theorem Số chiều trên trường hữu tỉ
+Các tensor hữu tỉ kiểu $(1,1)$ tạo thành không gian có số chiều bằng hai nếu $t^2\in\mathbb Q$ và bằng một trong trường hợp còn lại.
+
+:::proof
+Biểu diễn $aS+bA$ bằng ma trận hệ số.
+$$\begin{bmatrix}a&b\\-b&at^2\end{bmatrix}.$$
+Hàng đầu buộc $a,b$ phải hữu tỉ. Nếu $a\ne0$, chia phần tử cuối cho phần tử đầu cho thấy $t^2$ cũng phải hữu tỉ. Ngược lại, các điều kiện ấy là đủ. Tensor phản đối xứng luôn tồn tại với mọi giá trị tham số.
+
+Với $t=\sqrt2$, cả hai hướng đều hữu tỉ. Với $t=\sqrt{\sqrt2}$, chỉ còn hướng phản đối xứng là hữu tỉ. Số chiều của các bước lọc không phát hiện thay đổi này. Việc xác định một lớp hữu tỉ trên đa tạp đại số có đến từ các chu trình đại số hay không là một câu hỏi hình học riêng.
+
+:::check
+Với $t=\sqrt3$, số chiều hữu tỉ là bao nhiêu?
+Bình phương tham số.
+Vì $t^2=3$ nên cả hai tensor cơ sở đều hữu tỉ. Số chiều bằng hai.
+2
+
+:::exercise
+Tensor hữu tỉ khác không thuộc kiểu này có thể có hạng ma trận bằng một không?
+Tính định thức với $a,b$ hữu tỉ.
+Định thức $a^2t^2+b^2$ dương trừ khi cả hai hệ số đều bằng không. Mọi ví dụ hữu tỉ khác không đều có hạng hai. Trên trường số phức, hai tích hỗn hợp ban đầu đã có hạng một.

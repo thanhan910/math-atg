@@ -74,3 +74,71 @@ $4\log_2 8=12$.
 Vì sao lấy tích phân chưa đủ để chứng minh ngay cận phẳng cho tổng?
 So sánh cực đại của các tích phân với tích phân của cực đại.
 Số hạng lớn nhất có thể phụ thuộc vào $t$. Hai hàm bằng một trên hai khoảng đơn vị rời nhau tương ứng và bằng không bên ngoài cho cực đại của tích phân bằng $1$ nhưng tích phân của cực đại bằng $2$. Đây là trở ngại trong [lát cắt](#cuts).
+
+## Chi phí dây nối chính xác trên đường thẳng | line-cost | Exact wire cost on a line | Elementary proof
+
+Ba vị trí nằm ở $0,2,5$. Cả ba cần một bit chung, còn hai đầu cần thêm một chỉ số riêng có bốn giá trị. Nhờ vị trí ở giữa, liệu ta có thể giảm chi phí so với việc truyền từng chỉ số riêng rẽ?
+
+### Cận dưới từ các khoảng cách liên tiếp
+
+Xét các vị trí phân biệt $x_1<\cdots<x_s$ trên một đường thẳng. Ta dùng một tích các dây nối rồi áp dụng [ánh xạ tuyến tính cục bộ](#wires), không cho phép sai số. Với khoảng ngay sau $x_j$, gọi $r_j$ là [hạng của ma trận trải phẳng tensor đích](#onecut) và $b_j$ là tổng logarit cơ số hai của kích thước các dây đi qua khoảng đó.
+
+Mỗi dây cỡ $d$ đi qua lát cắt đóng góp thừa số $d$ vào hạng. Dây nằm trọn một phía đóng góp hạng một. Ánh xạ cục bộ không làm tăng hạng nên $\log_2 r_j\le b_j$. Mỗi dây phải trả phí cho từng khoảng mà nó đi qua. Vì vậy tổng sau tính đúng chiều dài của mỗi dây.
+
+$$C=\sum_{j=1}^{s-1}(x_{j+1}-x_j)b_j\ge\sum_{j=1}^{s-1}(x_{j+1}-x_j)\log_2 r_j.$$
+
+:::theorem Mạng đơn tối ưu trên đường thẳng
+Với tích các chỉ số chung độc lập, chi phí chính xác nhỏ nhất là $\sum_I(\max I-\min I)\log_2 d_I$, trong đó các chỉ số trùng tập vị trí vẫn được tính riêng. Ở đây $I$ liệt kê các tọa độ tham gia và $d_I$ là kích thước của chỉ số.
+
+:::proof
+Mỗi chỉ số đóng góp vào $\log_2 r_j$ đúng một lần tại mỗi khoảng giữa hai đầu mút của nó. Cộng theo khoảng cho cận dưới đã nêu. Để đạt cận, chỉ sắp thứ tự các vị trí mang chỉ số ấy và nối hai vị trí tham gia liên tiếp bằng dây cỡ $d_I$. Tại mỗi vị trí tham gia ở bên trong, gửi $e_a\otimes e_b$ tới $e_a$ nếu $a=b$, còn lại gửi về không. Hai đầu giữ nguyên chỉ số. Mỗi giá trị chung còn đúng một cách gán giá trị cho các dây. Nếu chỉ có một vị trí, tạo tổng các vectơ cơ sở ngay tại đó. Lấy tích các cách dựng này.
+
+### Trở lại ba vị trí ban đầu
+
+Cả hai lát cắt đều thấy $2\cdot4=8$ lựa chọn. Chi phí là $2\cdot3+3\cdot3=15$. Dùng hai dây nhị phân dọc theo chuỗi cho bit chung và một dây bốn giá trị nối thẳng hai đầu. Vị trí ở giữa không cần biết chỉ số thứ hai.
+
+:::check
+Dời vị trí ở giữa từ $2$ đến $4$. Chi phí tối ưu mới là bao nhiêu?
+Đầu mút nào thay đổi?
+Cả hai khoảng trải dài vẫn bằng $5$ nên chi phí vẫn là $15$.
+15
+
+:::exercise
+Trong ví dụ ban đầu, chuyển chỉ số bốn giá trị sang hai vị trí đầu. Tính các hạng và dựng các dây tối ưu.
+Khoảng thứ hai giờ chỉ mang một bit.
+Các hạng là $8,2$. Gộp bit với chỉ số thứ hai trên dây đầu cỡ $8$. Tại vị trí giữa, đối chiếu bit với dây cuối cỡ $2$ rồi xuất cả hai chỉ số cục bộ. Chi phí là $2\cdot3+3\cdot1=9$.
+
+## Khi mọi số hạng dùng chung một cấu hình dây | shared-layout | When one wire layout serves every summand | Elementary proof
+
+Khi xét tổng, [tích phân theo lát cắt](#gaussian) gặp một trở ngại. Số hạng tốn kém nhất trên một lát cắt có thể thay đổi theo lát cắt. Ta sẽ khắc phục điều này bằng một giả thiết cụ thể, đồng thời giữ cả sai số số học và sai số thực.
+
+### Cận hữu hạn với hai sai số
+
+Dùng [mô hình phẳng](#planar) trên tập vị trí cố định $S$. Với $n$ bản sao, giả sử cả $m$ số hạng có cùng các đầu dây và kích thước dây, nhưng các ánh xạ cục bộ có thể khác nhau. Gọi $C$ là chi phí cấu hình đó và $\Delta(S)$ là nửa chu vi bao lồi của mọi vị trí. Ký hiệu $w(Y)$ là trọng số của một bản sao tensor đích. Với các tham số trong [định lý cho một lát cắt](#onecut), giả sử hệ số sau dương.
+
+$$a=(1-\epsilon^2)\frac{q-\log_2(1+\epsilon/\sqrt{1-\epsilon^2})}{q+b}.$$
+
+:::theorem Cận cho cấu hình chung
+$$C\ge n w(Y)-\Delta(S)\log_2(m/a).$$
+
+:::proof
+Chọn một hướng và một ngưỡng chia các vị trí thành hai nhóm khác rỗng. Gọi $r$ là hạng của một bản sao tensor đích trên lát cắt này và $B$ là số bit của các dây đi qua lát cắt trong cấu hình. Cận dưới áp dụng cho cả tổng. Tính dưới cộng cho bất đẳng thức còn lại.
+
+$$a r^n\le\operatorname{rank} Z_{\mathrm{cut}}\le m 2^B,\qquad B\ge n\log_2 r-\log_2(m/a).$$
+
+Lấy tích phân theo các ngưỡng giữa hai hình chiếu cực trị của $S$. Khoản hụt cố định được tính trên đoạn dài $w_S(u)$, tức độ rộng theo hướng $u$. Lấy trung bình đều theo hướng rồi nhân với $\pi/2$. Theo [độ rộng trung bình trong mặt phẳng](#support), mỗi dây đóng góp chi phí của nó ở vế trái, mỗi chỉ số đích đóng góp trọng số cho mỗi bản sao ở vế phải, còn độ dài đoạn trở thành $\Delta(S)$. Ta thu được cận cần chứng minh.
+
+### Điều gì thay đổi theo số bản sao?
+
+Cấu hình có thể thay đổi theo $n$. Nếu $\epsilon\to0$, $b/q\to0$ và $q\ge1$ thì $a\to1$. Khi $\log_2 m=o(n)$, khoản hụt chia cho $n$ tiến về không. Nếu các cấu hình thay đổi ngay trong cùng một tổng, chứng minh này cho cận đối với tích phân của ngân sách lớn nhất qua từng lát cắt. Tích phân ấy có thể vượt chi phí của mọi số hạng riêng lẻ như trong [trở ngại về lát cắt](#cuts). Khẳng định tổng quát của bản thảo cần một lập luận khác.
+
+:::check
+Với một bit chung trên tam giác đều cạnh một, lấy $n=10,m=4,a=1$. Cận dưới bằng bao nhiêu?
+Cả hai hệ số hình học đều bằng $3/2$.
+Chi phí ít nhất là $(3/2)(10-2)=12$.
+12
+
+:::exercise
+Giả sử mỗi số hạng dùng một tập con của cùng một bộ dây có chi phí $C_*$. Ta kết luận được gì?
+Chặn số bit qua lát cắt bằng số bit của cả bộ.
+Cận dưới trên vẫn đúng cho $C_*$. Có thể không số hạng nào dùng hết bộ dây. Hai dây rời nhau dài một đơn vị, mỗi dây mang một bit, có tổng chi phí bằng hai trong khi từng dây chỉ tốn một.

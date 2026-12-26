@@ -18,7 +18,7 @@ For live editing run `npm start` and open http://127.0.0.1:4173. The server rere
 
 Without `node_modules`, the build falls back to a portable renderer (native MathML and simple SVG flowcharts) that handles most of the course.
 
-## The 18 stages and 100 lectures
+## The 18 stages and 110 lectures
 
 | Stage | Topic | What it builds |
 | --- | --- | --- |
@@ -33,12 +33,12 @@ Without `node_modules`, the build falls back to a portable renderer (native Math
 | 9 | Arithmetic geometry | Projective space, varieties, points over finite fields, elliptic curves and number fields |
 | 10 | Arithmetic tensor geometry | Two errors, fixed-cut rank, mean width, spectral points and triangle constructions |
 | 11 | Research | Testing claims, open questions and reading the manuscript |
-| 12 | Convex geometry | Support functions, Gaussian projections and cut integrals |
-| 13 | Asymptotic spectrum | Semirings, Strassen duality and asymptotic rank |
-| 14 | Entropy and quantum functionals | Reduced matrices and limitations of single-site weights |
-| 15 | Adeles and comparison | Completions, tensor heights and local comparison gaps |
-| 16 | Algebraic independence | Polynomial relations and transcendence bases |
-| 17 | Periods and Hodge structures | Integrating along cycles, filtrations and tensor products |
+| 12 | Convex geometry | Projections, cut integrals, exact cost on a line and shared wire layouts |
+| 13 | Asymptotic spectrum | Semirings, Strassen duality and exact interpolation of W powers |
+| 14 | Entropy and quantum functionals | Reduced matrices, single-site weights, slice rank and subrank bounds |
+| 15 | Adeles and comparison | Weak approximation, tensor heights, rank loss at primes and local comparison gaps |
+| 16 | Algebraic independence | Polynomial relations, transcendence bases and the Jacobian test |
+| 17 | Periods and Hodge structures | Integrating along cycles, filtrations and rational tensors of type (1,1) |
 | 18 | Reading applications | Matrix multiplication, Schanuel, abc and the rank part of BSD |
 
 The first 11 stages form the core. Follow stages 12–14 for geometry and complexity or 15–17 for arithmetic and periods. Stage 18 separates worked deductions from the claims in four manuscripts. Each lecture includes a check and a worked exercise.

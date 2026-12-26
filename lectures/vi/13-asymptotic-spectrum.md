@@ -62,3 +62,42 @@ Hạng của $n$ bản sao ít nhất là $6^n$, cho kết quả $6$.
 Với $T=e_0\otimes I_3$ trên ba vị trí, xác định hai đầu mút.
 Lần lượt tách từng vị trí.
 Lát cắt thứ nhất có hạng $1$, lát cắt thứ hai có hạng $3$. Chọn một phần tử cho hạng dưới ít nhất bằng một, và ba số hạng đơn là đủ. Cả hai cận được duy trì khi lấy lũy thừa, cho hai đầu mút $1,3$.
+
+## Từ giới hạn đến phân rã chính xác các lũy thừa của W | interpolation | From a limit to an exact decomposition of W powers | Elementary proof
+
+Trên trường số thực, [tensor W](#cprank) cần ba số hạng đơn. [Phép tính hạng biên](#border) xấp xỉ nó bằng hai số hạng. Ta có thể dùng xấp xỉ ấy để tính **chính xác** nhiều bản sao hay không?
+
+### Đa thức khuyết một giá trị
+
+Viết $e_{ijk}=e_i\otimes e_j\otimes e_k$, $W=e_{100}+e_{010}+e_{001}$ và $U=e_{110}+e_{101}+e_{011}$. Với $t\ne0$, khai triển tử số cho ta
+
+$$P(t)=\frac{(e_0+te_1)^{\otimes3}-e_{000}}{t}=W+tU+t^2e_{111}.$$
+
+Vế phải xác định $P(0)=W$. Với mỗi đầu vào khác không, vế trái cho hạng nhiều nhất bằng hai. Ta khôi phục hệ số tự do bằng cách tổ hợp các giá trị. Chẳng hạn, $3P(1)-3P(2)+P(3)=W$ vì tổng các trọng số bằng một và chúng triệt tiêu cả hai lũy thừa dương của biến. Cách này cần tới sáu số hạng cho một bản sao.
+
+### Một biến cho mọi bản sao
+
+:::theorem
+Khi nhóm các vị trí tương ứng, ta có $2^n\le R(W^{\otimes n})\le(2n+1)2^n$. Do đó $\widetilde R(W)=2$.
+
+:::proof
+Mỗi phần tử của $A(t)=P(t)^{\otimes n}$ là một đa thức bậc không quá $2n$. Với mỗi số nguyên $j$ từ một đến $2n+1$, đặt
+
+$$L_j(t)=\prod_{1\le k\le 2n+1,\ k\ne j}\frac{t-k}{j-k}.$$
+
+Đa thức này bằng một tại $j$ và bằng không tại mọi điểm lấy mẫu còn lại. Do đó $A(t)=\sum_j L_j(t)A(j)$ theo từng phần tử. Hiệu hai vế có bậc không quá $2n$ và có ít nhất $2n+1$ nghiệm phân biệt. Thay $t=0$ thu được tensor cần tìm. Mỗi mẫu khai triển thành nhiều nhất $2^n$ số hạng đơn. Gộp hệ số của mẫu vào vị trí đầu rồi cộng các phân rã.
+
+Để có cận dưới, ma trận trải phẳng theo vị trí đầu của $W$ có hai hàng độc lập. Lũy thừa tensor của ma trận này có hạng $2^n$. Lấy căn ở hai cận chứng minh kết luận về [hạng tiệm cận](#duality) vì $(2n+1)^{1/n}\to1$.
+
+Xem phương pháp nội suy tổng quát trong [bài của Christandl, Jensen và Zuiddam](https://arxiv.org/abs/1705.09379). Ở đây mọi phép tính đều chính xác. Lập luận này không kiểm soát độ lớn của các hệ số trung gian.
+
+:::check
+Chứng minh này dùng bao nhiêu điểm lấy mẫu khác không cho bảy bản sao?
+Lấy cận bậc cộng một.
+Cần $2\cdot7+1=15$ mẫu.
+15
+
+:::exercise
+Chứng minh hạng của bảy bản sao nhỏ hơn hẳn tích bảy hạng riêng. Vì sao dùng chung một biến lại có lợi?
+So sánh cận nội suy với $3^7$.
+Cận trên là $15\cdot128=1920<2187$. Nội suy riêng theo bảy biến sẽ dùng $3^7$ bộ điểm lấy mẫu. Cho mọi biến bằng nhau vẫn bảo toàn hệ số tự do vì mọi số mũ đều không âm.

@@ -59,3 +59,42 @@ Each order contributes one dimension, giving $2$.
 Find the dimensions of $F^0,F^1,F^2,F^3$ in the tensor square.
 The Hodge numbers in descending first index are $1,2,1$.
 Sum dimensions for first index at least the threshold. The dimensions are $4,3,1,0$. The total dimension checks against $2^2$.
+
+## Rational tensors of type $(1,1)$ | rational-hodge | Tensor hữu tỉ kiểu $(1,1)$ | Elementary proof
+
+Two [weight-one structures](#hodge) can have identical Hodge numbers and different numbers of independent rational tensors of a given type. We can see the difference in a four-dimensional space.
+
+### A moving complex line
+
+Take $V=\mathbb Q^2$ with basis $e,f$. For a positive real $t$ set $\tau=it$ in the [torus example](#periods). Put $u=e+itf$. Its complex span has type $(1,0)$ and the span of $\bar u$ has type $(0,1)$. In the tensor square the mixed products
+
+$$u\otimes\bar u,\qquad\bar u\otimes u$$
+
+span the entire component of type $(1,1)$. Its complex dimension is always two. A **rational tensor** here means an element whose four coefficients in the original tensor basis are rational.
+
+### Separate the symmetric and alternating parts
+
+Add the two products and divide by two. Subtract them in reverse order and divide by $2it$. We get a new complex basis
+
+$$S=e\otimes e+t^2 f\otimes f,\qquad A=e\otimes f-f\otimes e.$$
+
+:::theorem Dimension over the rationals
+The rational tensors of type $(1,1)$ form a space of dimension two if $t^2\in\mathbb Q$ and dimension one otherwise.
+
+:::proof
+Represent $aS+bA$ by its coefficient matrix.
+$$\begin{bmatrix}a&b\\-b&at^2\end{bmatrix}.$$
+The first row forces $a,b$ to be rational. If $a\ne0$, dividing the last entry by the first forces $t^2$ to be rational as well. Conversely these conditions suffice. The alternating tensor survives for every parameter.
+
+For $t=\sqrt2$, both directions are rational. For $t=\sqrt{\sqrt2}$ only the alternating direction remains rational. The filtration dimensions do not detect this change. Determining whether a rational class on an algebraic variety comes from algebraic cycles is a separate geometric question.
+
+:::check
+For $t=\sqrt3$ what is the rational dimension?
+Square the parameter.
+Since $t^2=3$, both basis tensors are rational. The dimension is two.
+2
+
+:::exercise
+Can a nonzero rational tensor of this type have matrix rank one?
+Compute the determinant for rational $a,b$.
+The determinant $a^2t^2+b^2$ is positive unless both coefficients vanish. Every nonzero rational example has rank two. Over the complex numbers the original mixed products already have rank one.

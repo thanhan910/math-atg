@@ -53,3 +53,40 @@ Hai phần tử tiếp theo đã thuộc $\mathbb Q(s,t)$ và phần tử cuối
 Vì sao khẳng định bậc siêu việt ít nhất $n$ cho danh sách $2n$ số chưa xác định những số nào độc lập?
 Thử $n=1$ rồi đảo thứ tự.
 Cả $(1,t)$ và $(t,1)$ sinh cùng trường có bậc siêu việt một. Tọa độ siêu việt đổi vị trí. Phân biệt này quan trọng cho [giả thuyết Schanuel](#schanuel).
+
+## Kiểm tra tính độc lập của đa thức bằng ma trận Jacobi | jacobian | A Jacobian test for polynomial independence | Elementary proof
+
+Cho $s,t$ là hai biến độc lập trên $\mathbb Q$. Hai biểu thức $f=s+t$ và $g=st$ không phân biệt thứ tự đầu vào. Tính đối xứng ấy có buộc hai đầu ra thỏa mãn một quan hệ đa thức không?
+
+### Đạo hàm hình thức
+
+Ký hiệu $D_s$ là phép lấy đạo hàm khi coi $t$ là hằng số. Với đơn thức có $a>0$, đặt $D_s(s^a t^b)=a s^{a-1}t^b$. Cho các số hạng không phụ thuộc $s$ có đạo hàm bằng không rồi mở rộng theo tính tuyến tính. Định nghĩa $D_t$ tương tự. Quy tắc đạo hàm tích suy ra từ phép cộng số mũ khi nhân đơn thức.
+
+:::definition Ma trận Jacobi
+Xếp các đạo hàm của từng đầu ra thành một hàng. Với cặp ở trên ta được
+$$J=\begin{bmatrix}D_s f&D_t f\\D_s g&D_t g\end{bmatrix}=\begin{bmatrix}1&1\\t&s\end{bmatrix},\qquad\det J=s-t.$$
+
+:::theorem Điều kiện đủ trên trường hữu tỉ
+Với hai đa thức bất kỳ $f,g$ trong $\mathbb Q[s,t]$, nếu định thức là đa thức khác không thì chúng [độc lập đại số](#alg-independence) trên $\mathbb Q$.
+
+:::proof
+Giả sử có một quan hệ khác không $P(f,g)=0$ với bậc toàn phần nhỏ nhất, trong đó $P$ có hai biến $X,Y$. Lấy đạo hàm của đồng nhất thức theo từng đầu vào. Áp dụng quy tắc đạo hàm tích cho từng đơn thức $f^i g^j$ cho ta quy tắc dây chuyền dưới dạng ma trận.
+
+$$\begin{bmatrix}(D_X P)(f,g)&(D_Y P)(f,g)\end{bmatrix}J=\begin{bmatrix}0&0\end{bmatrix}.$$
+
+Lấy nghịch đảo của $J$ trên $\mathbb Q(s,t)$. Cả hai phần tử của hàng đều bằng không. Nhưng $P$ không phải hằng số nên trong đặc số không, ít nhất một đạo hàm của nó là đa thức khác không. Ta thu được quan hệ có bậc nhỏ hơn hẳn, mâu thuẫn.
+
+### Hàm và giá trị của hàm
+
+Trong ví dụ, định thức triệt tiêu trên đường $s=t$ nhưng khác không tại $(2,3)$. Một giá trị khác không đủ chứng nhận tính độc lập của các **đa thức**. Tại điểm ấy hai đầu ra là $5,6$, đều hữu tỉ. Phép thử này không chứng minh tính độc lập của các hằng số cụ thể trong [giả thuyết Schanuel](#schanuel).
+
+:::check
+Tính định thức trên tại $s=7,t=3$.
+Giữ đúng thứ tự hai hàng.
+Kết quả là $7-3=4$.
+4
+
+:::exercise
+Trên $\mathbb F_p$, chứng minh $s^p,t$ độc lập đại số dù định thức Jacobi bằng không.
+Theo dõi số mũ sau khi thế.
+Các đơn thức khác nhau $X^iY^j$ cho các đơn thức khác nhau $s^{pi}t^j$ nên không đa thức khác không nào triệt tiêu. Tuy nhiên $D_s(s^p)=p s^{p-1}=0$ trong trường này. Định thức bằng không ở đây chưa đủ để kết luận.

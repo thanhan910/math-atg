@@ -89,3 +89,73 @@ $1/3+1/3=2/3$.
 Rescale the preceding example so every edge of a unit equilateral triangle has value one in logarithmic units. Find the resulting value of a shared binary diagonal on all three sites.
 All three one-site entropies equal one.
 Multiply the log value by $3/2$. The diagonal had weighted entropy $1$, giving $3/2$, in agreement with [half the perimeter](#support).
+
+## Slice rank and the diagonal lemma | slice-rank | Hạng lát cắt và bổ đề đường chéo | Elementary proof
+
+The [subrank](#subrank) asks how large a diagonal can be extracted by local maps. A bound from one flattening must choose a site in advance. What happens if we let every term choose its own site?
+
+:::definition Slice rank of a three-site tensor
+A slice has one of the forms $a_i B_{jk}$, $b_j C_{ik}$ or $c_k D_{ij}$. Its matrix factor may have any rank. The slice rank $\operatorname{sr}(T)$ is the smallest number of slices summing to $T$, mixing all three forms freely.
+
+For example $e_0\otimes I_5$ has slice rank one. Its tensor rank is five, by flattening the second site and expanding the identity. Local maps take a slice to a slice or zero because they act separately on the vector and matrix factors.
+
+### Why mixing directions cannot compress a diagonal
+
+:::theorem Diagonal lemma
+Over any field the diagonal $D_d=\sum_{i=1}^d e_i\otimes e_i\otimes e_i$ has slice rank $d$.
+
+:::proof
+The displayed sum gives the upper bound. Suppose a decomposition singles out the first, second and third sites in $a,b,c$ slices respectively. If $a\ge d$ we are done. Otherwise choose a linear functional on the first site annihilating the $a$ selected vectors there. The space of such functionals has dimension at least $d-a$.
+
+We can choose a functional $f$ with at least $d-a$ nonzero coordinates. Row reduce a basis of this space and add the rows of the reduced basis. Every pivot column of the sum contains one, even over a finite field.
+
+[Contract](#contraction) the first site with $f$. The diagonal becomes a matrix with entries $f(e_i)$ on its diagonal, hence rank at least $d-a$. The first group vanishes and each remaining slice gives at most a rank-one matrix. Thus $d-a\le b+c$, as required.
+
+Consequently $Q(T)\le\operatorname{sr}(T)\le R(T)$. The first inequality uses monotonicity and the lemma. The second holds because each simple tensor is a slice. See [Tao's diagonal argument](https://terrytao.wordpress.com/2016/05/18/a-symmetric-formulation-of-the-croot-lev-pach-ellenberg-gijswijt-capset-bound/).
+
+:::check
+A decomposition of $D_{11}$ uses three slices of the first form and two of the second. What is the minimum number of the third form?
+Assign each diagonal entry to one form.
+The lemma requires $11-3-2=6$. Assigning distinct diagonal entries attains this.
+6
+
+:::exercise
+Find the slice rank of $W=e_{100}+e_{010}+e_{001}$.
+Test whether any one-site flattening has rank one.
+Every such flattening has rank two, so a single slice is impossible. Grouping by the first bit gives two slices. The next lesson counts slices across many copies.
+
+## How entropy limits the subrank of W | w-entropy | Entropy giới hạn hạng dưới của W như thế nào | Elementary proof
+
+We proved that $W$ has [asymptotic rank two](#interpolation). Does it also yield a diagonal growing at base two? Every one-site flattening permits this. A count of binary strings gives a stricter answer.
+
+### Three strings sharing one budget
+
+Group $n$ copies by site. A nonzero coefficient of $W^{\otimes n}$ is indexed by three binary strings $x,y,z$. In each column exactly one bit is one. If $|x|$ counts ones, then
+
+$$|x|+|y|+|z|=n.$$
+
+At least one string has weight at most $n/3$. Assign the coefficient to the **first** such site, so ties count once. Group entries assigned to a given site with the same string there. Each group is a [slice](#slice-rank), with that basis vector times a matrix recording the remaining pairs.
+
+### Count light strings with a biased coin
+
+Let $N_n$ count strings of weight at most $n/3$. Generate independent bits with probability $1/3$ of one. The probability of any particular string of weight $k\le n/3$ is
+
+$$(1/3)^k(2/3)^{n-k}\ge(1/3)^{n/3}(2/3)^{2n/3}=2^{-nH},$$
+
+where $H=H(1/3,2/3)$ is the [binary entropy](#entropy). Each extra one halves the probability. Summing over these strings gives $N_n 2^{-nH}\le1$.
+
+:::theorem A strict separation
+$$Q(W^{\otimes n})\le3N_n\le3\cdot2^{nH},\qquad\widetilde Q(W)\le2^H=\frac{3}{2^{2/3}}<2.$$
+
+Indeed there are three choices of site, and the [diagonal lemma](#slice-rank) bounds subrank by the number of slices. Take $n$th roots and use $3^{1/n}\to1$. Strictness follows because the coin is biased. This argument gives an upper bound. Proving equality would require a matching extraction.
+
+:::check
+For $n=6$, how many strings have weight at most two?
+Choose zero, one or two positions.
+The count is $1+6+15=22$. The resulting bound $66$ still exceeds the flattening bound $64$ at this size.
+22
+
+:::exercise
+For nine copies, show that the exact string count already beats every single-site flattening.
+Count subsets of at most three positions.
+Here $N_9=1+9+36+84=130$. Thus $Q(W^{\otimes9})\le390<512=2^9$. The three sites can each use a different family of slices.

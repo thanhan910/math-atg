@@ -36,7 +36,7 @@ Cần gì để chứng minh $\pi+e$ siêu việt? Biết từng số hạng si�
 :::definition Giả thuyết Schanuel
 Nếu các số phức $z_1,\ldots,z_n$ độc lập tuyến tính trên $\mathbb Q$, bất đẳng thức được đề xuất là
 $$\operatorname{trdeg}_{\mathbb Q}\mathbb Q(z_1,\ldots,z_n,e^{z_1},\ldots,e^{z_n})\ge n.$$
-Ôn lại sự khác biệt giữa [độc lập đại số](#alg-independence) và [bậc siêu việt](#trdeg).
+Ôn lại sự khác biệt giữa [độc lập đại số](#alg-independence) và [bậc siêu việt](#trdeg). Với các hàm đa thức, có thể đối chiếu với [phép thử Jacobi](#jacobian). Chứng minh ấy cũng giải thích vì sao việc tính giá trị hàm tại một điểm làm thay đổi bài toán.
 
 ### Thế $1$ và $i\pi$
 
