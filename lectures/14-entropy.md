@@ -9,6 +9,11 @@ For probabilities $p_i\ge0$ with $\sum_i p_i=1$, define
 $$H(p)=-\sum_{i:p_i>0} p_i\log_2 p_i.$$
 An outcome of probability $p_i$ contributes $-\log_2 p_i$ bits when observed. The expectation weights this by $p_i$. The continuous convention at zero is $0\log_2 0=0$.
 
+:::note Notation
+- $H(p)$ is an entropy in this stage. In [Heights](#heights) the same letter meant the height of a number.
+- $\ln x$ is the natural logarithm, in base $e\approx2.718$. It is related to bits by $\ln x=\ln2\cdot\log_2x$.
+- $p\otimes q$ is the distribution of an independent pair. Its probabilities are the products $p_iq_j$.
+
 ### Why the uniform distribution wins
 
 :::theorem

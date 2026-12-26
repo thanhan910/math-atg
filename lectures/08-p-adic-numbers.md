@@ -43,6 +43,9 @@ The numbers $2^n$ have ordinary size $2^n$ and 2-adic size $2^{-n}$. The recipro
 
 The [valuation lecture](#valuation) defined $v_p$, the $p$-adic size $|x|_p=p^{-v_p(x)}$, and the 2-adic distance. This lecture states the axioms that every "size function" on $\mathbb{Q}$ must satisfy, checks them for $|\cdot|_p$ at every prime $p$, and draws the unusual geometric consequences of the strong triangle inequality. It ends with the product formula, which ties all the absolute values of $\mathbb{Q}$ together.
 
+:::note Notation
+$|\cdot|$ names the function itself, and the dot marks where the input goes. So $|\cdot|_p$ is the function that sends $x$ to $|x|_p$.
+
 ### The axioms of an absolute value
 
 :::definition Absolute value
@@ -335,6 +338,9 @@ A **Cauchy sequence** is a sequence whose sufficiently late terms become arbitra
 
 Inside it the **p-adic integers** $\mathbb{Z}_p$ have absolute value at most one. Equivalently, you can specify one residue at each precision, requiring each higher residue to reduce to the previous one. To see why, choose ordinary representatives. Agreement through precision $q$ makes the tail distances at most $p^{-q}$.
 
+:::note Notation
+$\mathbb{Z}_p$ and $\mathbb{Z}/p\mathbb{Z}$ are different. $\mathbb{Z}/p\mathbb{Z}$ has $p$ elements. $\mathbb{Z}_p$ is infinite and contains every ordinary integer. Some books write $\mathbb{Z}_p$ for the residues. This course never does.
+
 ### Build one third
 
 Solve $3r\equiv1$ successively modulo 2, 4, 8 and 16. Choose $1,3,3,11$. At each step try the previous answer first, then add the old modulus if needed. An odd multiplier switches the new bit when you make that addition. The same rule continues forever.
@@ -366,6 +372,9 @@ $$x_n=a_0+a_1p+\dots+a_{n-1}p^{n-1}.$$
 The **$p$-adic expansion** of $x\in\mathbb{Z}_p$ is $x=\sum_{n\ge0}a_np^n$ with digits $a_n\in\{0,1,\dots,p-1\}$. The series converges in $|\cdot|_p$ because its terms have size at most $p^{-n}$. We write the digits from right to left: $x=\dots a_3a_2a_1a_0$.
 
 Different digit sequences give different elements, because they differ in some residue $x_n$. So every element of $\mathbb{Z}_p$ has exactly one expansion.
+
+:::note Notation
+A small number after a string of digits is the base: $44_5=4\cdot5+4=24$. Dots on the left, as in $\dots4444_5$, mean that the digits continue to the left forever.
 
 :::example −1 in Z_5
 The residues of $-1$ are $x_n=5^n-1$: $4,\ 24,\ 124,\ 624,\dots$. In base $5$ these are $4,\ 44,\ 444,\ 4444$. So
@@ -505,6 +514,9 @@ A root of $f$ in $\mathbb{Z}_p$ is the same as a compatible sequence of roots: r
 
 :::theorem Integer Taylor expansion
 For integers $a$ and $h$, $f(a+h)=f(a)+f'(a)h+h^2g$ for some integer $g$.
+
+:::note Notation
+$\binom kj=\frac{k!}{j!\,(k-j)!}$ is the number of ways to choose $j$ objects from $k$. It is the coefficient of $a^{k-j}h^j$ in $(a+h)^k$. For example $\binom42=6$.
 
 :::proof
 It suffices to check one power $x^k$, since both sides are additive in $f$. By the binomial theorem, $(a+h)^k=a^k+ka^{k-1}h+\sum_{j\ge2}\binom kj a^{k-j}h^j$. The binomial coefficients are integers, and every term of the last sum contains $h^2$.
@@ -663,6 +675,9 @@ Let $|\cdot|$ be a nontrivial non-archimedean absolute value on $\mathbb{Q}$. By
 
 **Step 3: $I=p\mathbb{Z}$ for a prime $p$.** Let $p$ be the smallest positive element of $I$; it exists by Step 1. Divide any $n\in I$ by $p$: $n=pq+r$ with $0\le r<p$. Then $r=n-pq\in I$, and minimality forces $r=0$. So $I=p\mathbb{Z}$. If $p=ab$ with $1<a,b<p$, primality of $I$ puts $a$ or $b$ in $I$, contradicting minimality. So $p$ is prime.
 
+:::note Notation
+$\log_pc$ is the real number with $p^{\log_pc}=c$. It is the ordinary logarithm in base $p$. Nothing in it is $p$-adic.
+
 **Step 4: identify the absolute value.** Set $c=|p|$, so $0<c<1$, and write $c=p^{-s}$ with $s=-\log_p c>0$. For a nonzero integer $n=p^vm$ with $p\nmid m$, we have $m\notin I$, so $|m|=1$ and
 
 $$|n|=|p|^v|m|=c^{v}=p^{-sv}=\bigl(p^{-v_p(n)}\bigr)^s=|n|_p^{\,s}.$$
@@ -735,6 +750,10 @@ The word "over" matters. The matrix $[2]$ is invertible over $\mathbb{Q}$, with 
 
 :::definition Reduction modulo p
 For $A\in M_n(\mathbb{Z}_p)$, the **reduction** $\bar A\in M_n(\mathbb{F}_p)$ replaces each entry by its last $p$-adic digit, that is, its residue modulo $p$.
+
+:::note Notation
+- A **permutation** $\sigma$ of $\{1,\dots,n\}$ is a reordering, and $\sigma(i)$ is the number in place $i$. Its **sign** $\operatorname{sgn}(\sigma)$ is $1$ if an even number of swaps produces it and $-1$ if an odd number does.
+- $\overline a$ is the residue of the number $a$ modulo $p$, in the same way as $\bar A$ for matrices.
 
 The determinant is a polynomial in the entries with integer coefficients. For $2\times2$ matrices it is $ad-bc$; for $n\times n$ it is the Leibniz sum $\sum_\sigma\operatorname{sgn}(\sigma)a_{1\sigma(1)}\cdots a_{n\sigma(n)}$ over permutations $\sigma$. Reduction modulo $p$ respects sums and products, so
 

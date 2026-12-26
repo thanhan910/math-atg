@@ -56,6 +56,9 @@ This lecture defines vectors, scalars and the two operations on them. A column o
 :::definition Vector and scalar
 A **vector** in $\mathbb{R}^n$ is an ordered list of $n$ real numbers, its **coordinates**. A **scalar** is a single real number used to multiply a vector.
 
+:::note Notation
+$\mathbb{R}$ is the set of all real numbers, such as $-2$, $0$, $1/3$ and $\sqrt2$. $\mathbb{R}^n$ is the set of all lists of $n$ real numbers. So $(2,4)$ belongs to $\mathbb{R}^2$.
+
 The first column of the sales matrix, the tea sold at both shops, is the vector $u=(2,4)$.
 
 ### Keep the coordinates in order
@@ -114,6 +117,11 @@ We look for real numbers $a$ and $b$ with $a(1,2)+b(1,1)=(5,7)$. The first coord
 The answer can also be "no". Take $v_1=(1,2)$ and $v_2=(2,4)$ and target $(1,0)$. Every combination is $a(1,2)+b(2,4)=(a+2b)(1,2)$. Its second coordinate is always twice its first. The target $(1,0)$ fails this, so no coefficients work.
 
 ### Span
+
+:::note Notation
+- $x\in S$: $x$ is an element of the set $S$. The opposite is $x\notin S$.
+- $\{x\in S:\dots\}$: the set of all $x$ in $S$ that satisfy the condition after the colon. Read the colon as "such that".
+- $\sum_{i=1}^{k}c_iv_i$: the sum $c_1v_1+c_2v_2+\dots+c_kv_k$. The index $i$ takes each whole number from $1$ to $k$. We write $\sum_i$ when the range is clear.
 
 :::definition Span
 The **span** of vectors $v_1,\dots,v_k$ in $\mathbb{R}^n$ is the set of all their linear combinations, $\operatorname{span}(v_1,\dots,v_k)=\{c_1v_1+\dots+c_kv_k : c_1,\dots,c_k\in\mathbb{R}\}$. By convention the span of the empty list is $\{0\}$.
@@ -201,6 +209,9 @@ Three small facts follow directly from the definition.
 ### An equivalent form: no vector is a combination of the others
 
 The definition is convenient for computation. The next statement is the meaning we use when we think about spans.
+
+:::note Notation
+$\sum_{i\neq j}a_iv_i$ adds the terms $a_iv_i$ for every index $i$ except $i=j$. Here $j$ is fixed and $i$ varies.
 
 :::theorem Dependence means redundancy
 Let $k\ge2$. The vectors $v_1,\dots,v_k$ are linearly dependent if and only if at least one of them is a linear combination of the others.
@@ -386,6 +397,9 @@ $$(AB)_{it}=\sum_{j=1}^{n} A_{ij} B_{jt}.$$
 
 The identity matrix $I_n$ has ones on the diagonal and zeros elsewhere. It returns each coordinate unchanged. Its entries test equality of two indices. This second interpretation will reappear when we build a wire.
 
+:::definition Inverse matrix
+A square matrix $M$ is **invertible** if there is a matrix $M^{-1}$ with $MM^{-1}=M^{-1}M=I_n$. The matrix $M^{-1}$ is the **inverse** of $M$. It undoes the rule $M$. The exponent $-1$ is part of the name, so $M^{-1}$ does not mean dividing each entry into one. Some nonzero matrices have no inverse: $\begin{bmatrix}1&0\\0&0\end{bmatrix}$ sends both $(0,1)$ and $(0,0)$ to $(0,0)$, so no rule can recover the input.
+
 :::check
 For shapes $2\times3$ and $3\times4$, how many entries does the product have?
 Track the outer dimensions.
@@ -456,6 +470,9 @@ If elimination produces a row $(0,\dots,0\mid c)$ with $c\neq0$, that row says $
 ### Rank and kernel from the echelon form
 
 Two pieces of information can be read from the echelon form of $A$ alone (without $b$).
+
+:::note Notation
+The **rank** of $A$, written $\operatorname{rank}A$, is the dimension of its column space, the span of its columns. The next lecture, [Rank and kernel](#rank), studies it in detail.
 
 **Rank as number of pivots.** The pivot columns of the *original* matrix $A$ are linearly independent, and every other column of $A$ is a combination of them. Row operations do not change which combinations of columns equal zero (by the theorem above with $b=0$), and in reduced echelon form this is visible: each non-pivot column is a combination of the pivot columns, with coefficients read from its entries. So the column space of $A$ has a basis consisting of the pivot columns, and
 
@@ -541,6 +558,10 @@ This lecture defines the image, rank and kernel of a matrix and proves that thei
 :::definition Image, rank, kernel
 For a linear map $T:V\to W$, the **image** is $\{T(v):v\in V\}$ and the **kernel** is $\{v:T(v)=0\}$. The **rank** of $T$ is the dimension of its image. For a matrix, the image is the column space.
 
+:::note Notation
+- $T:V\to W$: $T$ is a function that takes inputs from $V$ and gives outputs in $W$.
+- $\operatorname{im}T$ and $\ker T$: the image and the kernel of $T$. So $\operatorname{rank}T=\dim\operatorname{im}T$.
+
 ### Collapse a plane
 
 $$A_t=\begin{bmatrix}2&1\\0&t\end{bmatrix},\quad A_t(x,y)=(2x+y,ty).$$
@@ -587,6 +608,12 @@ Take two columns $(a,c)$ and $(b,d)$. The determinant is the signed area of the 
 $$\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc.$$
 
 One way to remember this is to rotate the first arrow through a right angle to $(-c,a)$ and dot it with the second. This measures base length times signed perpendicular height. Parallel columns give zero. For the previous lab we get $2t$, changing sign as the second arrow crosses the axis.
+
+:::definition Determinant of a larger matrix
+Set $\det[a]=a$ for a $1\times1$ matrix. For an $n\times n$ matrix $A$ with $n\ge2$, expand along the first row:
+$$\det A=\sum_{j=1}^{n}(-1)^{1+j}a_{1j}\det A_{1j}.$$
+Here $A_{1j}$ is $A$ with row $1$ and column $j$ removed, and the signs alternate $+,-,+,\dots$ For $n=2$ this gives $ad-bc$ again. For $n=3$,
+$$\det\begin{bmatrix}2&0&1\\1&3&0\\0&1&1\end{bmatrix}=2(3\cdot1-0\cdot1)-0(1\cdot1-0\cdot0)+1(1\cdot1-3\cdot0)=7.$$
 
 ### Pick a square window
 

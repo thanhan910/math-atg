@@ -16,6 +16,12 @@ Phần tử đơn vị là duy nhất. Nếu cả $e$ và $e'$ đều thỏa mã
 
 Khi phép toán là phép cộng, ta viết $a+b$, phần tử đơn vị là $0$ và phần tử nghịch đảo là $-a$ (phần tử đối). Hai ví dụ đầu tiên là nhóm cộng.
 
+:::note Ký hiệu
+- $\mathbb{Z}$ là tập các số nguyên $\dots,-2,-1,0,1,2,\dots$ và $\mathbb{R}_{>0}$ là tập các số thực dương.
+- $H\subseteq G$ nói rằng mọi phần tử của $H$ cũng thuộc $G$.
+- Hàm $f:X\to Y$ là **đơn ánh** nếu các đầu vào khác nhau cho các đầu ra khác nhau. Nó là **toàn ánh** nếu mọi phần tử của $Y$ đều là một đầu ra. Nó là **song ánh** nếu có cả hai tính chất, và khi đó nó có hàm ngược.
+- $e_G$ và $e_H$ là phần tử đơn vị của các nhóm $G$ và $H$.
+
 :::example Các số nguyên và các thặng dư modulo n
 $(\mathbb{Z},+)$ là một nhóm. Phần tử đơn vị là $0$ và nghịch đảo của $a$ là $-a$. Các số tự nhiên $\{0,1,2,\dots\}$ với phép cộng không phải là một nhóm: $3$ không có nghịch đảo trong đó.
 Cố định số nguyên $n\ge2$. Phép chia có dư viết mỗi số nguyên một cách duy nhất dưới dạng $a=qn+r$ với $0\le r<n$. Ký hiệu $\mathbb{Z}/n\mathbb{Z}$ là tập $\{0,1,\dots,n-1\}$ các số dư, với phép cộng rồi lấy số dư. Trong $\mathbb{Z}/4\mathbb{Z}$ ta có $3+3=6=1\cdot4+2$, nên $3+3=2$. Phần tử đơn vị là $0$, và nghịch đảo của $3$ là $1$ vì $3+1=4$ có số dư $0$. Các thặng dư này được nghiên cứu chi tiết trong bài [Tính chia hết và đồng dư](#residues).
@@ -144,6 +150,11 @@ Trong $\mathbb{Z}/6\mathbb{Z}$ với phép cộng, liệt kê các bội của m
 | 5 | 5, 4, 3, 2, 1, 0 | 6 |
 
 Trong $(\mathbb{Z},+)$ mọi phần tử khác không đều có cấp vô hạn, vì $k\cdot a\neq0$ với $a\neq0$ và $k\ge1$.
+
+:::note Ký hiệu
+- $n\mid k$ nói rằng $n$ là ước của $k$: $k=nq$ với một số nguyên $q$. Ngược lại là $n\nmid k$.
+- $a\equiv b\pmod n$ nói rằng $n$ là ước của $a-b$, nên $a$ và $b$ có cùng số dư. [Tính chia hết và đồng dư](#residues) nghiên cứu cả hai ký hiệu.
+- $A\cap B$ là tập các phần tử thuộc cả $A$ và $B$. $A\cup B$ là tập các phần tử thuộc ít nhất một trong hai tập.
 
 :::theorem Lũy thừa của một phần tử cấp n
 Cho $g$ có cấp $n$. Khi đó $g^k=e$ khi và chỉ khi $n$ chia hết $k$. Các lũy thừa $e,g,g^2,\dots,g^{n-1}$ đôi một khác nhau, và mọi lũy thừa $g^k$ đều bằng một trong số chúng.
@@ -399,6 +410,10 @@ Bài tiếp theo hỏi khi nào mọi phần tử khác không của một vành
 Một trường là một vành trong đó có thể chia cho mọi phần tử khác không. Bài này chứng minh rằng $\mathbb{Z}/n\mathbb{Z}$ là một trường đúng khi $n$ là số nguyên tố, dùng định lý Lagrange từ bài [Nhóm cyclic, cấp và định lý Lagrange](#cyclic) và ước của không từ bài [Vành, iđêan và vành thương](#rings). Sau đó bài chỉ ra rằng đại số tuyến tính của chặng 1 đúng trên mọi trường, và hạng của một ma trận nguyên có thể thay đổi khi đổi trường.
 
 ### Trường
+
+:::note Ký hiệu
+- $F\setminus\{0\}$ là $F$ sau khi bỏ phần tử $0$.
+- $a\bmod p$ là số dư của số nguyên $a$ khi chia cho $p$, nên $17\bmod5=2$. Để rút gọn một ma trận theo mod $p$, thay mỗi phần tử bằng số dư của nó.
 
 :::definition Trường
 Một **trường** là một vành giao hoán với $1\neq0$ trong đó mọi phần tử khác không đều khả nghịch. Nói cách khác, $F^\times=F\setminus\{0\}$.
@@ -814,6 +829,12 @@ Cho $A$ là một ma trận nguyên cỡ $m\times n$. Các cột của nó sinh 
 
 :::definition Nhóm GL_n(Z)
 $GL_n(\mathbb{Z})$ là nhóm các ma trận nguyên cỡ $n\times n$, gồm những ma trận $U$ có nghịch đảo với các phần tử nguyên.
+
+:::note Ký hiệu
+- $M_n(\mathbb{Z})$ là tập các ma trận $n\times n$ có phần tử nguyên.
+- **Ước chung lớn nhất** (gcd) của một số số nguyên là số nguyên dương lớn nhất mà mọi số đó đều chia hết cho nó.
+- Nhãn trên mũi tên ghi lại một phép biến đổi. $R_2-3R_1$ thay hàng $2$ bằng hàng $2$ trừ $3$ lần hàng $1$. $C_2-2C_1$ làm tương tự với các cột. $R_2\leftrightarrow R_3$ đổi chỗ hàng $2$ và hàng $3$.
+- $\bigoplus_iM_i$ là tổng trực tiếp $M_1\oplus M_2\oplus\cdots$ của tất cả các $M_i$.
 
 Một ma trận $U\in M_n(\mathbb{Z})$ thuộc $GL_n(\mathbb{Z})$ khi và chỉ khi $\det U=\pm1$. Nếu $UU^{-1}=I$ với cả hai đều nguyên thì $\det U\cdot\det U^{-1}=1$ với cả hai là số nguyên, nên $\det U=\pm1$. Ngược lại, công thức phụ hợp $U^{-1}=(\det U)^{-1}\operatorname{adj}U$ có các phần tử nguyên khi $\det U=\pm1$, vì các phần tử của $\operatorname{adj}U$ là các định thức con cấp $(n-1)\times(n-1)$ có dấu của $U$, như trong [định thức con](#minors). Ví dụ
 

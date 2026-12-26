@@ -9,6 +9,9 @@ Trường đầy đủ hóa $K_v$ chứa một bản sao đẳng cự trù mật
 
 ### Vì sao giới hạn tích $\prod_p\mathbb Q_p$?
 
+:::note Ký hiệu
+$\prod_p\mathbb Q_p$ là tích của các tập hợp, không phải tích của các số. Phần tử của nó là các danh sách $(x_2,x_3,x_5,\ldots)$ có một thành phần $x_p\in\mathbb Q_p$ cho mỗi số nguyên tố $p$.
+
 :::definition Ađen trên trường hữu tỉ
 Một ađen là bộ $(x_\infty,x_2,x_3,\ldots)$ có một thành phần cho mỗi chỗ và $x_p\in\mathbb Z_p$ với mọi số nguyên tố trừ hữu hạn ngoại lệ. Tích hạn chế này ký hiệu là $\mathbb A_\mathbb Q$. Tập mở cơ sở đặt điều kiện mở tại hữu hạn chỗ kể cả vô cùng và yêu cầu tính nguyên tại các chỗ còn lại.
 
@@ -68,6 +71,9 @@ Với mảng hệ số hữu tỉ khác không $T=(t_i)$, đặt
 $$F_\infty(T)=\sqrt{\sum_i |t_i|^2},\qquad F_p(T)=\max_i |t_i|_p,$$
 $$h(T)=\ln F_\infty(T)+\sum_p\ln F_p(T).$$
 Chỉ hữu hạn số nguyên tố xuất hiện trong các tử và mẫu của phần tử khác không. Tại những chỗ còn lại, giá trị lớn nhất bằng một.
+
+:::note Ký hiệu
+$F_p(T)$ và $F_\infty(T)$ là các số: kích thước của $T$ đo tại số nguyên tố $p$ và tại vô cùng. Chúng không liên quan tới trường hữu hạn $\mathbb F_p$.
 
 ### Vì sao $h(cT)=h(T)$?
 

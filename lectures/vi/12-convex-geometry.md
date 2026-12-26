@@ -49,6 +49,9 @@ Cố định vectơ $g$. Chiếu $x$ thành $g\cdot x$ rồi cắt tại $t$, đ
 
 $$W_g(I)=\max_{x\in I}g\cdot x-\min_{x\in I}g\cdot x.$$
 
+:::note Ký hiệu
+$\int_{\mathbb R}f(t)\,dt$ là tích phân trên toàn bộ đường thẳng thực, cũng viết là $\int_{-\infty}^{\infty}f(t)\,dt$.
+
 Với tích $Y$ gồm các chỉ số độc lập, gọi $r(t)$ là hạng trải phẳng, quy ước hạng bằng một ngoài khoảng chiếu. Các kích thước đi qua lát cắt nhân với nhau. Logarit cộng lại nên lấy tích phân cho ta
 
 $$\int_{\mathbb R}\log_2 r(t)\,dt=\sum_j W_g(I_j)\log_2 d_j.$$
@@ -120,6 +123,9 @@ $$a=(1-\epsilon^2)\frac{q-\log_2(1+\epsilon/\sqrt{1-\epsilon^2})}{q+b}.$$
 
 :::theorem Cận cho cấu hình chung
 $$C\ge n w(Y)-\Delta(S)\log_2(m/a).$$
+
+:::note Ký hiệu
+Trong chứng minh, $Z_{\mathrm{cut}}$ là ma trận trải phẳng của $Z$ theo lát cắt đã chọn, trong đó $Z$ là cả tổng gồm $m$ số hạng.
 
 :::proof
 Chọn một hướng và một ngưỡng chia các vị trí thành hai nhóm khác rỗng. Gọi $r$ là hạng của một bản sao tensor đích trên lát cắt này và $B$ là số bit của các dây đi qua lát cắt trong cấu hình. Cận dưới áp dụng cho cả tổng. Tính dưới cộng cho bất đẳng thức còn lại.

@@ -56,6 +56,9 @@ Bài này định nghĩa vectơ, vô hướng và hai phép toán trên chúng. 
 :::definition Vectơ và vô hướng
 Một **vectơ** trong $\mathbb{R}^n$ là một danh sách có thứ tự gồm $n$ số thực, gọi là các **tọa độ** của nó. Một **vô hướng** là một số thực đơn lẻ dùng để nhân với vectơ.
 
+:::note Ký hiệu
+$\mathbb{R}$ là tập tất cả các số thực, chẳng hạn $-2$, $0$, $1/3$ và $\sqrt2$. $\mathbb{R}^n$ là tập tất cả các danh sách gồm $n$ số thực. Vậy $(2,4)$ thuộc $\mathbb{R}^2$.
+
 Cột thứ nhất của ma trận doanh số, tức số trà bán được ở cả hai cửa hàng, là vectơ $u=(2,4)$.
 
 ### Giữ đúng thứ tự tọa độ
@@ -114,6 +117,11 @@ Ta tìm các số thực $a$ và $b$ sao cho $a(1,2)+b(1,1)=(5,7)$. Tọa độ 
 Câu trả lời cũng có thể là "không". Lấy $v_1=(1,2)$ và $v_2=(2,4)$ cùng vectơ đích $(1,0)$. Mọi tổ hợp đều có dạng $a(1,2)+b(2,4)=(a+2b)(1,2)$. Tọa độ thứ hai của nó luôn gấp đôi tọa độ thứ nhất. Vectơ đích $(1,0)$ không thỏa điều này, nên không có hệ số nào thỏa mãn.
 
 ### Không gian sinh
+
+:::note Ký hiệu
+- $x\in S$: $x$ là một phần tử của tập $S$. Ngược lại là $x\notin S$.
+- $\{x\in S:\dots\}$: tập tất cả các $x$ trong $S$ thỏa mãn điều kiện viết sau dấu hai chấm. Đọc dấu hai chấm là "sao cho".
+- $\sum_{i=1}^{k}c_iv_i$: tổng $c_1v_1+c_2v_2+\dots+c_kv_k$. Chỉ số $i$ lần lượt nhận mỗi số nguyên từ $1$ đến $k$. Ta viết $\sum_i$ khi phạm vi đã rõ.
 
 :::definition Không gian sinh
 **Không gian sinh** (span, còn gọi là bao tuyến tính) của các vectơ $v_1,\dots,v_k$ trong $\mathbb{R}^n$ là tập mọi tổ hợp tuyến tính của chúng, $\operatorname{span}(v_1,\dots,v_k)=\{c_1v_1+\dots+c_kv_k : c_1,\dots,c_k\in\mathbb{R}\}$. Theo quy ước, không gian sinh của danh sách rỗng là $\{0\}$.
@@ -201,6 +209,9 @@ Ba sự kiện nhỏ suy ra trực tiếp từ định nghĩa.
 ### Một dạng tương đương: không vectơ nào là tổ hợp của các vectơ còn lại
 
 Định nghĩa thuận tiện cho tính toán. Mệnh đề tiếp theo là ý nghĩa ta dùng khi suy nghĩ về không gian sinh.
+
+:::note Ký hiệu
+$\sum_{i\neq j}a_iv_i$ cộng các số hạng $a_iv_i$ với mọi chỉ số $i$ trừ $i=j$. Ở đây $j$ cố định còn $i$ thay đổi.
 
 :::theorem Phụ thuộc nghĩa là có vectơ thừa
 Cho $k\ge2$. Các vectơ $v_1,\dots,v_k$ là phụ thuộc tuyến tính khi và chỉ khi ít nhất một trong số chúng là tổ hợp tuyến tính của các vectơ còn lại.
@@ -386,6 +397,9 @@ $$(AB)_{it}=\sum_{j=1}^{n} A_{ij} B_{jt}.$$
 
 Ma trận đơn vị $I_n$ có các số một trên đường chéo và số không ở những chỗ khác. Nó trả về mỗi tọa độ không đổi. Các phần tử của nó kiểm tra sự bằng nhau của hai chỉ số. Cách hiểu thứ hai này sẽ xuất hiện lại khi ta xây dựng một dây nối.
 
+:::definition Ma trận nghịch đảo
+Một ma trận vuông $M$ là **khả nghịch** nếu có ma trận $M^{-1}$ với $MM^{-1}=M^{-1}M=I_n$. Ma trận $M^{-1}$ là **nghịch đảo** của $M$. Nó hoàn tác quy tắc $M$. Số mũ $-1$ là một phần của tên gọi, nên $M^{-1}$ không có nghĩa là lấy một chia cho từng phần tử. Một số ma trận khác không vẫn không có nghịch đảo: $\begin{bmatrix}1&0\\0&0\end{bmatrix}$ gửi cả $(0,1)$ lẫn $(0,0)$ tới $(0,0)$, nên không quy tắc nào khôi phục được đầu vào.
+
 :::check
 Với các kích thước $2\times3$ và $3\times4$, tích có bao nhiêu phần tử?
 Theo dõi các kích thước bên ngoài.
@@ -456,6 +470,9 @@ Nếu phép khử tạo ra một hàng $(0,\dots,0\mid c)$ với $c\neq0$, hàng
 ### Hạng và hạt nhân từ dạng bậc thang
 
 Có hai thông tin có thể đọc được chỉ từ dạng bậc thang của $A$ (không cần $b$).
+
+:::note Ký hiệu
+**Hạng** của $A$, ký hiệu $\operatorname{rank}A$, là số chiều của không gian cột, tức không gian sinh bởi các cột của nó. Bài giảng tiếp theo, [Hạng và hạt nhân](#rank), nghiên cứu khái niệm này chi tiết hơn.
 
 **Hạng là số phần tử trụ.** Các cột trụ của ma trận *ban đầu* $A$ độc lập tuyến tính, và mọi cột khác của $A$ là tổ hợp của chúng. Các phép biến đổi hàng không làm thay đổi những tổ hợp cột nào bằng không (theo định lý trên với $b=0$), và ở dạng bậc thang rút gọn điều này hiện rõ: mỗi cột không trụ là tổ hợp của các cột trụ, với các hệ số đọc từ các phần tử của nó. Vậy không gian cột của $A$ có một cơ sở gồm các cột trụ, và
 
@@ -541,6 +558,10 @@ Bài này định nghĩa ảnh, hạng và hạt nhân của một ma trận và
 :::definition Ảnh, hạng, hạt nhân
 Với một ánh xạ tuyến tính $T:V\to W$, **ảnh** là $\{T(v):v\in V\}$ và **hạt nhân** là $\{v:T(v)=0\}$. **Hạng** của $T$ là số chiều của ảnh. Với một ma trận, ảnh là không gian cột.
 
+:::note Ký hiệu
+- $T:V\to W$: $T$ là một hàm nhận đầu vào từ $V$ và cho đầu ra trong $W$.
+- $\operatorname{im}T$ và $\ker T$: ảnh và hạt nhân của $T$. Vậy $\operatorname{rank}T=\dim\operatorname{im}T$.
+
 ### Ép dẹt một mặt phẳng
 
 $$A_t=\begin{bmatrix}2&1\\0&t\end{bmatrix},\quad A_t(x,y)=(2x+y,ty).$$
@@ -587,6 +608,12 @@ Lấy hai cột $(a,c)$ và $(b,d)$. Định thức là diện tích có dấu c
 $$\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc.$$
 
 Một cách để nhớ là quay mũi tên thứ nhất một góc vuông thành $(-c,a)$ rồi lấy tích vô hướng với mũi tên thứ hai. Điều này đo độ dài đáy nhân với chiều cao vuông góc có dấu. Các cột song song cho kết quả bằng không. Với phòng thí nghiệm trước ta được $2t$, đổi dấu khi mũi tên thứ hai đi qua trục.
+
+:::definition Định thức của ma trận lớn hơn
+Đặt $\det[a]=a$ với ma trận $1\times1$. Với ma trận $A$ cỡ $n\times n$, $n\ge2$, khai triển theo hàng thứ nhất:
+$$\det A=\sum_{j=1}^{n}(-1)^{1+j}a_{1j}\det A_{1j}.$$
+Ở đây $A_{1j}$ là $A$ sau khi bỏ hàng $1$ và cột $j$, và các dấu xen kẽ $+,-,+,\dots$ Với $n=2$, ta lại được $ad-bc$. Với $n=3$,
+$$\det\begin{bmatrix}2&0&1\\1&3&0\\0&1&1\end{bmatrix}=2(3\cdot1-0\cdot1)-0(1\cdot1-0\cdot0)+1(1\cdot1-3\cdot0)=7.$$
 
 ### Chọn một cửa sổ vuông
 

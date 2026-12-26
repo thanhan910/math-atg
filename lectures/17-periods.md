@@ -11,6 +11,9 @@ Integrating a closed differential form over a closed cycle gives a period. Here 
 
 ### The lattice $\Lambda=\mathbb Z+\tau\mathbb Z$
 
+:::note Notation
+For a complex number $\tau=x+iy$ with $x,y$ real, $\operatorname{Im}\tau=y$ is the imaginary part and $\bar\tau=x-iy$ is the complex conjugate. In the same way $dz=dx+i\,dy$ and $d\bar z=dx-i\,dy$.
+
 Choose $\operatorname{Im}\tau>0$. Identify two complex numbers when their difference lies in $\Lambda$. The quotient $E=\mathbb C/\Lambda$ is a complex torus. Opposite edges of its fundamental parallelogram are glued. The paths from zero to $1$ and from zero to $\tau$ therefore become loops $a,b$.
 
 Translation by a lattice element leaves $dz$ unchanged, so it defines a differential on the torus. Its two periods are $1,\tau$. The conjugate differential $d\bar z$ gives $1,\bar\tau$. Putting cycles in rows gives
@@ -33,6 +36,12 @@ The generators become $1,\tau+1$. Subtracting the first from the second recovers
 ## From a decomposition to a Hodge filtration | hodge | Từ phân rã đến lọc Hodge | Established
 
 In the [period matrix](#periods), two conjugate columns span distinct complex lines. This is the linear algebra behind the simplest weight-one Hodge structure.
+
+:::note Notation
+- In $V^{p,q}$ the letters $p,q$ are two integer labels. They are neither primes nor exponents.
+- $V\otimes_{\mathbb Q}\mathbb C$ is the tensor product over $\mathbb Q$: rational factors may move across the sign $\otimes$. In a basis, it replaces rational coordinates by complex ones.
+- $\overline{V^{p,q}}$ is the set of complex conjugates of the vectors in $V^{p,q}$.
+- $\mathbb C(1,\tau)$ is the set of complex multiples of the vector $(1,\tau)$.
 
 :::definition Pure rational Hodge structure
 Start with a finite-dimensional rational vector space $V$. Its complexification $V_{\mathbb C}=V\otimes_{\mathbb Q}\mathbb C$ allows complex coefficients in a rational basis. A pure structure of weight $n$ is a decomposition

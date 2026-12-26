@@ -4,6 +4,10 @@
 
 [Phép dựng tam giác](#triangle-rate) trích xuất đường chéo từ ba dây. Tính tích ma trận bằng tensor đơn dùng phép hạn chế theo chiều ngược lại. Nhầm hai chiều sẽ làm thay đổi bài toán.
 
+:::note Ký hiệu
+- $\inf S$, **cận dưới đúng** (infimum) của một tập số $S$, là số lớn nhất nhỏ hơn hoặc bằng mọi phần tử của $S$. Nó không nhất thiết thuộc $S$.
+- $\mathrm{MM}_n$ là cách viết gọn của [tensor nhân ma trận](#mmtensor) cho các ma trận $n\times n$.
+
 :::definition Số mũ trên một trường cố định
 Gọi $C(n)$ là số phép toán số học ít nhất để nhân hai ma trận kích thước $n$ nhân $n$ trên trường đã chọn trong mô hình mạch số học. Đặt
 $$\omega=\inf\{\alpha:C(n)=O(n^\alpha)\}.$$
@@ -99,6 +103,9 @@ Tích các ước nguyên tố phân biệt luôn là $2$ trong khi $c=2^{k+1}$ 
 
 Với một [đường cong elliptic](#elliptic) trên $\mathbb Q$, một số nguyên đến từ nhóm và số thứ hai đến từ hàm. Đẳng thức giữa chúng thực sự nói điều gì?
 
+:::note Ký hiệu
+$A\otimes_{\mathbb Z}\mathbb Q$ là tích tensor trên $\mathbb Z$: các thừa số nguyên có thể chuyển qua dấu tensor, nên $mP\otimes x=P\otimes mx$. Nó biến nhóm abel $A$ thành một không gian vectơ trên $\mathbb Q$.
+
 :::definition Hạng đại số
 Theo [Mordell–Weil](#mordell), $E(\mathbb Q)\cong\mathbb Z^r\oplus T$ với $T$ hữu hạn. Số nguyên $r$ đếm số phần tử sinh độc lập có cấp vô hạn sau khi lấy thương theo phần xoắn. Tương đương, nó bằng $\dim_{\mathbb Q}(E(\mathbb Q)\otimes_{\mathbb Z}\mathbb Q)$. Lấy tích tensor loại bỏ phần xoắn vì $mP=0$ kéo theo $P\otimes1=mP\otimes(1/m)=0$.
 
@@ -109,6 +116,9 @@ Tại số nguyên tố có phép rút gọn tốt, đặt $a_p=p+1-\#E(\mathbb 
 $$\left(1-a_pp^{-s}+p^{1-2s}\right)^{-1}.$$
 
 Với $y^2=x^3-x$ modulo $5$, các vế phải tại $x=0,1,2,3,4$ là $0,0,1,4,0$. Chúng cho $1+1+2+2+1$ điểm afin. Cộng điểm vô cùng được tám nên $a_5=-2$. Các số nguyên tố khác có nhân tử riêng, với quy tắc thay đổi tại các số nguyên tố rút gọn xấu.
+
+:::definition Hàm L
+$L(E,s)$ là tích của các nhân tử Euler trên mọi số nguyên tố $p$, kể cả các nhân tử đã thay đổi tại các số nguyên tố xấu. Ở đây $s$ là một biến phức. Tích hội tụ khi phần thực của $s$ lớn hơn $3/2$, nên chỉ đến được $s=1$ bằng cách thác triển hàm này.
 
 :::definition Hạng giải tích
 Dùng thác triển giải tích của tích Euler gần $s=1$. Nếu $L(E,s)=c_m(s-1)^m+\cdots$ với hệ số đầu khác không $c_m$, hạng giải tích bằng $m$. Thế một vào danh sách hữu hạn nhân tử Euler không xác định được cấp triệt tiêu này.

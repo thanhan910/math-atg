@@ -16,6 +16,12 @@ The identity is unique. If $e$ and $e'$ both satisfy axiom 2, then $e=ee'=e'$. E
 
 When the operation is addition, we write $a+b$, the identity $0$ and the inverse $-a$. The first two examples are additive.
 
+:::note Notation
+- $\mathbb{Z}$ is the set of integers $\dots,-2,-1,0,1,2,\dots$ and $\mathbb{R}_{>0}$ is the set of positive real numbers.
+- $H\subseteq G$ says that every element of $H$ is also in $G$.
+- A function $f:X\to Y$ is **injective** if different inputs give different outputs. It is **surjective**, or onto, if every element of $Y$ is an output. It is **bijective** if both hold, and then it has an inverse function.
+- $e_G$ and $e_H$ are the identity elements of the groups $G$ and $H$.
+
 :::example The integers and the residues mod n
 $(\mathbb{Z},+)$ is a group. The identity is $0$ and the inverse of $a$ is $-a$. The natural numbers $\{0,1,2,\dots\}$ under addition are not a group: $3$ has no inverse among them.
 Fix an integer $n\ge2$. Division with remainder writes each integer uniquely as $a=qn+r$ with $0\le r<n$. Write $\mathbb{Z}/n\mathbb{Z}$ for the set $\{0,1,\dots,n-1\}$ of remainders, with addition followed by taking the remainder. In $\mathbb{Z}/4\mathbb{Z}$ we have $3+3=6=1\cdot4+2$, so $3+3=2$. The identity is $0$, and the inverse of $3$ is $1$ because $3+1=4$ leaves remainder $0$. These residues are studied in detail in [Divisibility and remainders](#residues).
@@ -144,6 +150,11 @@ In $\mathbb{Z}/6\mathbb{Z}$ under addition, list the multiples of each element u
 | 5 | 5, 4, 3, 2, 1, 0 | 6 |
 
 In $(\mathbb{Z},+)$ every nonzero element has infinite order, since $k\cdot a\neq0$ for $a\neq0$ and $k\ge1$.
+
+:::note Notation
+- $n\mid k$ says that $n$ divides $k$: $k=nq$ for some integer $q$. The opposite is $n\nmid k$.
+- $a\equiv b\pmod n$ says that $n$ divides $a-b$, so $a$ and $b$ leave the same remainder. [Divisibility and remainders](#residues) studies both symbols.
+- $A\cap B$ is the set of elements in both $A$ and $B$. $A\cup B$ is the set of elements in at least one of them.
 
 :::theorem Powers of an element of order n
 Let $g$ have order $n$. Then $g^k=e$ if and only if $n$ divides $k$. The powers $e,g,g^2,\dots,g^{n-1}$ are distinct, and every power $g^k$ equals one of them.
@@ -399,6 +410,10 @@ The next lecture asks when every nonzero element of a ring is a unit, and shows 
 A field is a ring in which every nonzero element can be divided by. This lecture proves that $\mathbb{Z}/n\mathbb{Z}$ is a field exactly when $n$ is prime, using Lagrange's theorem from [Cyclic groups, order and Lagrange's theorem](#cyclic) and zero divisors from [Rings, ideals and quotient rings](#rings). It then shows that the linear algebra of stage 1 works over every field, and that the rank of an integer matrix can change when the field changes.
 
 ### Fields
+
+:::note Notation
+- $F\setminus\{0\}$ is $F$ with the element $0$ removed.
+- $a\bmod p$ is the remainder of the integer $a$ on division by $p$, so $17\bmod5=2$. To reduce a matrix mod $p$, replace each entry by its remainder.
 
 :::definition Field
 A **field** is a commutative ring with $1\neq0$ in which every nonzero element is a unit. Equivalently, $F^\times=F\setminus\{0\}$.
@@ -814,6 +829,12 @@ Let $A$ be an $m\times n$ integer matrix. Its columns generate the submodule $A\
 
 :::definition The group GL_n(Z)
 $GL_n(\mathbb{Z})$ is the group of $n\times n$ integer matrices $U$ that have an inverse with integer entries.
+
+:::note Notation
+- $M_n(\mathbb{Z})$ is the set of $n\times n$ matrices with integer entries.
+- The **gcd** (greatest common divisor) of some integers is the largest positive integer dividing all of them.
+- The label over an arrow records an operation. $R_2-3R_1$ replaces row $2$ by row $2$ minus $3$ times row $1$. $C_2-2C_1$ does the same with columns. $R_2\leftrightarrow R_3$ swaps rows $2$ and $3$.
+- $\bigoplus_iM_i$ is the direct sum $M_1\oplus M_2\oplus\cdots$ of all the $M_i$.
 
 A matrix $U\in M_n(\mathbb{Z})$ lies in $GL_n(\mathbb{Z})$ exactly when $\det U=\pm1$. If $UU^{-1}=I$ with both integral, then $\det U\cdot\det U^{-1}=1$ with both integers, so $\det U=\pm1$. Conversely, the adjugate formula $U^{-1}=(\det U)^{-1}\operatorname{adj}U$ has integer entries when $\det U=\pm1$, because the entries of $\operatorname{adj}U$ are signed $(n-1)\times(n-1)$ minors of $U$, as in [minors](#minors). For example
 

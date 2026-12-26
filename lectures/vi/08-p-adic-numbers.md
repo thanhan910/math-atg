@@ -43,6 +43,9 @@ Các số $2^n$ có độ lớn thông thường $2^n$ và độ lớn 2-adic $2
 
 [Bài về định giá](#valuation) đã định nghĩa $v_p$, độ lớn $p$-adic $|x|_p=p^{-v_p(x)}$ và khoảng cách 2-adic. Bài này phát biểu các tiên đề mà mọi "hàm độ lớn" trên $\mathbb{Q}$ phải thỏa mãn, kiểm tra chúng cho $|\cdot|_p$ tại mọi số nguyên tố $p$, và rút ra các hệ quả hình học khác thường của bất đẳng thức tam giác mạnh. Bài kết thúc bằng công thức tích, gắn kết mọi giá trị tuyệt đối của $\mathbb{Q}$ với nhau.
 
+:::note Ký hiệu
+$|\cdot|$ là tên của chính hàm số, và dấu chấm đánh dấu chỗ đặt đầu vào. Vậy $|\cdot|_p$ là hàm gửi $x$ tới $|x|_p$.
+
 ### Các tiên đề của giá trị tuyệt đối
 
 :::definition Giá trị tuyệt đối
@@ -335,6 +338,9 @@ Một **dãy Cauchy** là một dãy mà các số hạng đủ muộn trở nê
 
 Bên trong đó, các **số nguyên p-adic** $\mathbb{Z}_p$ có giá trị tuyệt đối nhiều nhất là một. Tương đương, ta có thể chỉ định một thặng dư ở mỗi độ chính xác, đòi hỏi mỗi thặng dư cao hơn rút gọn về thặng dư trước. Để thấy vì sao, hãy chọn các đại diện thông thường. Sự trùng khớp đến độ chính xác $q$ làm cho các khoảng cách ở phần đuôi nhiều nhất là $p^{-q}$.
 
+:::note Ký hiệu
+$\mathbb{Z}_p$ và $\mathbb{Z}/p\mathbb{Z}$ khác nhau. $\mathbb{Z}/p\mathbb{Z}$ có $p$ phần tử. $\mathbb{Z}_p$ là vô hạn và chứa mọi số nguyên thông thường. Một số sách viết $\mathbb{Z}_p$ cho các thặng dư. Khóa học này không bao giờ làm vậy.
+
 ### Xây dựng một phần ba
 
 Giải $3r\equiv1$ lần lượt theo modulo 2, 4, 8 và 16. Chọn $1,3,3,11$. Ở mỗi bước, thử đáp án trước đó trước, rồi cộng thêm modulo cũ nếu cần. Một nhân tử lẻ làm bật bit mới khi ta thực hiện phép cộng đó. Cùng một quy tắc tiếp diễn mãi mãi.
@@ -366,6 +372,9 @@ $$x_n=a_0+a_1p+\dots+a_{n-1}p^{n-1}.$$
 **Khai triển $p$-adic** của $x\in\mathbb{Z}_p$ là $x=\sum_{n\ge0}a_np^n$ với các chữ số $a_n\in\{0,1,\dots,p-1\}$. Chuỗi hội tụ theo $|\cdot|_p$ vì các số hạng có độ lớn nhiều nhất là $p^{-n}$. Ta viết các chữ số từ phải sang trái: $x=\dots a_3a_2a_1a_0$.
 
 Các dãy chữ số khác nhau cho các phần tử khác nhau, vì chúng khác nhau ở một thặng dư $x_n$ nào đó. Vậy mọi phần tử của $\mathbb{Z}_p$ có đúng một khai triển.
+
+:::note Ký hiệu
+Số nhỏ viết sau một dãy chữ số là cơ số: $44_5=4\cdot5+4=24$. Dấu ba chấm ở bên trái, như trong $\dots4444_5$, nghĩa là các chữ số tiếp tục mãi về bên trái.
 
 :::example −1 trong Z_5
 Các thặng dư của $-1$ là $x_n=5^n-1$: $4,\ 24,\ 124,\ 624,\dots$. Trong cơ số $5$ chúng là $4,\ 44,\ 444,\ 4444$. Vậy
@@ -505,6 +514,9 @@ Một nghiệm của $f$ trong $\mathbb{Z}_p$ chính là một dãy nghiệm tư
 
 :::theorem Khai triển Taylor nguyên
 Với các số nguyên $a$ và $h$, $f(a+h)=f(a)+f'(a)h+h^2g$ với một số nguyên $g$ nào đó.
+
+:::note Ký hiệu
+$\binom kj=\frac{k!}{j!\,(k-j)!}$ là số cách chọn $j$ vật từ $k$ vật. Nó là hệ số của $a^{k-j}h^j$ trong $(a+h)^k$. Chẳng hạn $\binom42=6$.
 
 :::proof
 Chỉ cần kiểm tra cho một lũy thừa $x^k$, vì cả hai vế đều cộng tính theo $f$. Theo định lý nhị thức, $(a+h)^k=a^k+ka^{k-1}h+\sum_{j\ge2}\binom kj a^{k-j}h^j$. Các hệ số nhị thức là số nguyên, và mọi số hạng của tổng cuối đều chứa $h^2$.
@@ -663,6 +675,9 @@ Cho $|\cdot|$ là một giá trị tuyệt đối phi Archimedes không tầm th
 
 **Bước 3: $I=p\mathbb{Z}$ với một số nguyên tố $p$.** Gọi $p$ là phần tử dương nhỏ nhất của $I$; nó tồn tại theo Bước 1. Chia một $n\in I$ bất kỳ cho $p$: $n=pq+r$ với $0\le r<p$. Khi đó $r=n-pq\in I$, và tính nhỏ nhất buộc $r=0$. Vậy $I=p\mathbb{Z}$. Nếu $p=ab$ với $1<a,b<p$, tính nguyên tố của $I$ đặt $a$ hoặc $b$ vào $I$, mâu thuẫn với tính nhỏ nhất. Vậy $p$ là số nguyên tố.
 
+:::note Ký hiệu
+$\log_pc$ là số thực thỏa mãn $p^{\log_pc}=c$. Đó là logarit thông thường cơ số $p$. Không có gì $p$-adic trong đó.
+
 **Bước 4: nhận diện giá trị tuyệt đối.** Đặt $c=|p|$, khi đó $0<c<1$, và viết $c=p^{-s}$ với $s=-\log_p c>0$. Với số nguyên khác không $n=p^vm$ với $p\nmid m$, ta có $m\notin I$, nên $|m|=1$ và
 
 $$|n|=|p|^v|m|=c^{v}=p^{-sv}=\bigl(p^{-v_p(n)}\bigr)^s=|n|_p^{\,s}.$$
@@ -735,6 +750,10 @@ Chữ "trên" là quan trọng. Ma trận $[2]$ khả nghịch trên $\mathbb{Q}
 
 :::definition Rút gọn modulo p
 Với $A\in M_n(\mathbb{Z}_p)$, **rút gọn** $\bar A\in M_n(\mathbb{F}_p)$ thay mỗi phần tử bằng chữ số $p$-adic cuối của nó, tức là thặng dư của nó modulo $p$.
+
+:::note Ký hiệu
+- Một **hoán vị** $\sigma$ của $\{1,\dots,n\}$ là một cách sắp xếp lại, và $\sigma(i)$ là số ở chỗ thứ $i$. **Dấu** của nó, $\operatorname{sgn}(\sigma)$, bằng $1$ nếu cần một số chẵn lần đổi chỗ để tạo ra nó và bằng $-1$ nếu cần một số lẻ lần.
+- $\overline a$ là thặng dư của số $a$ modulo $p$, giống như $\bar A$ đối với ma trận.
 
 Định thức là một đa thức hệ số nguyên theo các phần tử. Với ma trận $2\times2$ nó là $ad-bc$; với $n\times n$ nó là tổng Leibniz $\sum_\sigma\operatorname{sgn}(\sigma)a_{1\sigma(1)}\cdots a_{n\sigma(n)}$ trên các hoán vị $\sigma$. Rút gọn modulo $p$ tương thích với tổng và tích, nên
 

@@ -20,6 +20,9 @@ For our example the all-zero basis triple plus the all-one basis triple gives tw
 
 ### Which site remembers the label?
 
+:::note Notation
+"$A$ versus $BC$" names the flattening whose rows are indexed by site $A$ and whose columns are indexed by pairs from sites $B$ and $C$. It is written $T_{(A\mid BC)}$, or $T_{(1\mid23)}$ when the sites are numbered. The bar separates row sites from column sites.
+
 Try $T=e_0\otimes(e_0\otimes e_0+e_1\otimes e_1)$. Site A is fixed. Sites B and C agree on a varying bit. Across A versus BC only one row can be nonzero. Across B versus AC the two rows select distinct columns.
 
 :::check
@@ -40,6 +43,12 @@ The B cut has rank two, forcing at least two simple terms. Expanding the display
 ### Notation and the first example
 
 Throughout, $e_0,e_1$ is the standard basis of $F^2$ for a field $F$, and $T$ is a tensor in $F^2\otimes F^2\otimes F^2$ with coefficients $T_{ijk}$. Write $\operatorname{rank}_F T$ for the least $r$ such that $T=\sum_{t=1}^r x_t\otimes y_t\otimes z_t$ with $x_t,y_t,z_t\in F^2$.
+
+:::note Notation
+- $z[k]$ is coordinate $k$ of the vector $z$. Counting starts at $0$, so $z=(z[0],z[1])$.
+- $e_1e_0e_0$ is short for $e_1\otimes e_0\otimes e_0$.
+- $E_{ab}$ is the $2\times2$ matrix with $1$ in row $a$, column $b$ and $0$ elsewhere. Rows and columns also count from $0$, so $E_{00}$ has its $1$ in the top left corner.
+- $i$ is an index when it is a subscript. In a number such as $1+i$ it is the complex unit with $i^2=-1$.
 
 :::definition Slices
 The **slices** of $T$ along the third index are the $2\times2$ matrices $T_0$ and $T_1$ with entries $(T_0)_{ij}=T_{ij0}$ and $(T_1)_{ij}=T_{ij1}$. Here $i$ is the row index and $j$ the column index.
@@ -140,6 +149,11 @@ Work over $\mathbb{R}$ with standard basis $e_0,e_1$ of $\mathbb{R}^2$. For a ve
 
 $$W=e_1\otimes e_0\otimes e_0+e_0\otimes e_1\otimes e_0+e_0\otimes e_0\otimes e_1.$$
 
+:::note Notation
+- $Y:=\dots$ means that $Y$ is defined to be the expression on the right.
+- $t\to0$ means that $t$ gets arbitrarily close to $0$. For tensors, $X_t\to X$ means that every coefficient of $X_t$ gets arbitrarily close to the matching coefficient of $X$.
+- A superscript in parentheses is a label, not a power. $T^{(1)},T^{(2)},\dots$ is a sequence of tensors, and $W^{(4)}$ is the version of $W$ on four sites.
+
 Let $t$ be a nonzero real number and $a=e_0+t\,e_1$. Expand $a^{\otimes3}$ by distributing the tensor product over the sum in each of the three slots. Each slot contributes either $e_0$ or $t\,e_1$, and the power of $t$ counts how many slots chose $e_1$:
 
 $$\begin{aligned}(e_0+te_1)^{\otimes3}=\;&e_0\otimes e_0\otimes e_0\\&+t\,(e_1\otimes e_0\otimes e_0+e_0\otimes e_1\otimes e_0+e_0\otimes e_0\otimes e_1)\\&+t^2(e_1\otimes e_1\otimes e_0+e_1\otimes e_0\otimes e_1+e_0\otimes e_1\otimes e_1)\\&+t^3\,e_1\otimes e_1\otimes e_1.\end{aligned}$$
@@ -219,6 +233,10 @@ The next lecture returns to exact decompositions and uses one to multiply $2\tim
 ## Strassen's algorithm as a rank bound | strassen | Thuật toán Strassen như một cận hạng | Established
 
 [The matrix multiplication tensor](#mmtensor) showed that a bilinear algorithm with $r$ multiplications is the same as a decomposition of $\langle n,n,n\rangle$ into $r$ simple tensors. The naive algorithm gives 8 products for $2\times2$ matrices. This lecture presents Strassen's 1969 algorithm, which uses 7. It reads the algorithm as the bound $\operatorname{rank}\langle2,2,2\rangle\le7$ and derives the running time $O(n^{\log_2 7})$ by recursion.
+
+:::note Notation
+- $\log_2x$ is the exponent that turns $2$ into $x$: $2^{\log_2x}=x$. So $\log_28=3$ and $\log_27\approx2.807$.
+- $f(n)=O(g(n))$ means that $|f(n)|\le c\,g(n)$ for some constant $c$ and all large enough $n$. It bounds growth and ignores constant factors: $5n^3+n=O(n^3)$.
 
 ### The seven products
 
@@ -429,6 +447,11 @@ Flatten $D_{Q(T)}\le T\le D_{R(T)}$. Local maps cannot raise matrix rank and eac
 The first cut has rank one, and keeping the all-zero coordinate gives $D_1$. The second cut has rank two, and the displayed sum has two simple terms. Hence $Q(T)=1$ and $R(T)=2$.
 
 ### Many copies at once
+
+:::note Notation
+- $T^{\otimes k}$ is the tensor product of $k$ copies of $T$, grouped by site: site $1$ holds the first index of every copy, site $2$ the second, and so on. It has as many sites as $T$, with larger dimensions.
+- $\lim_{k\to\infty}a_k$ is the number that $a_k$ approaches as $k$ grows without bound.
+- The **supremum** of a set of numbers, written $\sup$, is the smallest number that is at least as large as every element. It need not belong to the set: the supremum of $1-1/k$ over $k\ge1$ is $1$.
 
 For nonzero $T$, put $a_k=\log_2 Q(T^{\otimes k})$. Regroup all copies at each site before applying the local maps. Independent extractions multiply their output sizes because $D_u\otimes D_v$ becomes $D_{uv}$ by indexing with pairs. Thus $a_{k+l}\ge a_k+a_l$.
 

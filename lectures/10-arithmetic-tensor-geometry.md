@@ -24,6 +24,10 @@ Can three sites share five bits for less than ten units of wire? [Yes, using thr
 
 ### The target: shared labels at sites in the plane
 
+:::note Notation
+- $|I|$ is the number of elements of the set $I$.
+- $\bigotimes_{x\in I}e_j$ is a tensor product with one factor $e_j$ for each site $x$ in $I$. For three sites it is $e_j\otimes e_j\otimes e_j$.
+
 :::definition Sites, shared labels and the target tensor
 Fix a finite set $S$ of points (**sites**) in the plane. A **shared label** of size $d$ on a nonempty subset $I\subseteq S$ is the tensor $D_I(d)=\sum_{j=1}^d\bigotimes_{x\in I}e_j$: every site in $I$ carries the same index $j$. When $|I|=2$ it is a **wire**, and its coefficient array is the identity matrix $I_d$ ([wires lecture](#wires)). The **target** $Y$ is a tensor product of independent shared labels, grouped by site.
 
@@ -187,6 +191,10 @@ A nonzero integer multiple of eight has ordinary magnitude at least eight. We wi
 
 ### Clear denominators first
 
+:::note Notation
+- A star marks the selected part of a matrix. $B_*$, $Z_*$ and $G_*$ are the $s\times s$ matrices left after keeping the same $s$ rows and $s$ columns of $B$, $Z$ and $G$. As in [the previous lecture](#loss), $D=\det B_*$.
+- A word such as UUV says which matrix supplies each column: columns $1$ and $2$ come from $U$, column $3$ from $V$.
+
 Use the same selected rows and columns on both sides of $B=Z+G$. Write $U=2^b Z_*$ and $V=2^b G_*$. Both are integral. Every entry of $V$ is divisible by $2^{b+q}$. Scaling all $s$ columns multiplies the determinant by $2^{bs}$.
 
 $$2^{bs}D=\det(U+V).$$
@@ -285,6 +293,9 @@ After the same deletions and permutations the target is $J_{u,v}\otimes I_r$, wh
 :::theorem Rank with two errors on a fixed cut
 Let $Y$ be a product of shared labels, $Y=Z+G+L$, with $2^b Z$ integral and $G$ entrywise divisible by $2^q$, for integers $b\ge0,q\ge1$. Suppose $\Vert L\Vert_F\le\epsilon\Vert Y\Vert_F$ with $0\le\epsilon<1$. For the rank $R$ of the flattening of $Z$ across this cut,
 $$R\ge (1-\epsilon^2)r\,\frac{q-\log_2(1+\epsilon/\sqrt{1-\epsilon^2})}{q+b}.$$
+
+:::note Notation
+A subscript $0$ marks the chosen block. $Z_0$, $G_0$ and $L_0$ are the $r\times r$ parts of $Z$, $G$ and $L$ in that block.
 
 :::proof
 Apply the same selections to every tensor. The $uv$ blocks have disjoint entries. Their squared errors sum to at most $\epsilon^2uvr$, even if some error lies in discarded rows. At least one block satisfies $\Vert L_0\Vert_F^2\le\epsilon^2 r$. Its equation is $I_r=Z_0+G_0+L_0$. Selecting entries preserves both arithmetic conditions.
@@ -511,6 +522,9 @@ Choose a set $D$ of residues such that $a+b=2c$ modulo $N$ with $a,b,c\in D$ for
 | $A$ | $a=j-i\in D$ | $(i,a)$ |
 | $B$ | $b=k-j\in D$ | $(j-b,b)$ |
 | $C$ | $k-i=2c$ for some $c\in D$ | $(i,c)$ |
+
+:::note Notation
+$|D|$ is the number of residues in the set $D$. $D_{ABC}(r)$ is the shared label of size $r$ on the sites $A,B,C$. The two uses of the letter $D$ are unrelated.
 
 Every surviving triple satisfies $a+b=k-i=2c$, so all outputs agree. Conversely each $(i,a)$ occurs exactly once, from $(i,i+a,i+2a)$. The result is precisely $D_{ABC}(N|D|)$.
 

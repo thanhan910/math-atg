@@ -374,6 +374,12 @@ This lecture proves the basic lower-bound tool for tensor networks: across any c
 
 ### Networks and cuts
 
+:::note Notation
+- $(i_v)_{v\in V}$ is a family: one index $i_v$ for each element $v$ of $V$.
+- $\prod_{v\in V}$ multiplies one factor for each $v$ in $V$.
+- $e\ni v$ says that the edge $e$ has $v$ as one of its ends. It is $v\in e$ read from right to left.
+- $V\setminus S$ is the set of elements of $V$ that are not in $S$.
+
 :::definition Tensor network
 A **tensor network** consists of a finite graph with vertex set $V$ (the sites) and edge set $E$ (the bonds), a bond dimension $r_e$ for each edge $e$, and at each site $v$ an array $N^{(v)}$. The array at $v$ has one open index $i_v$ (its physical leg) and one bond index $a_e$ for each edge $e$ at $v$. The network represents the tensor
 $T_{(i_v)_{v\in V}}=\sum_{(a_e)_{e\in E}}\;\prod_{v\in V}N^{(v)}_{i_v,\,(a_e)_{e\ni v}},$

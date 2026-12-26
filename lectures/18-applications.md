@@ -4,6 +4,10 @@
 
 The [triangle construction](#triangle-rate) extracts a diagonal from three wires. Computing matrix multiplication by simple tensors runs the restriction in the opposite direction. Confusing the two directions changes the problem.
 
+:::note Notation
+- $\inf S$, the **infimum** of a set of numbers $S$, is the largest number that is at most every element of $S$. It need not belong to $S$.
+- $\mathrm{MM}_n$ is short for the [matrix multiplication tensor](#mmtensor) of $n\times n$ matrices.
+
 :::definition Exponent over a fixed field
 Write $C(n)$ for the smallest arithmetic operation count for multiplying two $n$ by $n$ matrices over the chosen field in the arithmetic circuit model. Define
 $$\omega=\inf\{\alpha:C(n)=O(n^\alpha)\}.$$
@@ -99,6 +103,9 @@ The radical stays $2$ while $c=2^{k+1}$ grows without bound. No fixed constant w
 
 For an [elliptic curve](#elliptic) over $\mathbb Q$, one integer comes from a group and a second comes from a function. What would equality actually say?
 
+:::note Notation
+$A\otimes_{\mathbb Z}\mathbb Q$ is the tensor product over $\mathbb Z$: integer factors may move across the sign, so $mP\otimes x=P\otimes mx$. It turns the abelian group $A$ into a vector space over $\mathbb Q$.
+
 :::definition Algebraic rank
 By [Mordell–Weil](#mordell), $E(\mathbb Q)\cong\mathbb Z^r\oplus T$ with $T$ finite. The integer $r$ counts independent infinite-order generators modulo torsion. Equivalently it is $\dim_{\mathbb Q}(E(\mathbb Q)\otimes_{\mathbb Z}\mathbb Q)$. Tensoring kills torsion since $mP=0$ implies $P\otimes1=mP\otimes(1/m)=0$.
 
@@ -109,6 +116,9 @@ At a prime of good reduction, set $a_p=p+1-\#E(\mathbb F_p)$, counting the point
 $$\left(1-a_pp^{-s}+p^{1-2s}\right)^{-1}.$$
 
 For $y^2=x^3-x$ modulo $5$, the right sides at $x=0,1,2,3,4$ are $0,0,1,4,0$. They give $1+1+2+2+1$ affine points. Adding infinity gives eight, so $a_5=-2$. Other primes contribute their own factors, with modified rules at bad primes.
+
+:::definition The L-function
+$L(E,s)$ is the product of the Euler factors over all primes $p$, including the modified ones at bad primes. Here $s$ is a complex variable. The product converges when the real part of $s$ is larger than $3/2$, so $s=1$ is reached only by extending the function.
 
 :::definition Analytic rank
 Use the analytic continuation of the Euler product near $s=1$. If $L(E,s)=c_m(s-1)^m+\cdots$ with first nonzero coefficient $c_m$, the analytic rank is $m$. Substituting one into a finite list of Euler factors cannot determine that order of vanishing.

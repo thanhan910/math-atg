@@ -24,6 +24,10 @@ Ba vị trí có thể chia sẻ năm bit với chi phí dây dưới mười đ
 
 ### Mục tiêu: các chỉ số chung tại các vị trí trong mặt phẳng
 
+:::note Ký hiệu
+- $|I|$ là số phần tử của tập $I$.
+- $\bigotimes_{x\in I}e_j$ là tích tensor có một thừa số $e_j$ cho mỗi vị trí $x$ trong $I$. Với ba vị trí, nó là $e_j\otimes e_j\otimes e_j$.
+
 :::definition Vị trí, chỉ số chung và tensor mục tiêu
 Cố định một tập hữu hạn $S$ các điểm (**vị trí**, site) trong mặt phẳng. Một **chỉ số chung** (shared label) cỡ $d$ trên một tập con khác rỗng $I\subseteq S$ là tensor $D_I(d)=\sum_{j=1}^d\bigotimes_{x\in I}e_j$: mọi vị trí trong $I$ mang cùng một chỉ số $j$. Khi $|I|=2$ nó là một **dây nối** (wire), và mảng hệ số của nó là ma trận đơn vị $I_d$ ([bài giảng về dây nối](#wires)). **Mục tiêu** $Y$ là tích tensor của các chỉ số chung độc lập, được nhóm theo vị trí.
 
@@ -187,6 +191,10 @@ Một bội nguyên khác không của tám có độ lớn thông thường ít
 
 ### Khử mẫu trước
 
+:::note Ký hiệu
+- Dấu sao chỉ phần được chọn của một ma trận. $B_*$, $Z_*$ và $G_*$ là các ma trận $s\times s$ còn lại sau khi giữ cùng $s$ hàng và $s$ cột của $B$, $Z$ và $G$. Như trong [bài giảng trước](#loss), $D=\det B_*$.
+- Một từ như UUV cho biết mỗi cột lấy từ ma trận nào: cột $1$ và $2$ lấy từ $U$, cột $3$ lấy từ $V$.
+
 Dùng cùng các hàng và cột đã chọn ở cả hai vế của $B=Z+G$. Viết $U=2^b Z_*$ và $V=2^b G_*$. Cả hai đều nguyên. Mọi phần tử của $V$ chia hết cho $2^{b+q}$. Nhân cả $s$ cột với cùng một hệ số làm định thức nhân với $2^{bs}$.
 
 $$2^{bs}D=\det(U+V).$$
@@ -285,6 +293,9 @@ Sau khi bỏ và hoán vị hàng, cột như trên, ta được $J_{u,v}\otimes
 :::theorem Hạng khi có hai loại sai số trên một lát cắt cố định
 Cho $Y$ là tích các chỉ số chung, $Y=Z+G+L$, với $2^b Z$ nguyên và từng phần tử của $G$ chia hết cho $2^q$, trong đó $b\ge0,q\ge1$ là các số nguyên. Giả sử $\Vert L\Vert_F\le\epsilon\Vert Y\Vert_F$ với $0\le\epsilon<1$. Hạng $R$ của ma trận trải phẳng của $Z$ theo lát cắt này thỏa mãn
 $$R\ge (1-\epsilon^2)r\,\frac{q-\log_2(1+\epsilon/\sqrt{1-\epsilon^2})}{q+b}.$$
+
+:::note Ký hiệu
+Chỉ số dưới $0$ chỉ khối được chọn. $Z_0$, $G_0$ và $L_0$ là các phần cỡ $r\times r$ của $Z$, $G$ và $L$ nằm trong khối đó.
 
 :::proof
 Áp dụng cùng một cách chọn cho mọi tensor. Các khối trong số $uv$ khối không dùng chung phần tử nào. Tổng bình phương sai số của chúng không vượt quá $\epsilon^2uvr$, kể cả khi một phần sai số nằm ở các hàng đã bỏ. Ít nhất một khối thỏa $\Vert L_0\Vert_F^2\le\epsilon^2 r$. Phương trình trên khối này là $I_r=Z_0+G_0+L_0$. Việc chọn phần tử bảo toàn cả hai điều kiện số học.
@@ -511,6 +522,9 @@ Chọn tập thặng dư $D$ sao cho nếu $a+b=2c$ theo modulo $N$ với $a,b,c
 | $A$ | $a=j-i\in D$ | $(i,a)$ |
 | $B$ | $b=k-j\in D$ | $(j-b,b)$ |
 | $C$ | $k-i=2c$ với một $c\in D$ | $(i,c)$ |
+
+:::note Ký hiệu
+$|D|$ là số thặng dư trong tập $D$. $D_{ABC}(r)$ là chỉ số chung cỡ $r$ trên các vị trí $A,B,C$. Hai cách dùng chữ $D$ này không liên quan với nhau.
 
 Mọi bộ ba còn lại thỏa $a+b=k-i=2c$, nên ba đầu ra trùng nhau. Ngược lại, mỗi $(i,a)$ xuất hiện đúng một lần, từ $(i,i+a,i+2a)$. Kết quả chính là $D_{ABC}(N|D|)$.
 
