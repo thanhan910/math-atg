@@ -1,4 +1,4 @@
-# 12. Hình học lồi | Từ hình chiếu và lát cắt đến trọng số chu vi
+# 11. Hình học lồi | Từ hình chiếu và lát cắt đến trọng số chu vi
 
 ## Hàm tựa và độ rộng | support | Support functions and width | Established
 

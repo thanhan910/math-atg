@@ -1,4 +1,4 @@
-# 18. Reading applications | Audit claims about matrix multiplication, Schanuel, abc and BSD
+# 17. Reading applications | Audit claims about matrix multiplication, Schanuel, abc and BSD
 
 ## The matrix multiplication exponent | omega | Số mũ nhân ma trận | Guided synthesis
 

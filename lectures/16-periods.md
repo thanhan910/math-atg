@@ -1,4 +1,4 @@
-# 17. Periods and Hodge structures | Integrate along cycles and describe a filtration using linear algebra
+# 16. Periods and Hodge structures | Integrate along cycles and describe a filtration using linear algebra
 
 ## Periods of a complex torus | periods | Chu kỳ của xuyến phức | Established
 

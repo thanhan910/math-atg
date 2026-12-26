@@ -1,4 +1,4 @@
-# 16. Độc lập đại số | Tìm quan hệ đa thức và đếm tham số độc lập
+# 15. Độc lập đại số | Tìm quan hệ đa thức và đếm tham số độc lập
 
 ## Độc lập tuyến tính và độc lập đại số | alg-independence | Linear and algebraic independence | Established
 

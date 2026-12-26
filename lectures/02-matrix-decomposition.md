@@ -362,6 +362,118 @@ Suppose $L$ acts as the identity on a subspace of dimension four. Give a lower b
 Choose an orthonormal basis starting with four vectors from that subspace.
 Each of those outputs contributes one to the squared norm. The remaining contributions are nonnegative. Thus the squared norm is at least four and the norm is at least two.
 
+## Complex numbers | complex | Số phức | Established
+
+The polynomial $x^2+1$ has no real root, because $x^2\ge0$. The complex numbers add one new number that solves this equation, and then every nonconstant polynomial has a root. The course uses them for [eigenvalues](#eigen), for the embeddings of a [number field](#trace), and for the [spectral points](#spectral) of stage 10.
+
+### One new number
+
+:::definition Complex number
+A **complex number** is an expression $z=a+bi$ with real $a,b$, where $i^2=-1$. The number $a=\operatorname{Re}z$ is the **real part** and $b=\operatorname{Im}z$ is the **imaginary part**. The set of complex numbers is written $\mathbb{C}$.
+
+Add and multiply as usual, and replace $i^2$ by $-1$:
+
+$$(a+bi)+(c+di)=(a+c)+(b+d)i,\qquad(a+bi)(c+di)=(ac-bd)+(ad+bc)i.$$
+
+For example $(2+3i)(1-i)=2-2i+3i+3=5+i$.
+
+### The same numbers as matrices
+
+Is it consistent to assume that such an $i$ exists? Real $2\times2$ matrices give a direct construction. Represent $a+bi$ by
+
+$$M(a+bi)=\begin{bmatrix}a&-b\\b&a\end{bmatrix}.$$
+
+The sum of two such matrices represents the sum of the numbers, and multiplying them out gives
+
+$$\begin{bmatrix}a&-b\\b&a\end{bmatrix}\begin{bmatrix}c&-d\\d&c\end{bmatrix}=\begin{bmatrix}ac-bd&-(ad+bc)\\ad+bc&ac-bd\end{bmatrix},$$
+
+which represents the product. The number $i$ becomes the rotation by a right angle, and two right angles make $-I_2$. So all rules of matrix arithmetic hold for complex numbers, and here multiplication is also commutative.
+
+### Size and division
+
+:::definition Conjugate and modulus
+The **conjugate** of $z=a+bi$ is $\bar z=a-bi$. The **modulus**, or absolute value, is $|z|=\sqrt{a^2+b^2}$, the length of the arrow $(a,b)$.
+
+Multiplying out gives $z\bar z=a^2+b^2=|z|^2$. This is also $\det M(z)$, so the [product formula for determinants](#determinants) gives
+
+$$|zw|=|z|\,|w|.$$
+
+For $z\ne0$ the inverse is $1/z=\bar z/|z|^2$. So $\mathbb{C}$ is a [field](#fields). To divide, multiply numerator and denominator by the conjugate of the denominator:
+
+$$\frac{5}{2+i}=\frac{5(2-i)}{(2+i)(2-i)}=\frac{5(2-i)}{5}=2-i.$$
+
+### Angles
+
+Write a nonzero $z$ with its length $r=|z|$ and its angle $\theta$ from the positive real axis: $z=r(\cos\theta+i\sin\theta)$.
+
+:::note Notation
+$e^{i\theta}$ stands for $\cos\theta+i\sin\theta$, the point at angle $\theta$ on the circle of radius $1$.
+
+The matrix $M(e^{i\theta})$ is the rotation by $\theta$. Two rotations in a row add their angles, so $e^{i\theta}e^{i\eta}=e^{i(\theta+\eta)}$. Multiplying complex numbers therefore **multiplies lengths and adds angles**.
+
+:::example An eighth power
+The number $1+i$ has length $\sqrt2$ and angle $45^\circ$. Its eighth power has length $(\sqrt2)^8=16$ and angle $360^\circ$. So $(1+i)^8=16$.
+
+### Every nonconstant polynomial has a root
+
+:::theorem Fundamental theorem of algebra
+Every polynomial of degree $d\ge1$ with complex coefficients is a product of $d$ linear factors:
+$$c\,(x-z_1)(x-z_2)\cdots(x-z_d),\qquad c\ne0,\quad z_1,\dots,z_d\in\mathbb{C}.$$
+
+We quote this theorem without proof. It says that the polynomial has exactly $d$ roots when repeated roots are counted.
+
+:::example Three cube roots of two
+Put $\omega=e^{2\pi i/3}=-\tfrac12+\tfrac{\sqrt3}2i$, the rotation by a third of a turn, so $\omega^3=1$. The equation $x^3=2$ has the three roots $\sqrt[3]2$, $\omega\sqrt[3]2$ and $\omega^2\sqrt[3]2$. Only the first is real. The other two are conjugates of each other.
+
+:::theorem Roots of a real polynomial
+If a polynomial has real coefficients and $z$ is a root, then $\bar z$ is a root.
+
+:::proof
+Conjugation preserves sums and products and fixes real numbers. Conjugating the equation $p(z)=0$ therefore gives $p(\bar z)=0$.
+
+These two theorems explain the embeddings of number fields in stage 9. A number such as $\sqrt[3]2$ can be sent to any of the roots of its polynomial, and the non-real choices come in conjugate pairs.
+
+### Vectors and matrices over the complex numbers
+
+Elimination, rank and determinants use only the field operations, so they work over $\mathbb{C}$ without change. Lengths need one adjustment. For $v=(1,i)$ the sum of squares is $1+i^2=0$, although $v\neq0$. Use the squared moduli instead.
+
+:::definition Complex inner product and conjugate transpose
+$$\langle u,v\rangle=\sum_j\overline{u_j}\,v_j,\qquad\Vert v\Vert^2=\langle v,v\rangle=\sum_j|v_j|^2.$$
+The **conjugate transpose** $A^*$ is the transpose of $A$ with every entry conjugated. The Frobenius norm is $\Vert A\Vert_F^2=\sum_{i,j}|a_{ij}|^2$.
+
+For real vectors and matrices these are the definitions of [orthogonality](#orthogonal) and [norms](#norms). The complex versions of [symmetric](#eigen) and [orthogonal](#orthogonal) matrices are the matrices with $A^*=A$, called **Hermitian**, and those with $A^*A=I$, called **unitary**.
+
+:::check
+What is $|3+4i|$?
+Use the length of the arrow $(3,4)$.
+The modulus is $\sqrt{9+16}=5$.
+5
+
+:::check
+What is the squared length of the vector $(1+i,2)$?
+Add the squared moduli of the entries.
+$|1+i|^2=2$ and $|2|^2=4$, so the sum is $6$.
+6
+
+:::exercise
+Show that a product of two sums of two integer squares is again a sum of two integer squares. Apply your formula to $5=1^2+2^2$ and $13=2^2+3^2$.
+Write each sum as $|z|^2$ for a complex number with integer parts.
+$(a^2+b^2)(c^2+d^2)=|(a+bi)(c+di)|^2=(ac-bd)^2+(ad+bc)^2$. For $1+2i$ and $2+3i$ the product is $-4+7i$, so $65=4^2+7^2$.
+
+:::exercise
+Find all complex numbers with $z^4=1$ and check that their sum is $0$.
+The length must be $1$, and four times the angle must be a whole number of turns.
+The angles are $0^\circ,90^\circ,180^\circ,270^\circ$, giving $1,i,-1,-i$. The sum is $0$. This also follows from the factorization $x^4-1=(x-1)(x-i)(x+1)(x+i)$, since the coefficient of $x^3$ is minus the sum of the roots.
+
+### Summary
+
+- $\mathbb{C}$ consists of the numbers $a+bi$ with $i^2=-1$; as matrices they are scaled rotations of the plane.
+- $z\bar z=|z|^2$, and multiplication multiplies lengths and adds angles.
+- A polynomial of degree $d$ has $d$ complex roots, counted with repetition. Non-real roots of a real polynomial come in conjugate pairs.
+- Lengths of complex vectors use squared moduli, and $A^*$ replaces $A^T$.
+
+The next lecture, on eigenvalues, looks for directions that a matrix only stretches. Some real matrices have such directions only over $\mathbb{C}$.
+
 ## Eigenvalues and diagonalization | eigen | Giá trị riêng và chéo hóa | Established
 
 This lecture defines eigenvalues and eigenvectors of a square matrix and shows when a matrix can be written as $A=PDP^{-1}$ with $D$ diagonal. It uses the kernel from [Rank and kernel](#rank), determinants from [Determinants and minors](#minors), and orthonormal bases from [Inner products, orthogonality and projections](#orthogonal). The spectral theorem at the end is the tool from which the singular value decomposition is built in the next lecture.
@@ -386,7 +498,7 @@ For a $2\times2$ matrix $A=\begin{bmatrix}a&b\\c&d\end{bmatrix}$,
 
 $$\det(A-\lambda I)=(a-\lambda)(d-\lambda)-bc=\lambda^2-(a+d)\lambda+(ad-bc).$$
 
-The coefficient $a+d$ is the **trace** of $A$ and the constant term is $\det A$. A real matrix can have complex roots: the rotation $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ has $p(\lambda)=\lambda^2+1$, with no real root. In this lecture all examples have real eigenvalues.
+The coefficient $a+d$ is the **trace** of $A$ and the constant term is $\det A$. A real matrix can have complex roots: the rotation $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ has $p(\lambda)=\lambda^2+1$, with no real root. Over the [complex numbers](#complex) its roots are $i$ and $-i$, and every square matrix has an eigenvalue. In this lecture all examples have real eigenvalues.
 
 :::example A 2×2 matrix
 Let $A=\begin{bmatrix}4&1\\2&3\end{bmatrix}$. The trace is $7$ and the determinant is $4\cdot3-1\cdot2=10$, so $p_A(\lambda)=\lambda^2-7\lambda+10=(\lambda-5)(\lambda-2)$. The eigenvalues are $5$ and $2$.

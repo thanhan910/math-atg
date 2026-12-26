@@ -63,7 +63,7 @@ function sidebar() {
   const opened=all('nav details[open]').map(d=>d.dataset.part)
   const parts=[...new Set(course.map(l=>l.part))]
   $('nav').innerHTML=parts.map((part,i)=>'<details data-part="'+i+'" '+(current.part===part||opened.includes(String(i))?'open':'')+'><summary title="'+esc(L(course.find(l=>l.part===part)).goal)+'">'+esc(L(course.find(l=>l.part===part)).part)+'</summary>'+
-    course.map((l,n)=>l.part===part?'<a href="#'+l.id+'" '+(l===current?'aria-current="page"':'')+'><span>'+number(n)+'</span><i>'+titleHTML(L(l).title)+'</i>'+(state.done.includes(l.id)?'<b>✓</b>':'')+'</a>':'').join('')+'</details>').join('')
+    course.map((l,n)=>l.part===part?'<a href="#'+l.id+'" '+(onRoute(l)?'class="short" ':'')+(l===current?'aria-current="page"':'')+'><span>'+number(n)+'</span><i>'+titleHTML(L(l).title)+'</i>'+(state.done.includes(l.id)?'<b>✓</b>':'')+'</a>':'').join('')+'</details>').join('')
   $('#progress').textContent=state.done.length+' '+tr('of')+' '+course.length+' '+tr('completed')
   $('#bar').max=course.length
   $('#bar').value=state.done.length
@@ -93,12 +93,16 @@ function openLecture() {
   document.title=plainTitle(c.title)+' · '+tr('Lectures')
   $('#crumb').innerHTML='<span>'+esc(c.part)+'</span> <i> / </i> '+tr('Lecture')+' '+number(idx)
   const next=course[idx+1],prev=course[idx-1]
+  // On the short route, offer a second link when the next lecture of the route is not simply the next lecture.
+  const hop=onRoute(current)&&course.slice(idx+1).find(onRoute)
   $('main').lang=c.shown
-  $('main').innerHTML='<div class="stagebar"><span>'+esc(c.part)+'</span><span class="badge '+levelClass(current.level)+'" title="'+esc(tr(levelNote(current.level)))+'">'+esc(tr(current.level))+'</span></div><h1>'+titleHTML(c.title)+'</h1>'+
+  $('main').innerHTML='<div class="stagebar"><span>'+esc(c.part)+'</span><span class="badge '+levelClass(current.level)+'" title="'+esc(tr(levelNote(current.level)))+'">'+esc(tr(current.level))+'</span>'+
+    (onRoute(current)?'<span class="badge route">'+tr('Short route')+' · '+(shortRoute.indexOf(current.id)+1)+'/'+shortRoute.length+'</span>':'')+'</div><h1>'+titleHTML(c.title)+'</h1>'+
     (c.shown!==state.lang?'<p class="fallback">'+tr('This lecture is not translated yet. Showing the English version.')+'</p>':'')+
     render(c.body)+'<footer><button data-action="done"></button><div>'+
     (prev?'<a href="#'+prev.id+'">'+tr('← Previous')+'</a>':'<span></span>')+
-    (next?'<a href="#'+next.id+'">'+titleHTML(L(next).title)+' →</a>':'<a href="#'+course[0].id+'">'+tr('Back to the beginning ↑')+'</a>')+'</div></footer>'
+    (next?'<a href="#'+next.id+'">'+titleHTML(L(next).title)+' →</a>':'<a href="#'+course[0].id+'">'+tr('Back to the beginning ↑')+'</a>')+'</div>'+
+    (hop&&hop!==next?'<div class="hop"><a href="#'+hop.id+'">'+tr('Short route')+': '+titleHTML(L(hop).title)+' →</a></div>':'')+'</footer>'
   all('.lab').forEach(mountLab)
   if(window.mermaid) drawDiagrams()
   $('#margin').innerHTML='<strong>'+tr('On this page')+'</strong>'+all('main h2').map((h,i)=>'<button data-heading="'+i+'">'+h.innerHTML+'</button>').join('')
@@ -116,6 +120,19 @@ function levelNote(level){
     proof:'Proved in full in this course with elementary tools.',model:'Definitions from the arithmetic tensor geometry preprint.',
     established:'Standard, reviewed mathematics.'}[levelClass(level)]
 }
+// Short route: the lectures needed to follow the preprint's statement and the outline of its proof, in course order.
+const shortRoute=('matrix vectors lincomb independence basis maps product elimination rank minors determinants '+
+  'orthogonal norms complex arrays tensor contraction mmtensor growth flatten cprank restriction subrank diagrams wires bonds cutbound '+
+  'arithmetic residues valuation absvalue trace places heights '+
+  'atgintro errors loss lower compare onecut geometry triangle-rate planar cuts spectral site-distance proof-outline trace-bound capstone reading').split(' ')
+const onRoute=l=>shortRoute.includes(l.id)
+function routeSection(){
+  const ls=course.filter(onRoute), done=ls.filter(l=>state.done.includes(l.id)).length
+  const next=ls.find(l=>!state.done.includes(l.id))||ls[0]
+  return '<h3>'+tr('Short route to arithmetic tensor geometry')+'</h3><p>'+tr('These lectures are enough to follow the statement of the main theorem and the outline of its proof. They carry a dot in the sidebar.')+'</p>'+
+    '<div class="routes"><a href="#'+next.id+'">'+tr(done?'Continue':'Start')+': '+titleHTML(L(next).title)+' →</a><span><progress max="'+ls.length+'" value="'+done+'"></progress> <small>'+done+'/'+ls.length+'</small></span></div>'+
+    '<details class="routelist"><summary>'+tr('Show the lectures of the short route')+'</summary>'+list(ls)+'</details>'
+}
 // Topic map: each node is a group of lectures (its first lecture is the link target); arrows mean "is used by".
 const topicMap={
   nodes:[
@@ -124,51 +141,56 @@ const topicMap={
     [1,'LA3','rank','Rank, kernel, determinants','Hạng, hạt nhân, định thức'],
     [2,'D1','rankone','Rank-one pieces, A = CR','Mảnh hạng một, A = CR'],
     [2,'D2','orthogonal','Orthogonality and norms','Trực giao và chuẩn'],
+    [2,'D4','complex','Complex numbers','Số phức'],
     [2,'D3','eigen','Eigenvalues, SVD, low rank','Giá trị riêng, SVD, hạng thấp'],
     [3,'T1','tensor','Tensor product, contraction','Tích tensor, phép co'],
     [3,'T2','mmtensor','Matrix multiplication tensor','Tensor nhân ma trận'],
+    [4,'R0','growth','Bits and growth rates','Bit và tốc độ tăng'],
     [4,'R1','flatten','Flattening and tensor rank','Trải phẳng và hạng tensor'],
     [4,'R2','border','Border rank, Strassen, restrictions','Hạng biên, Strassen, phép hạn chế'],
     [4,'R3','subrank','Subrank and tensor powers','Hạng dưới và lũy thừa tensor'],
-    [5,'N1','diagrams','Diagrams, bonds, MPS','Sơ đồ, liên kết, MPS'],
+    [5,'N1','diagrams','Diagrams, wires, bonds, MPS','Sơ đồ, dây nối, liên kết, MPS'],
     [5,'N2','cutbound','The cut bound','Cận lát cắt'],
-    [6,'A1','groups','Groups and Lagrange','Nhóm và định lý Lagrange'],
-    [6,'A2','rings','Rings, ideals, fields','Vành, iđêan, trường'],
-    [6,'A3','polynomials','Polynomials and extensions','Đa thức và mở rộng trường'],
-    [6,'A4','modules','Modules, Smith form','Môđun, dạng chuẩn Smith'],
-    [7,'NT1','euclid','Divisibility, primes, Euclid','Chia hết, số nguyên tố, Euclid'],
-    [7,'NT2','residues','Congruences, CRT, Fermat','Đồng dư, CRT, Fermat'],
+    [6,'NT1','euclid','Divisibility, primes, Euclid','Chia hết, số nguyên tố, Euclid'],
+    [6,'NT2','residues','Congruences, CRT, Fermat','Đồng dư, CRT, Fermat'],
+    [7,'A1','groups','Groups and Lagrange','Nhóm và định lý Lagrange'],
+    [7,'A2','rings','Rings, ideals, fields','Vành, iđêan, trường'],
+    [7,'A3','polynomials','Polynomials and extensions','Đa thức và mở rộng trường'],
+    [7,'A4','modules','Modules, Smith form','Môđun, dạng chuẩn Smith'],
     [7,'NT3','quadres','Quadratic reciprocity','Luật thuận nghịch bậc hai'],
     [8,'P1','valuation','Valuations, absolute values','Định giá, giá trị tuyệt đối'],
     [8,'P2','padics','ℤₚ, ℚₚ, Hensel','ℤₚ, ℚₚ, Hensel'],
     [8,'P3','padicmatrix','Matrices over ℤₚ','Ma trận trên ℤₚ'],
+    [9,'G4','trace','Number fields, places, heights','Trường số, chỗ, độ cao'],
     [9,'G1','conics','Conics, projective space, varieties','Conic, không gian xạ ảnh, đa tạp'],
     [9,'G2','localglobal','Local–global, points mod p','Địa phương–toàn cục, điểm mod p'],
     [9,'G3','elliptic','Elliptic curves, Mordell–Weil','Đường cong elliptic, Mordell–Weil'],
-    [9,'G4','trace','Number fields, places, heights','Trường số, chỗ, độ cao'],
     [10,'X1','atgintro','The model, two errors','Mô hình, hai loại sai số'],
     [10,'X2','loss','Two-site proof','Chứng minh hai vị trí'],
     [10,'XC','onecut','Rank on a fixed cut','Hạng qua một lát cắt'],
-    [10,'X3','geometry','Hull weight, planar theorem, cuts','Trọng số bao, định lý phẳng, lát cắt'],
-    [10,'X4','spectral','Spectral points and sums','Điểm phổ và tổng'],
+    [10,'X3','geometry','Hull weight and planar theorem','Trọng số bao lồi và định lý phẳng'],
     [10,'X5','triangle-rate','Exact triangle construction','Phép dựng trên tam giác'],
-    [11,'Y1','capstone','Audit, open questions, reading','Kiểm định, câu hỏi mở, đọc bản thảo'],
-    [12,'C1','support','Support functions, Gaussian cuts','Hàm tựa, lát cắt Gauss'],
-    [13,'D4','semiring','Semirings, duality','Nửa vành, đối ngẫu'],
-    [14,'E1','entropy','Entropy and reduced states','Entropy và trạng thái rút gọn'],
-    [14,'E2','quantum','Quantum functionals','Phiếm hàm lượng tử'],
-    [15,'V1','adeles','Completions, adeles, heights','Đầy đủ hóa, ađen, độ cao'],
-    [15,'V2','adelic-gap','Local comparison','So sánh địa phương'],
-    [16,'F1','alg-independence','Independence, transcendence degree','Độc lập, bậc siêu việt'],
-    [17,'H1','periods','Periods and Hodge filtrations','Chu kỳ và lọc Hodge'],
-    [18,'Z1','omega','Matrix multiplication exponent','Số mũ nhân ma trận'],
-    [18,'Z2','schanuel','Schanuel','Schanuel'],
-    [18,'Z3','abc','abc','abc'],
-    [18,'Z4','bsd','BSD','BSD'],
+    [10,'X4','spectral','Cuts, spectral points and sums','Lát cắt, điểm phổ và tổng'],
+    [10,'X6','site-distance','Distance between sites','Khoảng cách giữa các vị trí'],
+    [10,'X7','proof-outline','Outline of the main proof','Phác thảo chứng minh chính'],
+    [10,'X8','trace-bound','From the bound to number theory','Từ cận dưới đến lý thuyết số'],
+    [11,'C1','support','Support functions, Gaussian cuts','Hàm tựa, lát cắt Gauss'],
+    [12,'S1','semiring','Semirings, duality','Nửa vành, đối ngẫu'],
+    [13,'E1','entropy','Entropy and reduced states','Entropy và trạng thái rút gọn'],
+    [13,'E2','quantum','Quantum functionals','Phiếm hàm lượng tử'],
+    [14,'V1','adeles','Completions, adeles, heights','Đầy đủ hóa, ađen, độ cao'],
+    [14,'V2','adelic-gap','Local comparison','So sánh địa phương'],
+    [15,'F1','alg-independence','Independence, transcendence degree','Độc lập, bậc siêu việt'],
+    [16,'H1','periods','Periods and Hodge filtrations','Chu kỳ và lọc Hodge'],
+    [17,'Z1','omega','Matrix multiplication exponent','Số mũ nhân ma trận'],
+    [17,'Z2','schanuel','Schanuel','Schanuel'],
+    [17,'Z3','abc','abc','abc'],
+    [17,'Z4','bsd','BSD','BSD'],
+    [18,'Y1','open','Open questions, reading','Câu hỏi mở, đọc bản thảo'],
   ],
   // Stage overview: the tensor branch (2-5) and the arithmetic branch (6-9) meet in stage 10.
-  stages:[[1,2],[2,3],[3,4],[4,5],[1,6],[6,7],[7,8],[8,9],[5,10],[9,10],[10,11],[10,12],[10,13],[12,14],[13,14],[9,15],[6,16],[15,17],[16,17],[11,18],[13,18],[17,18]],
-  edges:'LA1-LA2 LA2-LA3 LA3-D1 D1-D2 D2-D3 D1-T1 T1-T2 T1-R1 LA3-R1 R1-R2 T2-R2 T1-N1 R1-N1 N1-N2 LA3-A1 A1-A2 A2-A3 A2-A4 LA3-A4 A2-NT2 NT1-NT2 NT2-NT3 A3-NT3 NT1-P1 P1-P2 NT2-P2 P2-P3 A4-P3 A3-G1 G1-G2 NT3-G2 P2-G2 G1-G3 G2-G3 A3-G4 P1-G4 N1-X1 P1-X1 G4-X1 X1-X2 D2-X2 LA3-X2 P3-X2 X2-XC N2-XC XC-X3 X3-X4 R2-R3 R3-X4 R3-X5 T2-X5 X3-X5 X4-Y1 X5-Y1 X3-C1 X4-D4 R3-D4 D3-E1 E1-E2 D4-E2 C1-E2 G4-V1 V1-V2 X4-V2 A3-F1 V2-H1 F1-H1 D4-Z1 X5-Z1 F1-Z2 H1-Z2 G4-Z3 G3-Z4 Y1-Z1'.split(' ').map(e=>e.split('-'))
+  stages:[[1,2],[2,3],[3,4],[4,5],[1,6],[6,7],[7,8],[8,9],[5,10],[9,10],[10,11],[10,12],[11,13],[12,13],[9,14],[7,15],[14,16],[15,16],[12,17],[16,17],[10,18],[17,18]],
+  edges:'LA1-LA2 LA2-LA3 LA3-D1 D1-D2 D2-D4 D4-D3 D1-T1 T1-T2 T1-R1 R0-R1 LA3-R1 R1-R2 T2-R2 R2-R3 T1-N1 R1-N1 N1-N2 LA3-NT1 NT1-NT2 NT2-A1 A1-A2 A2-A3 A2-A4 LA3-A4 NT2-NT3 A3-NT3 NT1-P1 P1-P2 NT2-P2 P2-P3 A4-P3 LA3-P3 A3-G4 P1-G4 D4-G4 A3-G1 G4-G1 G1-G2 NT3-G2 P2-G2 G1-G3 G2-G3 N1-X1 P1-X1 G4-X1 X1-X2 D2-X2 LA3-X2 P3-X2 X2-XC N2-XC XC-X3 R3-X5 T2-X5 X3-X5 X3-X4 R3-X4 X5-X6 X4-X6 X6-X7 XC-X7 X7-X8 G4-X8 X3-C1 X4-S1 R3-S1 D3-E1 E1-E2 S1-E2 C1-E2 G4-V1 V1-V2 X4-V2 A3-F1 V2-H1 F1-H1 S1-Z1 X5-Z1 F1-Z2 H1-Z2 X8-Z2 G4-Z3 G3-Z4 X7-Y1 X8-Y1'.split(' ').map(e=>e.split('-'))
 }
 const topicLabel=n=>state.lang==='vi'?n[4]:n[3]
 const stageStarts=()=>[...new Set(course.map(l=>l.part))].map(part=>course.find(l=>l.part===part))
@@ -212,10 +234,10 @@ function drawMaps(){
 }
 function roadmap(){
   const parts=[...new Set(course.map(l=>l.part))]
-  const routes=[['matrix','Core course · 1–11'],['support','Geometry and complexity · 12–14'],
-    ['adeles','Arithmetic and periods · 15–17'],['omega','Applications · 18']]
+  const routes=[['matrix','Core course · 1–10'],['support','Geometry and complexity · 11–13'],
+    ['adeles','Arithmetic and periods · 14–16'],['omega','Applications · 17'],['open','Research · 18']]
   return '<h3>'+tr('Choose a route')+'</h3><p>'+tr('Start with the core or jump to an advanced topic. Your progress is shared across routes.')+'</p>'+
-    '<div class="routes">'+routes.map(([id,title])=>'<a href="#'+id+'">'+tr(title)+'</a>').join('')+'</div>'+(window.mermaid?'<h3>'+tr('Topic map')+'</h3><p><small>'+tr('Arrows point from a topic to the topics that use it. Select a box to open its first lecture.')+'</small></p><div class="topicmap" id="stagemap"></div><details id="alltopics"><summary>'+tr('Show how individual topics depend on each other')+'</summary><div class="topicmap" id="topicmap"></div></details><h3>'+tr('Stages')+'</h3>':'')+'<div class="table"><table class="roadmap"><thead><tr><th></th><th>'+tr('Stage')+'</th><th>'+tr('What it builds')+'</th><th>'+tr('Progress')+'</th></tr></thead><tbody>'+
+    '<div class="routes">'+routes.map(([id,title])=>'<a href="#'+id+'">'+tr(title)+'</a>').join('')+'</div>'+routeSection()+(window.mermaid?'<h3>'+tr('Topic map')+'</h3><p><small>'+tr('Arrows point from a topic to the topics that use it. Select a box to open its first lecture.')+'</small></p><div class="topicmap" id="stagemap"></div><details id="alltopics"><summary>'+tr('Show how individual topics depend on each other')+'</summary><div class="topicmap" id="topicmap"></div></details><h3>'+tr('Stages')+'</h3>':'')+'<div class="table"><table class="roadmap"><thead><tr><th></th><th>'+tr('Stage')+'</th><th>'+tr('What it builds')+'</th><th>'+tr('Progress')+'</th></tr></thead><tbody>'+
     parts.map(part=>{
       const ls=course.filter(l=>l.part===part), done=ls.filter(l=>state.done.includes(l.id)).length
       const first=L(ls[0]), [n,...name]=first.part.split('. ')

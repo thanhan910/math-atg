@@ -108,8 +108,6 @@ $\operatorname{tr}(ABC)=\sum_{i,j,k}A_{ij}B_{jk}C_{ki}$. Sơ đồ là một vò
 
 Bài giảng tiếp theo, về ánh xạ cục bộ và dây nối, dùng các sơ đồ trong đó các nút là vị trí và các liên kết là các nhãn dùng chung.
 
-
-
 ## Ánh xạ cục bộ và dây nối | wires | Local maps and wires | Model definitions
 
 Xét hai vị trí A và B, mỗi vị trí có một khe chứa một trong $r$ nhãn. Một **dây nối** (wire) cỡ $r$ giữa chúng là tensor trong đó cả hai đầu mang cùng một nhãn. Mảng hệ số của nó là ma trận đơn vị $r\times r$.
@@ -366,8 +364,6 @@ Phép trải phẳng của các vị trí $\{1\}$ đối với $\{2,3\}$ là $\b
 
 Bài giảng tiếp theo chứng minh phát biểu tổng quát đứng sau các ví dụ này: một hạng trải phẳng không quá tích các chiều liên kết bị cắt.
 
-
-
 ## Cận theo lát cắt | cutbound | The cut bound | Elementary proof
 
 Bài giảng này chứng minh công cụ cận dưới cơ bản cho mạng tensor: qua bất kỳ lát cắt nào của mạng, hạng của phép trải phẳng tương ứng không quá tích các chiều của các liên kết đi qua lát cắt. Bài kết hợp [trải phẳng](#flatten), [chiều liên kết](#bonds) và các ví dụ về [trạng thái tích ma trận](#mps). Kết quả là toán học tiêu chuẩn, đã được xác lập, và chứng minh chỉ dùng sự kiện rằng tổng của $N$ ma trận hạng không quá 1 có hạng không quá $N$.
@@ -444,4 +440,4 @@ Lát cắt chỉ đi qua liên kết $k$, có chiều 2, nên hạng không quá
 - Đọc theo chiều ngược lại, một hạng trải phẳng lớn buộc phải có các liên kết lớn trong mọi mạng biểu diễn chính xác tensor đó.
 - Cận có thể đạt được (tam giác dây nối) hoặc ngặt (tensor đẳng thức qua vị trí thực hiện việc so khớp), và nó không áp dụng trực tiếp cho tổng các mạng.
 
-Chặng tiếp theo rời tensor để sang đại số trừu tượng và lý thuyết số; chặng 10 quay lại cận theo lát cắt và hỏi phần nào của nó còn đúng đối với tổng và xấp xỉ.
+Các chặng tiếp theo rời tensor để sang lý thuyết số và đại số trừu tượng; chặng 10 quay lại cận theo lát cắt và hỏi phần nào của nó còn đúng đối với tổng và xấp xỉ.

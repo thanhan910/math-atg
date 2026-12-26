@@ -277,4 +277,4 @@ Các số hạng còn lại có $(i,j,k)$ bằng 111, 121, 212, 222, cho $A_{11}
 - Các thuật toán song tuyến tính với $r$ phép nhân tương ứng chính xác với các phân tích thành $r$ tensor đơn.
 - Thuật toán ngây thơ cho hạng nhiều nhất là $n^3$, nên $\operatorname{rank}\langle2,2,2\rangle\le8$.
 
-Bài tiếp theo nghiên cứu hạng tensor qua các ví dụ nhỏ, và bài về Strassen sau đó dùng từ điển này để biến bảy tích thành một cận trên của hạng.
+Chặng 4 đo độ phức tạp của những tensor như thế này. Chặng mở đầu bằng [bit và tốc độ tăng](#growth), đơn vị dùng cho mọi chi phí trong khóa học. Sau đó bài về Strassen dùng từ điển này để biến bảy tích thành một cận trên của hạng.

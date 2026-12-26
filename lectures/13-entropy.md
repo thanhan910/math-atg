@@ -1,4 +1,4 @@
-# 14. Entropy and quantum functionals | Compare probabilities, reduced matrices and spectral values
+# 13. Entropy and quantum functionals | Compare probabilities, reduced matrices and spectral values
 
 ## Entropy and the size of a choice | entropy | Entropy và kích thước của một lựa chọn | Established
 

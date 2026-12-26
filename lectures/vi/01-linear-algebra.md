@@ -1,4 +1,4 @@
-# 1. Đại số tuyến tính | Vectơ, độc lập tuyến tính, hạng và số chiều
+# 1. Đại số tuyến tính | Vectơ, độc lập tuyến tính, hạng, số chiều và định thức
 
 ## Ma trận là gì? | matrix | What is a matrix? | Established
 
@@ -627,7 +627,7 @@ Hai cột đầu cho định thức bằng không. Cột một và cột ba cho 
 
 Với hạng $s$, chọn $s$ cột độc lập. Ma trận thu được có $s$ cột và không có vectơ hạt nhân khác không. Các hàng của nó phải sinh ra toàn bộ không gian tọa độ có số chiều $s$. Nếu không, một vectơ khác không vuông góc với mọi hàng sẽ thuộc hạt nhân. Chọn $s$ hàng độc lập. Ma trận vuông này khả nghịch và định thức của nó khác không.
 
-Ta cũng sẽ dùng **tính đa tuyến tính**. Khi giữ cố định mọi cột khác, định thức tuyến tính theo một cột. Tách mỗi cột thành hai lựa chọn tạo ra $2^s$ số hạng. Mọi số hạng có các cột phụ thuộc đều bằng không.
+Ta cũng sẽ dùng **tính đa tuyến tính**. Khi giữ cố định mọi cột khác, định thức tuyến tính theo một cột. Tách mỗi cột thành hai lựa chọn tạo ra $2^s$ số hạng. Mọi số hạng có các cột phụ thuộc đều bằng không. [Bài tiếp theo](#determinants) chứng minh các quy tắc này cho định thức mọi cỡ.
 
 :::check
 Định thức dùng cột hai và cột ba của $M$ theo thứ tự đó là bao nhiêu?
@@ -639,3 +639,124 @@ Kết quả là $2\cdot1-0\cdot4=2$.
 Vì sao cộng một bội của cột một vào cột hai không làm thay đổi định thức?
 Khai triển theo cột thứ hai mới.
 Số hạng thứ nhất là định thức cũ. Số hạng còn lại, sau khi đưa vô hướng ra ngoài, có hai bản sao của cột thứ nhất. Định thức của nó bằng không do tính phụ thuộc.
+
+## Định thức cỡ bất kỳ | determinants | Determinants of any size | Established
+
+[Bài trước](#minors) định nghĩa định thức của ma trận $n\times n$ bằng cách khai triển theo hàng thứ nhất. Định nghĩa đó tính chậm và che khuất những tính chất mà các chứng minh cần. Bài này đổi khai triển thành một tổng trên các hoán vị, suy ra các quy tắc cho cột và chứng minh công thức định thức của tích. Bài kết thúc với phép tính làm nền cho [chứng minh hai vị trí](#lower) ở chặng 10.
+
+### Từ khai triển đến hoán vị
+
+:::note Ký hiệu
+- Một **hoán vị** (permutation) $\sigma$ của $\{1,\dots,n\}$ là một cách sắp xếp lại, viết thành dãy $\sigma(1)\,\sigma(2)\cdots\sigma(n)$.
+- Một **nghịch thế** (inversion) là một cặp chỗ $i<k$ với $\sigma(i)>\sigma(k)$: số lớn hơn đứng trước số nhỏ hơn.
+- **Dấu** $\operatorname{sgn}(\sigma)$ là $1$ nếu số nghịch thế chẵn và $-1$ nếu số nghịch thế lẻ.
+- $n!=1\cdot2\cdots n$ là số hoán vị của $\{1,\dots,n\}$.
+
+Dãy $312$ có các nghịch thế $(3,1)$ và $(3,2)$, nên dấu của nó là $1$. Dãy $321$ có ba nghịch thế, nên dấu của nó là $-1$.
+
+:::theorem Công thức hoán vị
+Với mọi ma trận $A$ cỡ $n\times n$,
+$$\det A=\sum_{\sigma}\operatorname{sgn}(\sigma)\,a_{1\sigma(1)}a_{2\sigma(2)}\cdots a_{n\sigma(n)}.$$
+Tổng chạy trên mọi hoán vị $\sigma$ của $\{1,\dots,n\}$.
+
+:::proof
+Với $n=1$ cả hai vế bằng $a_{11}$. Giả sử công thức đúng với cỡ $n-1$. Khai triển theo hàng thứ nhất lấy $(-1)^{1+j}a_{1j}$ nhân với $\det A_{1j}$, và theo giả thiết $\det A_{1j}$ là một tổng trên các cách sắp xếp những cột còn lại. Ghép lại, ta được mọi dãy bắt đầu bằng $j$. Việc bắt đầu bằng $j$ thêm đúng $j-1$ nghịch thế, mỗi số nhỏ hơn cho một nghịch thế vì chúng đều đứng sau. Vậy dấu đổi theo $(-1)^{j-1}=(-1)^{1+j}$, đúng như khai triển.
+
+Nói bằng lời: chọn một phần tử ở mỗi hàng sao cho không cột nào được dùng hai lần, nhân chúng lại, gắn dấu, rồi cộng trên mọi cách chọn. Với $n=3$ có sáu số hạng:
+
+$$\det A=a_{11}a_{22}a_{33}-a_{11}a_{23}a_{32}-a_{12}a_{21}a_{33}+a_{12}a_{23}a_{31}+a_{13}a_{21}a_{32}-a_{13}a_{22}a_{31}.$$
+
+Một hệ quả thấy được ngay. Nếu mọi phần tử là số nguyên thì định thức là số nguyên, vì nó được tạo từ các phần tử chỉ bằng phép nhân, cộng và trừ.
+
+### Các quy tắc cho cột
+
+:::theorem Quy tắc cho cột
+1. Định thức tuyến tính theo từng cột khi các cột khác được giữ cố định.
+2. Đổi chỗ hai cột làm đổi dấu định thức.
+3. Nếu hai cột bằng nhau thì định thức bằng $0$. Tổng quát hơn, định thức bằng $0$ khi các cột phụ thuộc tuyến tính.
+4. $\det A^T=\det A$, nên các quy tắc trên cũng đúng cho hàng.
+
+:::proof
+*Quy tắc 1.* Mỗi số hạng của công thức hoán vị chứa đúng một phần tử của cột đang xét.
+*Quy tắc 2.* Đổi chỗ hai số đứng cạnh nhau trong một dãy làm số nghịch thế thay đổi đúng một đơn vị. Đổi chỗ hai số có $m$ số ở giữa cần $2m+1$ lần đổi chỗ cạnh nhau, một số lẻ. Vậy đổi chỗ các số $j$ và $k$ trong mọi dãy làm đảo mọi dấu.
+*Quy tắc 3.* Khi hai cột bằng nhau, đổi chỗ chúng không thay đổi gì, nhưng lại đảo dấu. Vậy $\det A=-\det A$, suy ra $\det A=0$. Nếu các cột phụ thuộc, một cột là tổ hợp của các cột còn lại. Tách định thức theo tính tuyến tính ở cột đó: mỗi số hạng thu được có hai cột bằng nhau.
+*Quy tắc 4.* Đọc một số hạng của $\det A^T$ theo cột thay vì theo hàng sẽ thay $\sigma$ bằng hoán vị ngược. Một cặp chỗ là nghịch thế của $\sigma$ đúng khi cặp giá trị tương ứng là nghịch thế của hoán vị ngược, nên các dấu trùng nhau.
+
+### Tính bằng phép khử
+
+Công thức hoán vị có $n!$ số hạng, với $n=20$ là hơn $2\cdot10^{18}$. [Phép khử](#elimination) nhanh hơn nhiều, vì các quy tắc cho biết mỗi phép biến đổi hàng làm gì:
+
+- cộng một bội của một hàng vào hàng khác không làm đổi định thức;
+- đổi chỗ hai hàng làm đổi dấu;
+- nhân một hàng với $c$ làm định thức nhân với $c$.
+
+Một ma trận có toàn số không bên dưới đường chéo có định thức bằng tích các phần tử trên đường chéo, vì mọi cách chọn phần tử khác đều gặp một số không.
+
+:::example Ba phép biến đổi hàng
+Lấy hàng hai trừ hai lần hàng một, lấy hàng ba trừ hàng một, rồi lấy hàng ba trừ hai lần hàng hai:
+$$\begin{bmatrix}2&1&1\\4&3&1\\2&3&5\end{bmatrix}\to\begin{bmatrix}2&1&1\\0&1&-1\\0&2&4\end{bmatrix}\to\begin{bmatrix}2&1&1\\0&1&-1\\0&0&6\end{bmatrix}.$$
+Định thức bằng $2\cdot1\cdot6=12$. Khai triển theo hàng thứ nhất cho cùng kết quả: $2\cdot12-1\cdot18+1\cdot6=12$.
+
+:::theorem Tiêu chuẩn khả nghịch
+Với một ma trận $n\times n$, các điều sau tương đương: $\det A\ne0$, hạng của $A$ bằng $n$, và $A$ khả nghịch.
+
+:::proof
+Các phép biến đổi hàng chỉ nhân định thức với những thừa số khác không và không làm đổi hạng. Chúng đưa về một ma trận có toàn số không bên dưới đường chéo. Nếu có $n$ phần tử trụ thì các phần tử đường chéo khác không, định thức khác không và hạng bằng $n$. Nếu không, hàng cuối bằng không, nên định thức bằng $0$ và hạng nhỏ hơn $n$. Theo bài [hạng và hạt nhân](#rank), hạng bằng $n$ tương đương với khả nghịch.
+
+### Định thức của tích
+
+:::theorem Công thức định thức của tích
+Với các ma trận $n\times n$, $\det(AB)=\det A\,\det B$.
+
+:::proof
+Gọi $a_1,\dots,a_n$ là các cột của $A$. Cột $j$ của $AB$ là $\sum_i b_{ij}a_i$. Khai triển $\det(AB)$ theo tính tuyến tính ở mọi cột. Các số hạng dùng một $a_i$ nào đó hai lần đều bằng không. Mỗi số hạng còn lại dùng các cột của $A$ theo một thứ tự $\sigma$, và đưa về thứ tự ban đầu đóng góp $\operatorname{sgn}(\sigma)$. Do đó
+$$\det(AB)=\det A\,\sum_\sigma\operatorname{sgn}(\sigma)\,b_{\sigma(1)1}\cdots b_{\sigma(n)n}=\det A\,\det B^T=\det A\,\det B.$$
+
+Với $B=A^{-1}$ ta được $\det(A^{-1})=1/\det A$. Giả sử một ma trận nguyên có ma trận nghịch đảo cũng gồm các số nguyên. Khi đó hai số nguyên có tích bằng $1$, nên $\det A=\pm1$. Điều này sẽ trở lại trong bài [môđun](#modules) và bài [ma trận trên $\mathbb{Z}_p$](#padicmatrix).
+
+### Tách cột: phép tính đứng sau chặng 10
+
+Giả sử mỗi cột của một ma trận $s\times s$ là một tổng, tức ma trận có dạng $U+V$. Tính tuyến tính theo từng cột tách $\det(U+V)$ thành $2^s$ định thức. Gắn cho mỗi định thức một từ cho biết ma trận nào cung cấp mỗi cột: với $s=3$, từ UUV lấy cột một và cột hai từ $U$, cột ba từ $V$.
+
+:::theorem Ít cột độc lập buộc phải chia hết
+Cho $U$ và $V$ là các ma trận nguyên $s\times s$, cho $\operatorname{rank}U\le R$ với $R\le s$, và giả sử mọi phần tử của $V$ chia hết cho $2^e$. Khi đó $\det(U+V)$ chia hết cho $2^{e(s-R)}$.
+
+:::proof
+Một từ có nhiều hơn $R$ chữ U chứa các cột phụ thuộc, nên định thức của nó bằng $0$ theo quy tắc 3. Mọi từ còn lại chứa ít nhất $s-R$ chữ V. Theo tính tuyến tính, ta rút được thừa số $2^e$ từ mỗi cột đó, và định thức còn lại là số nguyên. Tổng các bội của $2^{e(s-R)}$ vẫn là bội của nó.
+
+:::example Hạng một cộng bốn lần ma trận đơn vị
+Cho $U$ là ma trận $3\times3$ toàn số một, có hạng $1$, và cho $V=4I_3$. Định lý với $e=2$ dự đoán định thức chia hết cho $2^{2(3-1)}=16$. Tính trực tiếp,
+$$\det\begin{bmatrix}5&1&1\\1&5&1\\1&1&5\end{bmatrix}=5\cdot24-1\cdot4+1\cdot(-4)=112=16\cdot7.$$
+
+Cùng với quy tắc này, ta còn dùng thêm một quy tắc nữa. Nhân cả ma trận với $2^b$ là nhân mỗi cột trong $s$ cột với $2^b$, nên định thức được nhân với $2^{bs}$.
+
+:::check
+Một ma trận $4\times4$, ký hiệu $A$, có $\det A=3$. Tính $\det(2A)$.
+Rút được một thừa số $2$ từ mỗi cột.
+Có bốn cột, nên định thức bằng $2^4\cdot3=48$.
+48
+
+:::check
+Khi tách $\det(U+V)$ với $s=4$ và $\operatorname{rank}U=1$, có nhiều nhất bao nhiêu từ trong $16$ từ có thể khác không?
+Một từ khác không có nhiều nhất một chữ U.
+Một từ không có chữ U, và bốn từ có đúng một chữ U. Tổng cộng là $1+4=5$.
+5
+
+:::exercise
+Mọi phần tử của một ma trận nguyên $3\times3$ đều lẻ. Chứng minh định thức của nó chia hết cho $4$.
+Lấy hai hàng còn lại trừ hàng thứ nhất.
+Phép biến đổi này không làm đổi định thức. Hiệu của hai số lẻ là số chẵn, nên hàng hai và hàng ba giờ gồm các số chẵn. Rút được một thừa số $2$ từ mỗi hàng, và còn lại một định thức nguyên.
+
+:::exercise
+Cho $A$ là một ma trận nguyên với $\det A=6$. Với những số nguyên tố $p$ nào thì các cột của $A$ trở nên phụ thuộc modulo $p$?
+Công thức hoán vị chỉ dùng tổng và tích, nên có thể rút gọn nó modulo $p$.
+Modulo $p$, định thức bằng $6$ modulo $p$, và bằng không đúng khi $p=2$ hoặc $p=3$. Tiêu chuẩn khả nghịch đúng trên mọi [trường](#fields), kể cả các thặng dư modulo $p$. Vậy các cột phụ thuộc đúng khi xét modulo $2$ và modulo $3$.
+
+### Tóm tắt
+
+- Định thức là một tổng có dấu của các tích, mỗi tích lấy một phần tử ở mỗi hàng và mỗi cột. Các phần tử nguyên cho định thức nguyên.
+- Định thức tuyến tính theo từng cột, đổi dấu khi hai cột đổi chỗ, và bằng không khi các cột phụ thuộc.
+- Phép khử tính định thức nhanh, và $\det(AB)=\det A\,\det B$.
+- Nếu $U$ có hạng nhiều nhất $R$ và $V$ chia hết cho $2^e$, thì $\det(U+V)$ chia hết cho $2^{e(s-R)}$.
+
+Chặng 2 tách ma trận thành từng mảnh. Bài tiếp theo bắt đầu với những ma trận khác không đơn giản nhất, các ma trận hạng một.

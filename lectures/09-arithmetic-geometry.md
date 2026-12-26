@@ -1,4 +1,4 @@
-# 9. Arithmetic geometry | Projective space, varieties, points over finite fields, elliptic curves and number fields
+# 9. Arithmetic geometry | Number fields, places and heights, then conics, varieties and elliptic curves
 
 ## Polynomial equations over different number systems | equations | Phương trình đa thức trên các hệ số khác nhau | Established
 
@@ -102,11 +102,373 @@ There are no real solutions; over $\mathbb{C}$ the solutions are $\pm i$. Modulo
 - $x^2=2$ has no rational solution (valuation parity), two real ones, two modulo 7 that lift to $\mathbb{Z}_7$, and none modulo 3.
 - $x^2+y^2=3$ has no rational points, proved by clearing denominators and reducing modulo 3 or 4.
 
-The next lecture uses the notation $X(\mathbb{Q})$ to describe all rational points of a circle.
+The next lectures enlarge $\mathbb{Q}$ to number fields and study their places and heights. The [conics lecture](#conics) then uses the notation $X(\mathbb{Q})$ to describe all rational points of a circle.
+
+## A bridge to number fields | trace | Vết và trường số | Foundations & motivation
+
+Why might a result about shared labels say something about numbers? Arithmetic can supply a sum with strong divisibility, while geometry limits how simply the other terms of that sum can be described.
+
+### Two views of one number
+
+A **number field** is a field extension of the rationals of finite dimension as a rational vector space. For example $\mathbb{Q}(\sqrt2)$ consists of numbers $a+b\sqrt2$ with rational $a,b$. Multiplication stays in this form because $(\sqrt2)^2=2$. To divide by a nonzero element, multiply numerator and denominator by its conjugate $a-b\sqrt2$.
+
+An embedding into the [complex numbers](#complex) preserves addition, multiplication and one. It fixes the rationals and must send $\sqrt2$ to a root of $x^2=2$. The two choices give two views of the same field element. Adding those values gives its **field trace** in this example.
+
+$$(a+b\sqrt2)+(a-b\sqrt2)=2a.$$
+
+For integral $a,b$ this trace is even. It need not be divisible by four. For example $1+\sqrt2$ has trace two.
+
+### Apply the calculation entry by entry
+
+Suppose the two embedded arrays sum to a divisible array $G$. Their sum might be written $Y+A+E$ if one contribution is near $Y$ and the others admit a simple approximation $A$, with combined error $E$. Rearranging gives
+
+$$Y=(-A)+G+(-E).$$
+
+This has the form of the model studied in stage 10, with $Z=-A$ and $L=-E$. The lecture [from the bound to number theory](#trace-bound) works it out. To use the theorem, one must still verify the precision, denominator, error, wire complexity and term count requirements for a sequence. A formal rearrangement proves none of those estimates.
+
+### Where the research starts
+
+The preprint describes applications to simultaneous approximation at different places. A place refers here to a way to measure size, such as an ordinary embedding or a prime-adic absolute value. The quadratic trace calculation illustrates a mechanism. It does not establish a new transcendence result. See the [preprint](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf) for the quantitative hypotheses.
+
+:::check
+What is the trace of $7-3\sqrt2$ in this field?
+Add the version with the opposite sign on the irrational part.
+The irrational parts cancel and the trace is fourteen.
+14
+
+:::exercise
+Explain why $1/2+\sqrt2$ makes the statement “every trace in this field is even” false.
+Try the same calculation with a rational coefficient.
+Its trace is one. The earlier evenness argument required the rational coefficient $a$ to be integral. This is a miniature example of why denominators deserve attention.
+
+## Rings of integers and how primes factor | integers | Vành số nguyên và cách các số nguyên tố phân tích | Established
+
+A [number field](#extensions) $K$ is a finite extension of $\mathbb{Q}$. Inside it sits a ring that plays the role of $\mathbb{Z}$ inside $\mathbb{Q}$: the ring of integers $\mathcal{O}_K$. This lecture defines it, shows that unique factorization into irreducible elements can fail there, and explains how ideals repair it. The last section describes how an ordinary prime $p$ factors in a quadratic field, using the Legendre symbol from [quadres](#quadres).
+
+### Algebraic integers
+
+:::definition Algebraic integer; ring of integers
+A complex number $\alpha$ is an **algebraic integer** if it is a root of a **monic** polynomial with integer coefficients, that is $\alpha^n+c_{n-1}\alpha^{n-1}+\dots+c_0=0$ with all $c_i\in\mathbb{Z}$. For a number field $K$, the **ring of integers** $\mathcal{O}_K$ is the set of algebraic integers in $K$.
+
+Examples:
+- $\sqrt2$ is a root of $x^2-2$, and $i$ is a root of $x^2+1$.
+- $(1+\sqrt5)/2$ is a root of $x^2-x-1$: its square is $(6+2\sqrt5)/4=(3+\sqrt5)/2$, and $(3+\sqrt5)/2-(1+\sqrt5)/2-1=0$.
+- $1/2$ is not an algebraic integer. If $r=u/v$ in lowest terms is a root of a monic integer polynomial, the rational root test ([polynomials](#polynomials)) says $v$ divides the leading coefficient 1. So the rational algebraic integers are exactly the integers: $\mathcal{O}_{\mathbb{Q}}=\mathbb{Z}$.
+
+We state without proof that $\mathcal{O}_K$ is a ring (sums and products of algebraic integers are algebraic integers) and describe it for quadratic fields (Marcus, *Number Fields*, Chapter 2). Let $d\neq0,1$ be a squarefree integer and $K=\mathbb{Q}(\sqrt d)$. Then
+
+$$\mathcal{O}_K=\begin{cases}\mathbb{Z}[\sqrt d]=\{a+b\sqrt d: a,b\in\mathbb{Z}\} & \text{if } d\equiv2,3\pmod4,\\ \mathbb{Z}\left[\tfrac{1+\sqrt d}{2}\right] & \text{if } d\equiv1\pmod4.\end{cases}$$
+
+So $\mathcal{O}_{\mathbb{Q}(i)}=\mathbb{Z}[i]$ (here $d=-1\equiv3$), $\mathcal{O}_{\mathbb{Q}(\sqrt2)}=\mathbb{Z}[\sqrt2]$ and $\mathcal{O}_{\mathbb{Q}(\sqrt{-5})}=\mathbb{Z}[\sqrt{-5}]$ (here $-5\equiv3\pmod4$).
+
+### The norm
+
+:::definition Norm in a quadratic ring
+For $\alpha=a+b\sqrt d$ with $a,b\in\mathbb{Z}$ put $\bar\alpha=a-b\sqrt d$ and
+$$N(\alpha)=\alpha\bar\alpha=a^2-db^2.$$
+This is the determinant of multiplication by $\alpha$ on the basis $1,\sqrt d$ ([extensions](#extensions)).
+
+The norm is an integer and it is multiplicative: $N(\alpha\beta)=N(\alpha)N(\beta)$, because conjugation preserves products. An element $u$ is a **unit** (has an inverse in the ring) exactly when $N(u)=\pm1$: if $uv=1$ then $N(u)N(v)=1$, and if $N(u)=\pm1$ then $\pm\bar u$ is the inverse. A nonzero non-unit $\alpha$ is **irreducible** if every factorization $\alpha=\beta\gamma$ has $\beta$ or $\gamma$ a unit.
+
+The norm turns questions about factoring in the ring into questions about factoring integers. If $\alpha=\beta\gamma$ with neither factor a unit, then $N(\alpha)=N(\beta)N(\gamma)$ with $|N(\beta)|,|N(\gamma)|>1$.
+
+| ring | norm of $a+b\sqrt d$ | units |
+|---|---|---|
+| $\mathbb{Z}[i]$ | $a^2+b^2$ | $\pm1,\pm i$ |
+| $\mathbb{Z}[\sqrt{-5}]$ | $a^2+5b^2$ | $\pm1$ |
+| $\mathbb{Z}[\sqrt2]$ | $a^2-2b^2$ | infinitely many, e.g. $1+\sqrt2$ |
+
+### Unique factorization fails in $\mathbb{Z}[\sqrt{-5}]$
+
+In $\mathbb{Z}[\sqrt{-5}]$ the number 6 has two factorizations:
+
+$$6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5}).$$
+
+Check the second: $(1+\sqrt{-5})(1-\sqrt{-5})=1-(-5)=6$. The norms are
+
+$$N(2)=4,\qquad N(3)=9,\qquad N(1+\sqrt{-5})=N(1-\sqrt{-5})=1+5=6.$$
+
+The values of $a^2+5b^2$ are $0,1,4,5,6,9,\dots$: with $b=0$ we get squares, and with $|b|\ge1$ we get at least 5. In particular, **no element has norm 2 or 3**.
+
+- $2$ is irreducible: a factorization into non-units would need two factors of norm 2.
+- $3$ is irreducible: it would need two factors of norm 3.
+- $1\pm\sqrt{-5}$ is irreducible: it would need factors of norms 2 and 3.
+
+The only units are $\pm1$, since $a^2+5b^2=1$ forces $b=0$, $a=\pm1$. So neither $2$ nor $3$ is a unit multiple of $1+\sqrt{-5}$ or $1-\sqrt{-5}$: unit multiples have equal norms, and the norms 4 and 9 differ from 6. The two factorizations of 6 are genuinely different.
+
+:::theorem Ideals factor uniquely
+In the ring of integers $\mathcal{O}_K$ of any number field, every nonzero ideal other than $\mathcal{O}_K$ is a product of prime ideals, uniquely up to order. Rings with this property (and a few equivalent ones) are called **Dedekind domains**. We state this without proof (Marcus, *Number Fields*, Chapter 3; Neukirch, *Algebraic Number Theory*, Chapter I).
+
+:::note Notation
+- $\mathfrak p$ and $\mathfrak q$ are the letters p and q in Fraktur type. They name ideals.
+- $(a,b)$ is here the ideal generated by $a$ and $b$, the set of all $ra+sb$ with $r,s$ in the ring. It is not a point.
+- The product $\mathfrak p\mathfrak q$ is the ideal generated by all products $xy$ with $x\in\mathfrak p$ and $y\in\mathfrak q$.
+
+In $\mathbb{Z}[\sqrt{-5}]$ put $\mathfrak p=(2,1+\sqrt{-5})$, $\mathfrak q=(3,1+\sqrt{-5})$ and $\mathfrak q'=(3,1-\sqrt{-5})$. Then $(2)=\mathfrak p^2$, $(3)=\mathfrak q\mathfrak q'$, $(1+\sqrt{-5})=\mathfrak p\mathfrak q$ and $(1-\sqrt{-5})=\mathfrak p\mathfrak q'$, so both factorizations of 6 refine to $(6)=\mathfrak p^2\mathfrak q\mathfrak q'$. We check the first equality. The ideal $\mathfrak p^2$ is generated by the products $4$, $2+2\sqrt{-5}$ and $(1+\sqrt{-5})^2=-4+2\sqrt{-5}$. All three are multiples of 2, so $\mathfrak p^2\subseteq(2)$. Conversely $(2+2\sqrt{-5})-(-4+2\sqrt{-5})=6$ lies in $\mathfrak p^2$, and so does $6-4=2$. So $\mathfrak p^2=(2)$.
+
+### How primes factor in $\mathbb{Z}[i]$
+
+The ring $\mathbb{Z}[i]$ of Gaussian integers has unique factorization into irreducibles up to units; we state this without proof (Ireland–Rosen, Chapter 1). A rational prime $p$ either stays irreducible in $\mathbb{Z}[i]$, or $p=\pi\bar\pi$ with $N(\pi)=p$. The second case happens exactly when $p=a^2+b^2$ for integers $a,b$.
+
+:::example Three behaviours
+- **Split:** $5=(2+i)(2-i)$, since $4+1=5$. Both factors have norm 5, a prime, so they are irreducible. They are not unit multiples of each other: $i(2-i)=1+2i$, $-(2-i)=-2+i$ and $-i(2-i)=-1-2i$ all differ from $2+i$. Likewise $13=(3+2i)(3-2i)$, since $9+4=13$.
+- **Inert:** $3$ stays irreducible. A factorization into non-units would need an element of norm 3, that is $a^2+b^2=3$. The squares are $0,1,4,\dots$, and no two of them add to 3.
+- **Ramified:** $2=-i(1+i)^2$, since $(1+i)^2=2i$ and $-i\cdot2i=2$. The prime 2 becomes a unit times the square of the irreducible $1+i$ (norm 2).
+
+Modulo $2+i$ we have $i\equiv-2\equiv3$, and $3^2=9\equiv-1\pmod5$. So splitting of 5 corresponds to a square root of $-1$ modulo 5. This is the general rule: an odd prime $p$ splits in $\mathbb{Z}[i]$ exactly when $x^2\equiv-1\pmod p$ has a solution, that is when $\left(\frac{-1}{p}\right)=1$, which by [quadres](#quadres) means $p\equiv1\pmod4$.
+
+| $p$ | $p\bmod4$ | $\left(\frac{-1}{p}\right)$ | in $\mathbb{Z}[i]$ |
+|---|---|---|---|
+| 2 | — | — | ramified: $-i(1+i)^2$ |
+| 3 | 3 | $-1$ | inert |
+| 5 | 1 | $1$ | split: $(2+i)(2-i)$ |
+| 7 | 3 | $-1$ | inert |
+| 13 | 1 | $1$ | split: $(3+2i)(3-2i)$ |
+
+:::theorem Primes in quadratic fields
+Let $d\neq0,1$ be squarefree, $K=\mathbb{Q}(\sqrt d)$, and $p$ an odd prime. If $p\nmid d$, then the ideal $p\mathcal{O}_K$ is a product of two distinct prime ideals when $\left(\frac dp\right)=1$ (**split**), and is itself prime when $\left(\frac dp\right)=-1$ (**inert**). If $p\mid d$, then $p\mathcal{O}_K=\mathfrak p^2$ for one prime ideal (**ramified**). We state this without proof (Marcus, Chapter 3).
+
+For $d=2$ this explains the table in [places](#places): $\left(\frac27\right)=1$ since $3^2=9\equiv2\pmod7$, so 7 splits; $\left(\frac23\right)=-1$, so 3 is inert. For $d=-5$ and $p=3$: $-5\equiv1\pmod3$ is a square, so 3 splits, matching $(3)=\mathfrak q\mathfrak q'$ above, even though no element of norm 3 exists. The places above $p$ in [places](#places) are exactly the prime ideals in this factorization, and the two embeddings behind the [trace](#trace) are the archimedean counterpart.
+
+:::check
+What is the norm of $3+2\sqrt{-5}$ in $\mathbb{Z}[\sqrt{-5}]$?
+Use $N(a+b\sqrt{-5})=a^2+5b^2$.
+$N=3^2+5\cdot2^2=9+20=29$.
+29
+
+:::exercise
+Factor 29 in $\mathbb{Z}[i]$, and show that 7 is inert in $\mathbb{Z}[i]$.
+Write 29 as a sum of two squares; for 7, list the sums $a^2+b^2$ up to 8.
+$29=25+4$, so $29=(5+2i)(5-2i)$, each factor of prime norm 29 and hence irreducible. For 7: the sums of two squares from $0,1,4$ are $0,1,2,4,5,8$, and 7 is not among them, so no element has norm 7 and 7 is irreducible. This matches $29\equiv1$ and $7\equiv3\pmod4$.
+
+:::exercise
+Show that $3$ is irreducible but not prime in $\mathbb{Z}[\sqrt{-5}]$: it divides the product $(1+\sqrt{-5})(1-\sqrt{-5})$ but neither factor.
+An element $a+b\sqrt{-5}$ is divisible by 3 in the ring exactly when $3\mid a$ and $3\mid b$.
+Irreducibility was shown with norms: no element has norm 3. The product is $6=3\cdot2$, so 3 divides it. But $(1\pm\sqrt{-5})/3=\tfrac13\pm\tfrac13\sqrt{-5}$ does not have integer coefficients, so 3 divides neither factor. An element that divides a product without dividing a factor is not prime. In $\mathbb{Z}$ irreducible and prime agree; here they do not.
+
+### Summary
+
+- An algebraic integer is a root of a monic integer polynomial; $\mathcal{O}_K$ is the ring of them in $K$, for example $\mathbb{Z}[i]$, $\mathbb{Z}[\sqrt2]$, $\mathbb{Z}[\sqrt{-5}]$.
+- The norm $N(a+b\sqrt d)=a^2-db^2$ is multiplicative and detects units and irreducibles.
+- In $\mathbb{Z}[\sqrt{-5}]$, $6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})$ with all four factors irreducible; prime ideals restore uniqueness.
+- In $\mathbb{Z}[i]$ an odd prime splits if $p\equiv1\pmod4$ and is inert if $p\equiv3\pmod4$; $2$ ramifies. In $\mathbb{Q}(\sqrt d)$ the Legendre symbol $\left(\frac dp\right)$ decides.
+
+The next lecture uses these prime factors as the finite places of a number field.
+
+## Places of a number field | places | Các vị trí (place) của một trường số | Established
+
+A **place** is a way of measuring the size of numbers in a field, up to equivalence. For $\mathbb{Q}$ the places are listed by [Ostrowski's theorem](#ostrowski). This lecture lists them, then describes the places of the field $\mathbb{Q}(\sqrt2)$ from the [trace lecture](#trace), and ends with simultaneous approximation at several places.
+
+### Places of $\mathbb{Q}$
+
+:::definition Equivalent absolute values; place
+Two absolute values $|\cdot|_1$ and $|\cdot|_2$ on a field are **equivalent** if there is a constant $c>0$ with $|x|_2=|x|_1^{\,c}$ for all $x$. A **place** of the field is an equivalence class of nontrivial absolute values. (The trivial absolute value gives every nonzero element size 1.)
+
+:::theorem Ostrowski
+Every nontrivial absolute value on $\mathbb{Q}$ is equivalent to exactly one of: the ordinary absolute value $|\cdot|_\infty$, or the $p$-adic absolute value $|\cdot|_p$ for one prime $p$.
+
+This was the content of the [Ostrowski lecture](#ostrowski). So the places of $\mathbb{Q}$ are
+
+$$\infty,\ 2,\ 3,\ 5,\ 7,\ 11,\ \dots$$
+
+The place $\infty$ is called **archimedean**; the places $p$ are called **finite** or **non-archimedean**. Each place has a completion: $\mathbb{R}$ for $\infty$ and $\mathbb{Q}_p$ for $p$. These are exactly the local fields that the [local–global lecture](#localglobal) will use.
+
+### The two archimedean places of $\mathbb{Q}(\sqrt2)$
+
+Recall from the trace lecture that $K=\mathbb{Q}(\sqrt2)=\{a+b\sqrt2: a,b\in\mathbb{Q}\}$ has two embeddings into $\mathbb{C}$:
+
+$$\sigma_1(a+b\sqrt2)=a+b\sqrt2,\qquad \sigma_2(a+b\sqrt2)=a-b\sqrt2,$$
+
+where $\sqrt2$ on the right means the positive real number $1.41421\ldots$. Both images are real, so both embeddings are **real embeddings**.
+
+:::definition Archimedean absolute values from embeddings
+For an embedding $\sigma:K\to\mathbb{R}$ define $|\alpha|_\sigma=|\sigma(\alpha)|$, the ordinary absolute value of the real number $\sigma(\alpha)$.
+
+The two embeddings give two different places. Take $\alpha=\sqrt2-1$:
+
+$$|\alpha|_{\sigma_1}=|1.41421\ldots-1|=0.41421\ldots<1,\qquad |\alpha|_{\sigma_2}=|-1.41421\ldots-1|=2.41421\ldots>1.$$
+
+If the two absolute values were equivalent, $|\alpha|_{\sigma_2}=|\alpha|_{\sigma_1}^{\,c}$ with $c>0$ would also be less than 1. It is not, so they are inequivalent. Hence $\mathbb{Q}(\sqrt2)$ has **two archimedean places**, both real. Both restrict to the ordinary absolute value on $\mathbb{Q}$, so we say both lie **above** $\infty$.
+
+The **norm** $N(\alpha)=\sigma_1(\alpha)\sigma_2(\alpha)=a^2-2b^2$ combines the two places by multiplication, as the trace $\sigma_1(\alpha)+\sigma_2(\alpha)=2a$ combines them by addition. The norm is multiplicative: $N(\alpha\beta)=N(\alpha)N(\beta)$, because each $\sigma_i$ preserves products.
+
+### Finite places: how primes factor in $\mathbb{Z}[\sqrt2]$
+
+:::note Notation
+In this section $\pi$ names a prime element of the ring $\mathbb{Z}[\sqrt2]$. It is not the number $3.14159\dots$
+
+The ring $\mathbb{Z}[\sqrt2]=\{a+b\sqrt2: a,b\in\mathbb{Z}\}$ plays the role of the integers inside $K$. We state without proof that it has unique factorization into primes, up to units (elements of norm $\pm1$, such as $1+\sqrt2$, whose norm is $1-2=-1$). For each prime element $\pi$ there is a valuation $v_\pi(\alpha)$, the exponent of $\pi$ in $\alpha$, and a finite place measuring divisibility by $\pi$. The places above a rational prime $p$ come from the prime elements dividing $p$. We check three primes.
+
+:::example The prime 7 splits into two
+$$(3+\sqrt2)(3-\sqrt2)=9-2=7.$$
+Each factor has norm $9-2=7$, a prime integer. If $3+\sqrt2=\beta\gamma$, then $N(\beta)N(\gamma)=7$, so one factor has norm $\pm1$ and is a unit. So $3+\sqrt2$ is irreducible, and likewise $3-\sqrt2$. They are not unit multiples of each other: $(3+\sqrt2)/(3-\sqrt2)=(3+\sqrt2)^2/7=(11+6\sqrt2)/7$, which is not in $\mathbb{Z}[\sqrt2]$. So there are **two places above 7**. Modulo $3+\sqrt2$ we have $\sqrt2\equiv-3\equiv4$; modulo $3-\sqrt2$ we have $\sqrt2\equiv3$. These are the two square roots of 2 modulo 7 found in the [equations lecture](#equations).
+
+:::example The prime 2 ramifies
+$$2=(\sqrt2)^2.$$
+The element $\sqrt2$ has norm $0-2\cdot1=-2$, a prime up to sign, so it is irreducible. The prime 2 becomes the square of one prime. There is **one place above 2**, and $v_{\sqrt2}(2)=2$.
+
+:::example The prime 3 stays prime
+Reducing modulo 3 gives $\mathbb{Z}[\sqrt2]/(3)\cong(\mathbb{Z}/3)[x]/(x^2-2)$. The squares modulo 3 are 0 and 1, so $x^2-2$ has no root modulo 3 and, having degree 2, is irreducible. The quotient is therefore a field with 9 elements, which means 3 is a prime element of $\mathbb{Z}[\sqrt2]$. There is **one place above 3**.
+
+| $p$ | roots of $x^2\equiv2\pmod p$ | factorization in $\mathbb{Z}[\sqrt2]$ | places above $p$ |
+|---|---|---|---|
+| 2 | $x\equiv0$ (double) | $(\sqrt2)^2$ | 1 |
+| 3 | none | $3$ | 1 |
+| 7 | $3,4$ | $(3+\sqrt2)(3-\sqrt2)$ | 2 |
+
+The table illustrates a general theorem (Dedekind's factorization criterion) relating the factorization of $p$ to the factorization of $x^2-2$ modulo $p$. We use only the three verified cases.
+
+### Simultaneous approximation at several places
+
+:::definition Simultaneous approximation
+Given several places $v_1,\dots,v_k$ of a field and target values $t_1,\dots,t_k$ (in the corresponding completions), **simultaneous approximation** asks for one element $\alpha$ of the field with $|\alpha-t_i|_{v_i}$ small for every $i$ at the same time.
+
+For $\mathbb{Q}(\sqrt2)$ and its two real places this is concrete. We want $\alpha=a+b\sqrt2$ with $\sigma_1(\alpha)\approx u$ and $\sigma_2(\alpha)\approx w$ for given reals $u,w$. Solving $a+b\sqrt2=u$, $a-b\sqrt2=w$ exactly gives $a=(u+w)/2$ and $b=(u-w)/(2\sqrt2)$. These are real; replacing them by nearby rationals gives an $\alpha\in K$ close to both targets.
+
+:::example One place near 1, the other near 0
+Take $u=1$, $w=0$. Then $a=1/2$ and $b=1/(2\sqrt2)$. Replace $\sqrt2$ in $b$ by the rational approximation $7/5$, so $b=5/14$ and $\alpha=\tfrac12+\tfrac{5}{14}\sqrt2$. Now
+$$\sigma_1(\alpha)=0.5+\tfrac{5}{14}(1.41421\ldots)=1.00508\ldots,\qquad \sigma_2(\alpha)=0.5-0.50508\ldots=-0.00508\ldots$$
+Better rational approximations of $\sqrt2$ make both errors smaller.
+
+The trace of this $\alpha$ is $2a=1$: almost all of it comes from the first place, and the second place contributes almost nothing. The trace lecture used exactly this kind of control, a sum over embeddings in which chosen places dominate. As the trace lecture notes, the ATG preprint describes applications to simultaneous approximation at different places; those are preprint claims and are not used here.
+
+:::check
+How many places of $\mathbb{Q}(\sqrt2)$ lie above the prime 7?
+Count the non-associate prime factors of 7 in $\mathbb{Z}[\sqrt2]$.
+$7=(3+\sqrt2)(3-\sqrt2)$ with two non-associate prime factors, so two places.
+2
+
+:::exercise
+Show that 5 stays prime in $\mathbb{Z}[\sqrt2]$.
+Follow the argument for 3.
+The squares modulo 5 are $0,1,4,4,1$, so $x^2\equiv2\pmod5$ has no solution and $x^2-2$ is irreducible over $\mathbb{Z}/5$. Hence $\mathbb{Z}[\sqrt2]/(5)\cong(\mathbb{Z}/5)[x]/(x^2-2)$ is a field with 25 elements, and 5 is prime. There is one place above 5.
+
+:::exercise
+Find $\alpha\in\mathbb{Q}(\sqrt2)$ with $|\sigma_1(\alpha)|<0.01$ and $|\sigma_2(\alpha)-1|<0.01$.
+Swap the roles of $u$ and $w$ in the worked example.
+With $u=0$, $w=1$ we get $a=1/2$, $b=-1/(2\sqrt2)$. Using $7/5$ for $\sqrt2$ gives $\alpha=\tfrac12-\tfrac5{14}\sqrt2$. Then $\sigma_1(\alpha)=0.5-0.50508\ldots=-0.00508\ldots$ and $\sigma_2(\alpha)=0.5+0.50508\ldots=1.00508\ldots$, both within 0.01 of the targets.
+
+### Summary
+
+- A place is an equivalence class of nontrivial absolute values; the places of $\mathbb{Q}$ are $\infty$ and the primes.
+- Each real embedding of a number field gives an archimedean place; $\mathbb{Q}(\sqrt2)$ has two, both above $\infty$.
+- Finite places of $\mathbb{Q}(\sqrt2)$ come from prime factors in $\mathbb{Z}[\sqrt2]$: 7 splits, 2 ramifies, 3 stays prime.
+- Simultaneous approximation asks for one field element close to given targets at several places; for the two real places of $\mathbb{Q}(\sqrt2)$ it reduces to approximating $a$ and $b$ by rationals.
+
+The next lecture multiplies the absolute values over all places to define heights and the product formula.
+
+## Heights and the product formula | heights | Độ cao và công thức tích | Established
+
+The **height** of a rational number measures how much information is needed to write it down. This lecture defines the naive height, shows that only finitely many rationals have bounded height, and rewrites the height as a product over all [places](#places). The same product over places, the [product formula](#absvalue), explains the basic mechanism of many arithmetic proofs, including the [two-site proof](#lower) of stage 10.
+
+### The naive height
+
+:::definition Naive height
+Write a nonzero rational number as $x=a/b$ in lowest terms, with integers $a,b$, $b\ge1$ and $\gcd(a,b)=1$. Its **height** is $H(x)=\max(|a|,|b|)$. Set $H(0)=1$ (from $0=0/1$).
+
+Examples:
+
+$$H(3)=\max(3,1)=3,\qquad H\!\left(-\tfrac{6}{4}\right)=H\!\left(-\tfrac32\right)=3,\qquad H\!\left(\tfrac{12}{35}\right)=35.$$
+
+The fraction must be reduced first: $-6/4$ and $-3/2$ are the same number, and the height uses the reduced form.
+
+Height is not size. The numbers $1/1000$ and $1000$ are far apart on the real line but both have height 1000. The numbers $1/2$ and $500/1001$ are close on the real line, but their heights are 2 and 1001.
+
+### Finitely many rationals of bounded height
+
+:::theorem Finiteness
+For every $N\ge1$, the set of rationals $x$ with $H(x)\le N$ is finite. It has at most $(2N+1)N$ elements.
+
+:::proof Count numerators and denominators
+If $H(a/b)\le N$ in lowest terms, then $|a|\le N$ and $1\le b\le N$. There are $2N+1$ choices for $a$ and $N$ for $b$, so at most $(2N+1)N$ pairs.
+
+The exact counts are smaller, because reduced pairs are needed. For heights exactly $k\ge2$, the reduced fractions are $a/b$ with $|a|=k$ and $b<k$ coprime to $k$, or $b=k$ and $|a|<k$ coprime to $k$. Writing $\varphi(k)$ for the number of integers in $1,\dots,k$ coprime to $k$, that is $4\varphi(k)$ numbers. Height 1 gives $0,1,-1$.
+
+| $N$ | new rationals of height exactly $N$ | total with $H\le N$ |
+|---|---|---|
+| 1 | $0,\ \pm1$ | 3 |
+| 2 | $\pm2,\ \pm\tfrac12$ | 7 |
+| 3 | $\pm3,\ \pm\tfrac13,\ \pm\tfrac23,\ \pm\tfrac32$ | 15 |
+
+This finiteness is why heights are useful: a statement about "all rational points of height at most $N$" is a statement about a finite, computable list.
+
+### The product formula and the height via places
+
+Recall the [product formula](#absvalue): for every nonzero rational $x$,
+
+$$|x|_\infty\prod_p|x|_p=1,$$
+
+where only finitely many factors differ from 1.
+
+:::example Product formula for $x=12/35$
+Factor: $12=2^2\cdot3$ and $35=5\cdot7$. The nontrivial factors are
+$$|x|_\infty=\tfrac{12}{35},\quad |x|_2=2^{-2}=\tfrac14,\quad |x|_3=3^{-1}=\tfrac13,\quad |x|_5=5^{1}=5,\quad |x|_7=7^{1}=7.$$
+Every other prime gives 1. The product is $\tfrac{12}{35}\cdot\tfrac14\cdot\tfrac13\cdot5\cdot7=\tfrac{12}{35}\cdot\tfrac{35}{12}=1$.
+
+The height can be written as a product over places of the same kind.
+
+:::theorem Height as a product over places
+For every nonzero rational $x$,
+$$H(x)=\prod_{v}\max(1,|x|_v),$$
+where $v$ runs over $\infty$ and all primes.
+
+:::proof
+Write $x=a/b$ in lowest terms with $b\ge1$. For a prime $p$ dividing $b$, $p$ does not divide $a$, so $|x|_p=p^{v_p(b)}>1$. For a prime not dividing $b$, $|x|_p\le1$ and the factor is 1. Hence $\prod_p\max(1,|x|_p)=\prod_{p\mid b}p^{v_p(b)}=b$. The archimedean factor is $\max(1,|a|/b)$. Multiplying, $b\cdot\max(1,|a|/b)=\max(b,|a|)=H(x)$.
+
+Check on $x=12/35$: the factors are $\max(1,12/35)=1$ at $\infty$, $\max(1,1/4)=1$ at 2, $\max(1,1/3)=1$ at 3, $\max(1,5)=5$ at 5 and $\max(1,7)=7$ at 7. The product is $35=\max(12,35)$, as it should be.
+
+This form of the definition extends to number fields, using their places, and is the starting point of the theory of heights in arithmetic geometry.
+
+### Small at some places, large at others
+
+The product formula has a direct consequence for integers. If $N$ is a nonzero integer, then $|N|_p\le1$ for every prime $p$, so
+
+$$|N|_\infty=\frac{1}{\prod_p|N|_p}\ge1.$$
+
+If moreover $2^k$ divides $N$, then $|N|_2\le2^{-k}$, and the same computation gives $|N|_\infty\ge2^k$. This is the statement used in [Step 2 of the two-site proof](#lower): a nonzero integer multiple of $2^k$ has absolute value at least $2^k$.
+
+Many arithmetic proofs follow one pattern:
+
+1. Construct a number $N$ that is a nonzero integer (or a nonzero algebraic integer).
+2. Show that $N$ is small at some places, using analysis (estimates, norms, approximations).
+3. Show that $N$ is small $p$-adically, that is divisible, at other places, using arithmetic.
+4. The product formula forbids $N$ from being small at every place at once, giving a contradiction or an inequality.
+
+:::example An integer that cannot be small: approximating $\sqrt2$
+Let $a,b$ be integers with $b\ge1$. Then $a^2-2b^2=(a+b\sqrt2)(a-b\sqrt2)$ is an integer, the norm from the [places lecture](#places). It is nonzero because $\sqrt2$ is irrational ([equations lecture](#equations)). So $|a^2-2b^2|\ge1$. Dividing by $b^2$:
+$$\left|\frac ab-\sqrt2\right|\cdot\left|\frac ab+\sqrt2\right|\ge\frac1{b^2}.$$
+If $|a/b-\sqrt2|\le1$, then $0<a/b+\sqrt2\le2\sqrt2+1<4$, so $|a/b-\sqrt2|>1/(4b^2)$. Rationals of small height cannot be extremely close to $\sqrt2$.
+
+In the two-site proof the roles are the same. The integer is a determinant. Divisibility by a power of 2 (the place 2) makes it large on the real line; the Frobenius norm estimate (the place $\infty$) makes it small. The two bounds together limit the rank.
+
+:::check
+What is the height of $-6/4$?
+Reduce the fraction first.
+$-6/4=-3/2$ in lowest terms, so $H=\max(3,2)=3$.
+3
+
+:::exercise
+List the rationals of height exactly 4 and give the number of rationals with $H(x)\le4$.
+Use $|a|=4$ with $b\in\{1,3\}$, and $b=4$ with $|a|\in\{1,3\}$.
+Height exactly 4: $\pm4$, $\pm\tfrac43$, $\pm\tfrac14$, $\pm\tfrac34$, which is $8=4\varphi(4)$ numbers. Adding the 15 of height at most 3 gives 23.
+
+:::exercise
+Use the product-over-places formula to prove $H(1/x)=H(x)$ for nonzero rational $x$.
+Show that $\max(1,|1/x|_v)=\max(1,|x|_v)/|x|_v$ at each place.
+At each place, $\max(1,1/t)=\max(t,1)/t$ for $t=|x|_v>0$. Taking the product over all places, $H(1/x)=\prod_v\max(1,|x|_v)\big/\prod_v|x|_v=H(x)/1$ by the product formula. (Directly: $a/b$ and $b/a$ have the same two numbers $|a|,|b|$.)
+
+### Summary
+
+- The naive height of $a/b$ in lowest terms is $\max(|a|,|b|)$; it measures complexity, not size.
+- Only finitely many rationals have height at most $N$: 3, 7, 15, 23 for $N=1,2,3,4$.
+- The product formula gives $H(x)=\prod_v\max(1,|x|_v)$, checked on $12/35$ where both sides equal 35.
+- A nonzero integer has $|N|_\infty\ge1$, and $|N|_\infty\ge2^k$ if $2^k\mid N$: small at one place forces large at another.
+
+This "divisible but bounded" mechanism returns in stage 10, where [arithmetic tensor geometry](#atgintro) applies it to approximations of tensors. The next lecture returns to equations and finds every rational point of a circle.
 
 ## Rational points on conics | conics | Điểm hữu tỉ trên đường conic | Established
 
-The [previous lecture](#equations) showed that $x^2+y^2=3$ has no rational points. This lecture shows the opposite behaviour for $x^2+y^2=1$: it has infinitely many rational points, and we can list all of them with one formula. The method uses lines with rational slope and the fact that a quadratic with one rational root has a second rational root.
+The [equations lecture](#equations) showed that $x^2+y^2=3$ has no rational points. This lecture shows the opposite behaviour for $x^2+y^2=1$: it has infinitely many rational points, and we can list all of them with one formula. The method uses lines with rational slope and the fact that a quadratic with one rational root has a second rational root.
 
 ### Conics and rational lines
 
@@ -480,7 +842,7 @@ The next lecture, on the [local–global principle](#localglobal), compares $V(\
 
 ## Local–global principle | localglobal | Nguyên lý địa phương–toàn cục | Established
 
-The [previous lecture](#conics) showed that a conic with one rational point has infinitely many. This lecture asks how to decide whether a first rational point exists. The answer for quadratic equations is the Hasse–Minkowski theorem: a rational solution exists exactly when real and $p$-adic solutions exist. It builds on the [completions](#qp) $\mathbb{R}$ and $\mathbb{Q}_p$ of $\mathbb{Q}$.
+The [conics lecture](#conics) showed that a conic with one rational point has infinitely many. This lecture asks how to decide whether a first rational point exists. The answer for quadratic equations is the Hasse–Minkowski theorem: a rational solution exists exactly when real and $p$-adic solutions exist. It builds on the [completions](#qp) $\mathbb{R}$ and $\mathbb{Q}_p$ of $\mathbb{Q}$.
 
 ### Local solvability
 
@@ -572,7 +934,7 @@ At $(1,1,0)$ the value is $3+4=7\equiv0\pmod7$. Fix $y=1,z=0$ and set $g(x)=3x^3
 - Hasse–Minkowski: for quadratic forms, local solvability implies rational solvability (Serre, *A Course in Arithmetic*, Chapter IV).
 - Selmer's cubic $3x^3+4y^3+5z^3=0$ is locally solvable but has no rational solution, so the principle fails for cubics.
 
-The next lecture counts points over finite fields. Later, [number fields and the trace](#trace) introduces $\mathbb{Q}(\sqrt2)$, and [places](#places) calls each of the completions $\mathbb{R},\mathbb{Q}_2,\mathbb{Q}_3,\dots$ a "place" and extends that idea to $\mathbb{Q}(\sqrt2)$.
+The completions $\mathbb{R},\mathbb{Q}_2,\mathbb{Q}_3,\dots$ are those at the [places](#places) of $\mathbb{Q}$. The same local–global question can be asked over a [number field](#trace) such as $\mathbb{Q}(\sqrt2)$, using all of its places. For quadratic equations the answer is the same as over $\mathbb{Q}$ (Hasse). The next lecture counts points over finite fields.
 
 ## Counting points over finite fields | finitepoints | Đếm điểm trên trường hữu hạn | Established
 
@@ -934,366 +1296,4 @@ $7803=9\cdot867$, so $(4,-9)$ passes the Nagell–Lutz test, which proves nothin
 - Reduction mod a good odd prime injects torsion, so $\#T$ divides each $\#E(\mathbb{F}_p)$; for $y^2=x^3+17$ this shows $T$ is trivial.
 - The BSD rank conjecture relates the free rank to the order of vanishing of an $L$-function.
 
-The next lecture turns from elliptic curves to number fields; the growth of the coordinates of $nP$ returns in [heights](#heights).
-
-## A bridge to number fields | trace | Vết và trường số | Foundations & motivation
-
-Why might a result about shared labels say something about numbers? Arithmetic can supply a sum with strong divisibility, while geometry limits how simply the other terms of that sum can be described.
-
-### Two views of one number
-
-A **number field** is a field extension of the rationals of finite dimension as a rational vector space. For example $\mathbb{Q}(\sqrt2)$ consists of numbers $a+b\sqrt2$ with rational $a,b$. Multiplication stays in this form because $(\sqrt2)^2=2$. To divide by a nonzero element, multiply numerator and denominator by its conjugate $a-b\sqrt2$.
-
-An embedding into the complex numbers preserves addition, multiplication and one. It fixes the rationals and must send $\sqrt2$ to a root of $x^2=2$. The two choices give two views of the same field element. Adding those values gives its **field trace** in this example.
-
-$$(a+b\sqrt2)+(a-b\sqrt2)=2a.$$
-
-For integral $a,b$ this trace is even. It need not be divisible by four. For example $1+\sqrt2$ has trace two.
-
-### Apply the calculation entry by entry
-
-Suppose the two embedded arrays sum to a divisible array $G$. Their sum might be written $Y+A+E$ if one contribution is near $Y$ and the others admit a simple approximation $A$, with combined error $E$. Rearranging gives
-
-$$Y=(-A)+G+(-E).$$
-
-This resembles our model with $Z=-A$ and $L=-E$. To use the theorem, one must still verify the precision, denominator, error, wire complexity and term count requirements for a sequence. A formal rearrangement proves none of those estimates.
-
-### Where the research starts
-
-The preprint describes applications to simultaneous approximation at different places. A place refers here to a way to measure size, such as an ordinary embedding or a prime-adic absolute value. The quadratic trace calculation illustrates a mechanism. It does not establish a new transcendence result. See the [preprint](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf) for the quantitative hypotheses.
-
-:::check
-What is the trace of $7-3\sqrt2$ in this field?
-Add the version with the opposite sign on the irrational part.
-The irrational parts cancel and the trace is fourteen.
-14
-
-:::exercise
-Explain why $1/2+\sqrt2$ makes the statement “every trace in this field is even” false.
-Try the same calculation with a rational coefficient.
-Its trace is one. The earlier evenness argument required the rational coefficient $a$ to be integral. This is a miniature example of why denominators deserve attention.
-
-## Rings of integers and how primes factor | integers | Vành số nguyên và cách các số nguyên tố phân tích | Established
-
-A [number field](#extensions) $K$ is a finite extension of $\mathbb{Q}$. Inside it sits a ring that plays the role of $\mathbb{Z}$ inside $\mathbb{Q}$: the ring of integers $\mathcal{O}_K$. This lecture defines it, shows that unique factorization into irreducible elements can fail there, and explains how ideals repair it. The last section describes how an ordinary prime $p$ factors in a quadratic field, using the Legendre symbol from [quadres](#quadres).
-
-### Algebraic integers
-
-:::definition Algebraic integer; ring of integers
-A complex number $\alpha$ is an **algebraic integer** if it is a root of a **monic** polynomial with integer coefficients, that is $\alpha^n+c_{n-1}\alpha^{n-1}+\dots+c_0=0$ with all $c_i\in\mathbb{Z}$. For a number field $K$, the **ring of integers** $\mathcal{O}_K$ is the set of algebraic integers in $K$.
-
-Examples:
-- $\sqrt2$ is a root of $x^2-2$, and $i$ is a root of $x^2+1$.
-- $(1+\sqrt5)/2$ is a root of $x^2-x-1$: its square is $(6+2\sqrt5)/4=(3+\sqrt5)/2$, and $(3+\sqrt5)/2-(1+\sqrt5)/2-1=0$.
-- $1/2$ is not an algebraic integer. If $r=u/v$ in lowest terms is a root of a monic integer polynomial, the rational root test ([polynomials](#polynomials)) says $v$ divides the leading coefficient 1. So the rational algebraic integers are exactly the integers: $\mathcal{O}_{\mathbb{Q}}=\mathbb{Z}$.
-
-We state without proof that $\mathcal{O}_K$ is a ring (sums and products of algebraic integers are algebraic integers) and describe it for quadratic fields (Marcus, *Number Fields*, Chapter 2). Let $d\neq0,1$ be a squarefree integer and $K=\mathbb{Q}(\sqrt d)$. Then
-
-$$\mathcal{O}_K=\begin{cases}\mathbb{Z}[\sqrt d]=\{a+b\sqrt d: a,b\in\mathbb{Z}\} & \text{if } d\equiv2,3\pmod4,\\ \mathbb{Z}\left[\tfrac{1+\sqrt d}{2}\right] & \text{if } d\equiv1\pmod4.\end{cases}$$
-
-So $\mathcal{O}_{\mathbb{Q}(i)}=\mathbb{Z}[i]$ (here $d=-1\equiv3$), $\mathcal{O}_{\mathbb{Q}(\sqrt2)}=\mathbb{Z}[\sqrt2]$ and $\mathcal{O}_{\mathbb{Q}(\sqrt{-5})}=\mathbb{Z}[\sqrt{-5}]$ (here $-5\equiv3\pmod4$).
-
-### The norm
-
-:::definition Norm in a quadratic ring
-For $\alpha=a+b\sqrt d$ with $a,b\in\mathbb{Z}$ put $\bar\alpha=a-b\sqrt d$ and
-$$N(\alpha)=\alpha\bar\alpha=a^2-db^2.$$
-This is the determinant of multiplication by $\alpha$ on the basis $1,\sqrt d$ ([extensions](#extensions)).
-
-The norm is an integer and it is multiplicative: $N(\alpha\beta)=N(\alpha)N(\beta)$, because conjugation preserves products. An element $u$ is a **unit** (has an inverse in the ring) exactly when $N(u)=\pm1$: if $uv=1$ then $N(u)N(v)=1$, and if $N(u)=\pm1$ then $\pm\bar u$ is the inverse. A nonzero non-unit $\alpha$ is **irreducible** if every factorization $\alpha=\beta\gamma$ has $\beta$ or $\gamma$ a unit.
-
-The norm turns questions about factoring in the ring into questions about factoring integers. If $\alpha=\beta\gamma$ with neither factor a unit, then $N(\alpha)=N(\beta)N(\gamma)$ with $|N(\beta)|,|N(\gamma)|>1$.
-
-| ring | norm of $a+b\sqrt d$ | units |
-|---|---|---|
-| $\mathbb{Z}[i]$ | $a^2+b^2$ | $\pm1,\pm i$ |
-| $\mathbb{Z}[\sqrt{-5}]$ | $a^2+5b^2$ | $\pm1$ |
-| $\mathbb{Z}[\sqrt2]$ | $a^2-2b^2$ | infinitely many, e.g. $1+\sqrt2$ |
-
-### Unique factorization fails in $\mathbb{Z}[\sqrt{-5}]$
-
-In $\mathbb{Z}[\sqrt{-5}]$ the number 6 has two factorizations:
-
-$$6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5}).$$
-
-Check the second: $(1+\sqrt{-5})(1-\sqrt{-5})=1-(-5)=6$. The norms are
-
-$$N(2)=4,\qquad N(3)=9,\qquad N(1+\sqrt{-5})=N(1-\sqrt{-5})=1+5=6.$$
-
-The values of $a^2+5b^2$ are $0,1,4,5,6,9,\dots$: with $b=0$ we get squares, and with $|b|\ge1$ we get at least 5. In particular, **no element has norm 2 or 3**.
-
-- $2$ is irreducible: a factorization into non-units would need two factors of norm 2.
-- $3$ is irreducible: it would need two factors of norm 3.
-- $1\pm\sqrt{-5}$ is irreducible: it would need factors of norms 2 and 3.
-
-The only units are $\pm1$, since $a^2+5b^2=1$ forces $b=0$, $a=\pm1$. So neither $2$ nor $3$ is a unit multiple of $1+\sqrt{-5}$ or $1-\sqrt{-5}$: unit multiples have equal norms, and the norms 4 and 9 differ from 6. The two factorizations of 6 are genuinely different.
-
-:::theorem Ideals factor uniquely
-In the ring of integers $\mathcal{O}_K$ of any number field, every nonzero ideal other than $\mathcal{O}_K$ is a product of prime ideals, uniquely up to order. Rings with this property (and a few equivalent ones) are called **Dedekind domains**. We state this without proof (Marcus, *Number Fields*, Chapter 3; Neukirch, *Algebraic Number Theory*, Chapter I).
-
-:::note Notation
-- $\mathfrak p$ and $\mathfrak q$ are the letters p and q in Fraktur type. They name ideals.
-- $(a,b)$ is here the ideal generated by $a$ and $b$, the set of all $ra+sb$ with $r,s$ in the ring. It is not a point.
-- The product $\mathfrak p\mathfrak q$ is the ideal generated by all products $xy$ with $x\in\mathfrak p$ and $y\in\mathfrak q$.
-
-In $\mathbb{Z}[\sqrt{-5}]$ put $\mathfrak p=(2,1+\sqrt{-5})$, $\mathfrak q=(3,1+\sqrt{-5})$ and $\mathfrak q'=(3,1-\sqrt{-5})$. Then $(2)=\mathfrak p^2$, $(3)=\mathfrak q\mathfrak q'$, $(1+\sqrt{-5})=\mathfrak p\mathfrak q$ and $(1-\sqrt{-5})=\mathfrak p\mathfrak q'$, so both factorizations of 6 refine to $(6)=\mathfrak p^2\mathfrak q\mathfrak q'$. We check the first equality. The ideal $\mathfrak p^2$ is generated by the products $4$, $2+2\sqrt{-5}$ and $(1+\sqrt{-5})^2=-4+2\sqrt{-5}$. All three are multiples of 2, so $\mathfrak p^2\subseteq(2)$. Conversely $(2+2\sqrt{-5})-(-4+2\sqrt{-5})=6$ lies in $\mathfrak p^2$, and so does $6-4=2$. So $\mathfrak p^2=(2)$.
-
-### How primes factor in $\mathbb{Z}[i]$
-
-The ring $\mathbb{Z}[i]$ of Gaussian integers has unique factorization into irreducibles up to units; we state this without proof (Ireland–Rosen, Chapter 1). A rational prime $p$ either stays irreducible in $\mathbb{Z}[i]$, or $p=\pi\bar\pi$ with $N(\pi)=p$. The second case happens exactly when $p=a^2+b^2$ for integers $a,b$.
-
-:::example Three behaviours
-- **Split:** $5=(2+i)(2-i)$, since $4+1=5$. Both factors have norm 5, a prime, so they are irreducible. They are not unit multiples of each other: $i(2-i)=1+2i$, $-(2-i)=-2+i$ and $-i(2-i)=-1-2i$ all differ from $2+i$. Likewise $13=(3+2i)(3-2i)$, since $9+4=13$.
-- **Inert:** $3$ stays irreducible. A factorization into non-units would need an element of norm 3, that is $a^2+b^2=3$. The squares are $0,1,4,\dots$, and no two of them add to 3.
-- **Ramified:** $2=-i(1+i)^2$, since $(1+i)^2=2i$ and $-i\cdot2i=2$. The prime 2 becomes a unit times the square of the irreducible $1+i$ (norm 2).
-
-Modulo $2+i$ we have $i\equiv-2\equiv3$, and $3^2=9\equiv-1\pmod5$. So splitting of 5 corresponds to a square root of $-1$ modulo 5. This is the general rule: an odd prime $p$ splits in $\mathbb{Z}[i]$ exactly when $x^2\equiv-1\pmod p$ has a solution, that is when $\left(\frac{-1}{p}\right)=1$, which by [quadres](#quadres) means $p\equiv1\pmod4$.
-
-| $p$ | $p\bmod4$ | $\left(\frac{-1}{p}\right)$ | in $\mathbb{Z}[i]$ |
-|---|---|---|---|
-| 2 | — | — | ramified: $-i(1+i)^2$ |
-| 3 | 3 | $-1$ | inert |
-| 5 | 1 | $1$ | split: $(2+i)(2-i)$ |
-| 7 | 3 | $-1$ | inert |
-| 13 | 1 | $1$ | split: $(3+2i)(3-2i)$ |
-
-:::theorem Primes in quadratic fields
-Let $d\neq0,1$ be squarefree, $K=\mathbb{Q}(\sqrt d)$, and $p$ an odd prime. If $p\nmid d$, then the ideal $p\mathcal{O}_K$ is a product of two distinct prime ideals when $\left(\frac dp\right)=1$ (**split**), and is itself prime when $\left(\frac dp\right)=-1$ (**inert**). If $p\mid d$, then $p\mathcal{O}_K=\mathfrak p^2$ for one prime ideal (**ramified**). We state this without proof (Marcus, Chapter 3).
-
-For $d=2$ this explains the table in [places](#places): $\left(\frac27\right)=1$ since $3^2=9\equiv2\pmod7$, so 7 splits; $\left(\frac23\right)=-1$, so 3 is inert. For $d=-5$ and $p=3$: $-5\equiv1\pmod3$ is a square, so 3 splits, matching $(3)=\mathfrak q\mathfrak q'$ above, even though no element of norm 3 exists. The places above $p$ in [places](#places) are exactly the prime ideals in this factorization, and the two embeddings behind the [trace](#trace) are the archimedean counterpart.
-
-:::check
-What is the norm of $3+2\sqrt{-5}$ in $\mathbb{Z}[\sqrt{-5}]$?
-Use $N(a+b\sqrt{-5})=a^2+5b^2$.
-$N=3^2+5\cdot2^2=9+20=29$.
-29
-
-:::exercise
-Factor 29 in $\mathbb{Z}[i]$, and show that 7 is inert in $\mathbb{Z}[i]$.
-Write 29 as a sum of two squares; for 7, list the sums $a^2+b^2$ up to 8.
-$29=25+4$, so $29=(5+2i)(5-2i)$, each factor of prime norm 29 and hence irreducible. For 7: the sums of two squares from $0,1,4$ are $0,1,2,4,5,8$, and 7 is not among them, so no element has norm 7 and 7 is irreducible. This matches $29\equiv1$ and $7\equiv3\pmod4$.
-
-:::exercise
-Show that $3$ is irreducible but not prime in $\mathbb{Z}[\sqrt{-5}]$: it divides the product $(1+\sqrt{-5})(1-\sqrt{-5})$ but neither factor.
-An element $a+b\sqrt{-5}$ is divisible by 3 in the ring exactly when $3\mid a$ and $3\mid b$.
-Irreducibility was shown with norms: no element has norm 3. The product is $6=3\cdot2$, so 3 divides it. But $(1\pm\sqrt{-5})/3=\tfrac13\pm\tfrac13\sqrt{-5}$ does not have integer coefficients, so 3 divides neither factor. An element that divides a product without dividing a factor is not prime. In $\mathbb{Z}$ irreducible and prime agree; here they do not.
-
-### Summary
-
-- An algebraic integer is a root of a monic integer polynomial; $\mathcal{O}_K$ is the ring of them in $K$, for example $\mathbb{Z}[i]$, $\mathbb{Z}[\sqrt2]$, $\mathbb{Z}[\sqrt{-5}]$.
-- The norm $N(a+b\sqrt d)=a^2-db^2$ is multiplicative and detects units and irreducibles.
-- In $\mathbb{Z}[\sqrt{-5}]$, $6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})$ with all four factors irreducible; prime ideals restore uniqueness.
-- In $\mathbb{Z}[i]$ an odd prime splits if $p\equiv1\pmod4$ and is inert if $p\equiv3\pmod4$; $2$ ramifies. In $\mathbb{Q}(\sqrt d)$ the Legendre symbol $\left(\frac dp\right)$ decides.
-
-The next lecture uses these prime factors as the finite places of a number field.
-
-## Places of a number field | places | Các vị trí (place) của một trường số | Established
-
-A **place** is a way of measuring the size of numbers in a field, up to equivalence. For $\mathbb{Q}$ the places are listed by [Ostrowski's theorem](#ostrowski). This lecture lists them, then describes the places of the field $\mathbb{Q}(\sqrt2)$ from the [trace lecture](#trace), and ends with simultaneous approximation at several places.
-
-### Places of $\mathbb{Q}$
-
-:::definition Equivalent absolute values; place
-Two absolute values $|\cdot|_1$ and $|\cdot|_2$ on a field are **equivalent** if there is a constant $c>0$ with $|x|_2=|x|_1^{\,c}$ for all $x$. A **place** of the field is an equivalence class of nontrivial absolute values. (The trivial absolute value gives every nonzero element size 1.)
-
-:::theorem Ostrowski
-Every nontrivial absolute value on $\mathbb{Q}$ is equivalent to exactly one of: the ordinary absolute value $|\cdot|_\infty$, or the $p$-adic absolute value $|\cdot|_p$ for one prime $p$.
-
-This was the content of the [Ostrowski lecture](#ostrowski). So the places of $\mathbb{Q}$ are
-
-$$\infty,\ 2,\ 3,\ 5,\ 7,\ 11,\ \dots$$
-
-The place $\infty$ is called **archimedean**; the places $p$ are called **finite** or **non-archimedean**. Each place has a completion: $\mathbb{R}$ for $\infty$ and $\mathbb{Q}_p$ for $p$. These are exactly the local fields used in the [local–global lecture](#localglobal).
-
-### The two archimedean places of $\mathbb{Q}(\sqrt2)$
-
-Recall from the trace lecture that $K=\mathbb{Q}(\sqrt2)=\{a+b\sqrt2: a,b\in\mathbb{Q}\}$ has two embeddings into $\mathbb{C}$:
-
-$$\sigma_1(a+b\sqrt2)=a+b\sqrt2,\qquad \sigma_2(a+b\sqrt2)=a-b\sqrt2,$$
-
-where $\sqrt2$ on the right means the positive real number $1.41421\ldots$. Both images are real, so both embeddings are **real embeddings**.
-
-:::definition Archimedean absolute values from embeddings
-For an embedding $\sigma:K\to\mathbb{R}$ define $|\alpha|_\sigma=|\sigma(\alpha)|$, the ordinary absolute value of the real number $\sigma(\alpha)$.
-
-The two embeddings give two different places. Take $\alpha=\sqrt2-1$:
-
-$$|\alpha|_{\sigma_1}=|1.41421\ldots-1|=0.41421\ldots<1,\qquad |\alpha|_{\sigma_2}=|-1.41421\ldots-1|=2.41421\ldots>1.$$
-
-If the two absolute values were equivalent, $|\alpha|_{\sigma_2}=|\alpha|_{\sigma_1}^{\,c}$ with $c>0$ would also be less than 1. It is not, so they are inequivalent. Hence $\mathbb{Q}(\sqrt2)$ has **two archimedean places**, both real. Both restrict to the ordinary absolute value on $\mathbb{Q}$, so we say both lie **above** $\infty$.
-
-The **norm** $N(\alpha)=\sigma_1(\alpha)\sigma_2(\alpha)=a^2-2b^2$ combines the two places by multiplication, as the trace $\sigma_1(\alpha)+\sigma_2(\alpha)=2a$ combines them by addition. The norm is multiplicative: $N(\alpha\beta)=N(\alpha)N(\beta)$, because each $\sigma_i$ preserves products.
-
-### Finite places: how primes factor in $\mathbb{Z}[\sqrt2]$
-
-:::note Notation
-In this section $\pi$ names a prime element of the ring $\mathbb{Z}[\sqrt2]$. It is not the number $3.14159\dots$
-
-The ring $\mathbb{Z}[\sqrt2]=\{a+b\sqrt2: a,b\in\mathbb{Z}\}$ plays the role of the integers inside $K$. We state without proof that it has unique factorization into primes, up to units (elements of norm $\pm1$, such as $1+\sqrt2$, whose norm is $1-2=-1$). For each prime element $\pi$ there is a valuation $v_\pi(\alpha)$, the exponent of $\pi$ in $\alpha$, and a finite place measuring divisibility by $\pi$. The places above a rational prime $p$ come from the prime elements dividing $p$. We check three primes.
-
-:::example The prime 7 splits into two
-$$(3+\sqrt2)(3-\sqrt2)=9-2=7.$$
-Each factor has norm $9-2=7$, a prime integer. If $3+\sqrt2=\beta\gamma$, then $N(\beta)N(\gamma)=7$, so one factor has norm $\pm1$ and is a unit. So $3+\sqrt2$ is irreducible, and likewise $3-\sqrt2$. They are not unit multiples of each other: $(3+\sqrt2)/(3-\sqrt2)=(3+\sqrt2)^2/7=(11+6\sqrt2)/7$, which is not in $\mathbb{Z}[\sqrt2]$. So there are **two places above 7**. Modulo $3+\sqrt2$ we have $\sqrt2\equiv-3\equiv4$; modulo $3-\sqrt2$ we have $\sqrt2\equiv3$. These are the two square roots of 2 modulo 7 found in the [equations lecture](#equations).
-
-:::example The prime 2 ramifies
-$$2=(\sqrt2)^2.$$
-The element $\sqrt2$ has norm $0-2\cdot1=-2$, a prime up to sign, so it is irreducible. The prime 2 becomes the square of one prime. There is **one place above 2**, and $v_{\sqrt2}(2)=2$.
-
-:::example The prime 3 stays prime
-Reducing modulo 3 gives $\mathbb{Z}[\sqrt2]/(3)\cong(\mathbb{Z}/3)[x]/(x^2-2)$. The squares modulo 3 are 0 and 1, so $x^2-2$ has no root modulo 3 and, having degree 2, is irreducible. The quotient is therefore a field with 9 elements, which means 3 is a prime element of $\mathbb{Z}[\sqrt2]$. There is **one place above 3**.
-
-| $p$ | roots of $x^2\equiv2\pmod p$ | factorization in $\mathbb{Z}[\sqrt2]$ | places above $p$ |
-|---|---|---|---|
-| 2 | $x\equiv0$ (double) | $(\sqrt2)^2$ | 1 |
-| 3 | none | $3$ | 1 |
-| 7 | $3,4$ | $(3+\sqrt2)(3-\sqrt2)$ | 2 |
-
-The table illustrates a general theorem (Dedekind's factorization criterion) relating the factorization of $p$ to the factorization of $x^2-2$ modulo $p$. We use only the three verified cases.
-
-### Simultaneous approximation at several places
-
-:::definition Simultaneous approximation
-Given several places $v_1,\dots,v_k$ of a field and target values $t_1,\dots,t_k$ (in the corresponding completions), **simultaneous approximation** asks for one element $\alpha$ of the field with $|\alpha-t_i|_{v_i}$ small for every $i$ at the same time.
-
-For $\mathbb{Q}(\sqrt2)$ and its two real places this is concrete. We want $\alpha=a+b\sqrt2$ with $\sigma_1(\alpha)\approx u$ and $\sigma_2(\alpha)\approx w$ for given reals $u,w$. Solving $a+b\sqrt2=u$, $a-b\sqrt2=w$ exactly gives $a=(u+w)/2$ and $b=(u-w)/(2\sqrt2)$. These are real; replacing them by nearby rationals gives an $\alpha\in K$ close to both targets.
-
-:::example One place near 1, the other near 0
-Take $u=1$, $w=0$. Then $a=1/2$ and $b=1/(2\sqrt2)$. Replace $\sqrt2$ in $b$ by the rational approximation $7/5$, so $b=5/14$ and $\alpha=\tfrac12+\tfrac{5}{14}\sqrt2$. Now
-$$\sigma_1(\alpha)=0.5+\tfrac{5}{14}(1.41421\ldots)=1.00508\ldots,\qquad \sigma_2(\alpha)=0.5-0.50508\ldots=-0.00508\ldots$$
-Better rational approximations of $\sqrt2$ make both errors smaller.
-
-The trace of this $\alpha$ is $2a=1$: almost all of it comes from the first place, and the second place contributes almost nothing. The trace lecture used exactly this kind of control, a sum over embeddings in which chosen places dominate. As the trace lecture notes, the ATG preprint describes applications to simultaneous approximation at different places; those are preprint claims and are not used here.
-
-:::check
-How many places of $\mathbb{Q}(\sqrt2)$ lie above the prime 7?
-Count the non-associate prime factors of 7 in $\mathbb{Z}[\sqrt2]$.
-$7=(3+\sqrt2)(3-\sqrt2)$ with two non-associate prime factors, so two places.
-2
-
-:::exercise
-Show that 5 stays prime in $\mathbb{Z}[\sqrt2]$.
-Follow the argument for 3.
-The squares modulo 5 are $0,1,4,4,1$, so $x^2\equiv2\pmod5$ has no solution and $x^2-2$ is irreducible over $\mathbb{Z}/5$. Hence $\mathbb{Z}[\sqrt2]/(5)\cong(\mathbb{Z}/5)[x]/(x^2-2)$ is a field with 25 elements, and 5 is prime. There is one place above 5.
-
-:::exercise
-Find $\alpha\in\mathbb{Q}(\sqrt2)$ with $|\sigma_1(\alpha)|<0.01$ and $|\sigma_2(\alpha)-1|<0.01$.
-Swap the roles of $u$ and $w$ in the worked example.
-With $u=0$, $w=1$ we get $a=1/2$, $b=-1/(2\sqrt2)$. Using $7/5$ for $\sqrt2$ gives $\alpha=\tfrac12-\tfrac5{14}\sqrt2$. Then $\sigma_1(\alpha)=0.5-0.50508\ldots=-0.00508\ldots$ and $\sigma_2(\alpha)=0.5+0.50508\ldots=1.00508\ldots$, both within 0.01 of the targets.
-
-### Summary
-
-- A place is an equivalence class of nontrivial absolute values; the places of $\mathbb{Q}$ are $\infty$ and the primes.
-- Each real embedding of a number field gives an archimedean place; $\mathbb{Q}(\sqrt2)$ has two, both above $\infty$.
-- Finite places of $\mathbb{Q}(\sqrt2)$ come from prime factors in $\mathbb{Z}[\sqrt2]$: 7 splits, 2 ramifies, 3 stays prime.
-- Simultaneous approximation asks for one field element close to given targets at several places; for the two real places of $\mathbb{Q}(\sqrt2)$ it reduces to approximating $a$ and $b$ by rationals.
-
-The next lecture multiplies the absolute values over all places to define heights and the product formula.
-
-## Heights and the product formula | heights | Độ cao và công thức tích | Established
-
-The **height** of a rational number measures how much information is needed to write it down. This lecture defines the naive height, shows that only finitely many rationals have bounded height, and rewrites the height as a product over all [places](#places). The same product over places, the [product formula](#absvalue), explains the basic mechanism of many arithmetic proofs, including the [two-site proof](#lower) of stage 10.
-
-### The naive height
-
-:::definition Naive height
-Write a nonzero rational number as $x=a/b$ in lowest terms, with integers $a,b$, $b\ge1$ and $\gcd(a,b)=1$. Its **height** is $H(x)=\max(|a|,|b|)$. Set $H(0)=1$ (from $0=0/1$).
-
-Examples:
-
-$$H(3)=\max(3,1)=3,\qquad H\!\left(-\tfrac{6}{4}\right)=H\!\left(-\tfrac32\right)=3,\qquad H\!\left(\tfrac{12}{35}\right)=35.$$
-
-The fraction must be reduced first: $-6/4$ and $-3/2$ are the same number, and the height uses the reduced form.
-
-Height is not size. The numbers $1/1000$ and $1000$ are far apart on the real line but both have height 1000. The numbers $1/2$ and $500/1001$ are close on the real line, but their heights are 2 and 1001.
-
-### Finitely many rationals of bounded height
-
-:::theorem Finiteness
-For every $N\ge1$, the set of rationals $x$ with $H(x)\le N$ is finite. It has at most $(2N+1)N$ elements.
-
-:::proof Count numerators and denominators
-If $H(a/b)\le N$ in lowest terms, then $|a|\le N$ and $1\le b\le N$. There are $2N+1$ choices for $a$ and $N$ for $b$, so at most $(2N+1)N$ pairs.
-
-The exact counts are smaller, because reduced pairs are needed. For heights exactly $k\ge2$, the reduced fractions are $a/b$ with $|a|=k$ and $b<k$ coprime to $k$, or $b=k$ and $|a|<k$ coprime to $k$. Writing $\varphi(k)$ for the number of integers in $1,\dots,k$ coprime to $k$, that is $4\varphi(k)$ numbers. Height 1 gives $0,1,-1$.
-
-| $N$ | new rationals of height exactly $N$ | total with $H\le N$ |
-|---|---|---|
-| 1 | $0,\ \pm1$ | 3 |
-| 2 | $\pm2,\ \pm\tfrac12$ | 7 |
-| 3 | $\pm3,\ \pm\tfrac13,\ \pm\tfrac23,\ \pm\tfrac32$ | 15 |
-
-This finiteness is why heights are useful: a statement about "all rational points of height at most $N$" is a statement about a finite, computable list.
-
-### The product formula and the height via places
-
-Recall the [product formula](#absvalue): for every nonzero rational $x$,
-
-$$|x|_\infty\prod_p|x|_p=1,$$
-
-where only finitely many factors differ from 1.
-
-:::example Product formula for $x=12/35$
-Factor: $12=2^2\cdot3$ and $35=5\cdot7$. The nontrivial factors are
-$$|x|_\infty=\tfrac{12}{35},\quad |x|_2=2^{-2}=\tfrac14,\quad |x|_3=3^{-1}=\tfrac13,\quad |x|_5=5^{1}=5,\quad |x|_7=7^{1}=7.$$
-Every other prime gives 1. The product is $\tfrac{12}{35}\cdot\tfrac14\cdot\tfrac13\cdot5\cdot7=\tfrac{12}{35}\cdot\tfrac{35}{12}=1$.
-
-The height can be written as a product over places of the same kind.
-
-:::theorem Height as a product over places
-For every nonzero rational $x$,
-$$H(x)=\prod_{v}\max(1,|x|_v),$$
-where $v$ runs over $\infty$ and all primes.
-
-:::proof
-Write $x=a/b$ in lowest terms with $b\ge1$. For a prime $p$ dividing $b$, $p$ does not divide $a$, so $|x|_p=p^{v_p(b)}>1$. For a prime not dividing $b$, $|x|_p\le1$ and the factor is 1. Hence $\prod_p\max(1,|x|_p)=\prod_{p\mid b}p^{v_p(b)}=b$. The archimedean factor is $\max(1,|a|/b)$. Multiplying, $b\cdot\max(1,|a|/b)=\max(b,|a|)=H(x)$.
-
-Check on $x=12/35$: the factors are $\max(1,12/35)=1$ at $\infty$, $\max(1,1/4)=1$ at 2, $\max(1,1/3)=1$ at 3, $\max(1,5)=5$ at 5 and $\max(1,7)=7$ at 7. The product is $35=\max(12,35)$, as it should be.
-
-This form of the definition extends to number fields, using their places, and is the starting point of the theory of heights in arithmetic geometry.
-
-### Small at some places, large at others
-
-The product formula has a direct consequence for integers. If $N$ is a nonzero integer, then $|N|_p\le1$ for every prime $p$, so
-
-$$|N|_\infty=\frac{1}{\prod_p|N|_p}\ge1.$$
-
-If moreover $2^k$ divides $N$, then $|N|_2\le2^{-k}$, and the same computation gives $|N|_\infty\ge2^k$. This is the statement used in [Step 2 of the two-site proof](#lower): a nonzero integer multiple of $2^k$ has absolute value at least $2^k$.
-
-Many arithmetic proofs follow one pattern:
-
-1. Construct a number $N$ that is a nonzero integer (or a nonzero algebraic integer).
-2. Show that $N$ is small at some places, using analysis (estimates, norms, approximations).
-3. Show that $N$ is small $p$-adically, that is divisible, at other places, using arithmetic.
-4. The product formula forbids $N$ from being small at every place at once, giving a contradiction or an inequality.
-
-:::example An integer that cannot be small: approximating $\sqrt2$
-Let $a,b$ be integers with $b\ge1$. Then $a^2-2b^2=(a+b\sqrt2)(a-b\sqrt2)$ is an integer, the norm from the [places lecture](#places). It is nonzero because $\sqrt2$ is irrational ([equations lecture](#equations)). So $|a^2-2b^2|\ge1$. Dividing by $b^2$:
-$$\left|\frac ab-\sqrt2\right|\cdot\left|\frac ab+\sqrt2\right|\ge\frac1{b^2}.$$
-If $|a/b-\sqrt2|\le1$, then $0<a/b+\sqrt2\le2\sqrt2+1<4$, so $|a/b-\sqrt2|>1/(4b^2)$. Rationals of small height cannot be extremely close to $\sqrt2$.
-
-In the two-site proof the roles are the same. The integer is a determinant. Divisibility by a power of 2 (the place 2) makes it large on the real line; the Frobenius norm estimate (the place $\infty$) makes it small. The two bounds together limit the rank.
-
-:::check
-What is the height of $-6/4$?
-Reduce the fraction first.
-$-6/4=-3/2$ in lowest terms, so $H=\max(3,2)=3$.
-3
-
-:::exercise
-List the rationals of height exactly 4 and give the number of rationals with $H(x)\le4$.
-Use $|a|=4$ with $b\in\{1,3\}$, and $b=4$ with $|a|\in\{1,3\}$.
-Height exactly 4: $\pm4$, $\pm\tfrac43$, $\pm\tfrac14$, $\pm\tfrac34$, which is $8=4\varphi(4)$ numbers. Adding the 15 of height at most 3 gives 23.
-
-:::exercise
-Use the product-over-places formula to prove $H(1/x)=H(x)$ for nonzero rational $x$.
-Show that $\max(1,|1/x|_v)=\max(1,|x|_v)/|x|_v$ at each place.
-At each place, $\max(1,1/t)=\max(t,1)/t$ for $t=|x|_v>0$. Taking the product over all places, $H(1/x)=\prod_v\max(1,|x|_v)\big/\prod_v|x|_v=H(x)/1$ by the product formula. (Directly: $a/b$ and $b/a$ have the same two numbers $|a|,|b|$.)
-
-### Summary
-
-- The naive height of $a/b$ in lowest terms is $\max(|a|,|b|)$; it measures complexity, not size.
-- Only finitely many rationals have height at most $N$: 3, 7, 15, 23 for $N=1,2,3,4$.
-- The product formula gives $H(x)=\prod_v\max(1,|x|_v)$, checked on $12/35$ where both sides equal 35.
-- A nonzero integer has $|N|_\infty\ge1$, and $|N|_\infty\ge2^k$ if $2^k\mid N$: small at one place forces large at another.
-
-The next lecture uses this "divisible but bounded" mechanism to describe what arithmetic tensor geometry asks.
+Stage 10 returns to tensors. It combines divisibility and size from this stage with the cut bounds of stage 5, starting with [the question arithmetic tensor geometry asks](#atgintro).

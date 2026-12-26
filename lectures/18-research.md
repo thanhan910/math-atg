@@ -1,44 +1,4 @@
-# 11. Research | Testing claims, open questions and reading the manuscript
-
-## Capstone · Audit a claim | capstone | Bài tổng kết · Kiểm tra một lập luận | Guided synthesis
-
-Someone proposes the following shortcut. “I can share eight labels across a 3–4–5 triangle for 15 units per copy. I only need a wire along the longest side. I can make the remaining vertex agree by local processing.” How would you examine that claim?
-
-### Inspect one copy first
-
-Call the third vertex C. A wire between A and B, with C fixed, has flattening rank one across C versus AB. Local maps preserve the upper bound of one across this cut. The desired three-way equality tensor has eight independent rows in that flattening. This rules out the proposed single-term exact construction immediately.
-
-### Then test a stronger version
-
-Suppose there are $n^3$ locally processed summands for $n$ copies. Each costs at most $15n$. Allow integral $Z_n$, take $q_n=n$, and allow $G_n$ divisible by $2^n$ and $L_n$ of relative norm at most $1/n$. Assume all target and decomposition conditions from [the planar theorem](#planar).
-
-The summand count passes because $3\log_2(n)/n\to0$. We may take $b_n=0$. The geometric weight is 18. Choosing $\eta=1$, the stated theorem would eventually require some cost at least $17n$. That contradicts the proposed ceiling. This second conclusion is conditional on the preprint result.
-
-```mermaid
-flowchart TD
-A[Read the proposed claim] --> B[One exact wire]
-A --> C[Many approximate terms]
-B --> D[Compare cut ranks]
-C --> E[Check all hypotheses]
-E --> F[Apply reported bound]
-```
-
-:::check
-Keep a cost ceiling of 15 per copy. What is the difference between the required 17 and the proposed ceiling per copy?
-Subtract the rates, without multiplying by the number of copies.
-The gap is two per copy, or $2n$ in total.
-2
-
-:::exercise
-Build a valid exact construction for the same triangle and compare its cost with 18. Then explain the effect of allowing $8^n$ summands.
-Use the two shorter sides and the equality test at their common vertex.
-Two wires cost $3(3+4)=21$ per copy. The [three-wire method](#triangle-rate) shares $3n$ bits with $3n/2+o(n)$ bits on each edge. Its total cost is $(3+4+5)(3n/2+o(n))=18n+o(n)$. With $8^n$ terms the basis expansion uses no wires, but $\log_2(8^n)/n=3$ violates the count condition.
-
-### How to continue reading
-
-For linear algebra, revisit [MIT's Linear Algebra course](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) alongside stages 1 and 2. For arithmetic, see [MIT's Introduction to Arithmetic Geometry](https://ocw.mit.edu/courses/18-782-introduction-to-arithmetic-geometry-fall-2013/) after working through stages 6–9.
-
-Read the [December 11 edition](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026) with three columns of notes. Record definitions, statements you can now prove, and results you are taking from the authors. Try rebuilding the three-step proof of stage 10 without looking. When you reach the planar argument, identify precisely which step requires more than a single matrix minor. This course stops at the statement and its consequences. It does not certify the full preprint proof.
+# 18. Research | Open questions and reading the manuscript
 
 ## Open questions and extensions | open | Câu hỏi mở và hướng mở rộng | Research
 
@@ -155,7 +115,7 @@ Move a statement from the third column to the second only when you have written 
 
 | Ingredient in the paper | Prepared by |
 |---|---|
-| Matrices, rank, kernel, minors | [rank](#rank), [minors](#minors) |
+| Matrices, rank, kernel, minors | [rank](#rank), [minors](#minors), [determinants](#determinants) |
 | Frobenius norm and the volume (Hadamard-type) bound | [norms](#norms) |
 | Tensor products, flattening, cut rank | [tensor](#tensor), [flatten](#flatten), [cutbound](#cutbound) |
 | Local maps (tensor restriction) | [wires](#wires), [restriction](#restriction) |
@@ -164,9 +124,11 @@ Move a statement from the third column to the second only when you have written 
 | Rank bound with two errors (Theorem 2.1) | [loss](#loss), [lower](#lower), [compare](#compare), [fixed cut](#onecut) |
 | Why different cuts can have different dominant terms | [cuts](#cuts) |
 | The reported planar bound (Corollary 1.2) | [planar](#planar) |
-| Field traces, embeddings, places | [trace](#trace), [places](#places), [heights](#heights) |
+| Field traces, embeddings, places | [complex numbers](#complex), [trace](#trace), [places](#places), [heights](#heights), [trace argument](#trace-bound) |
 | Border-type limits versus bounded denominators | [border](#border), [errors](#errors) |
-| Spectral points and the sum rule | [spectral points](#spectral). The full construction and stability proof remain beyond this course. |
+| Spectral points and the sum rule | [spectral points](#spectral) |
+| Distances and flats (Sections 3–4) | [distance between sites](#site-distance) |
+| Modular comparison, the box of tiles and the induction (Sections 5–15) | [proof outline](#proof-outline). The full proofs remain beyond this course. |
 
 ### Verify a claim: small cases and code
 
@@ -229,8 +191,8 @@ The first part confirms the [errors](#errors) identity and that $Z$ has rank one
 - Sheldon Axler, *Linear Algebra Done Right*: stages 1–2, proofs without determinants first.
 - J. M. Landsberg, *Tensors: Geometry and Applications*: stages 3–4, tensor rank, border rank, flattenings.
 - Peter Bürgisser, Michael Clausen and M. Amin Shokrollahi, *Algebraic Complexity Theory*: tensor rank and matrix multiplication.
-- David S. Dummit and Richard M. Foote, *Abstract Algebra*: groups, rings, fields and modules (stage 6).
-- Kenneth Ireland and Michael Rosen, *A Classical Introduction to Modern Number Theory*: stage 7.
+- David S. Dummit and Richard M. Foote, *Abstract Algebra*: groups, rings, fields and modules (stage 7).
+- Kenneth Ireland and Michael Rosen, *A Classical Introduction to Modern Number Theory*: stage 6, and quadratic reciprocity at the end of stage 7.
 - Fernando Q. Gouvêa, *p-adic Numbers: An Introduction*: stage 8.
 - Jean-Pierre Serre, *A Course in Arithmetic*: $p$-adic fields and the Hasse–Minkowski theorem (stage 9).
 - Joseph H. Silverman and John Tate, *Rational Points on Elliptic Curves*: rational points and heights (stage 9 and beyond).
@@ -259,6 +221,6 @@ Replace the definition of `T` by `T = {k: 0 for k in product(range(d), repeat=3)
 - Distinguish the elementary sum rule from the construction and stability of the planar systems.
 - Test claims on the smallest nontrivial cases with exact arithmetic before trusting or extending them.
 - The program verifies the almost-cheat identity and that every cut of the three-site equality tensor has rank $d$.
-### Choose an advanced branch
+### Go back for the advanced stages
 
-For geometry and complexity, begin with [support functions](#support) and [tensor semirings](#semiring). For arithmetic, start with [adeles](#adeles) and [transcendence degree](#trdeg). The [applications](#omega) revisit the three-column method on four separate manuscripts.
+Stages 11–17 are not needed for a first reading of the preprint. Return to them for the background of a particular application. For geometry and complexity, begin with [support functions](#support) and [tensor semirings](#semiring). For arithmetic, start with [adeles](#adeles) and [transcendence degree](#trdeg). The [applications](#omega) revisit the three-column method on four separate manuscripts.

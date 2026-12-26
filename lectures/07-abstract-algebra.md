@@ -1,4 +1,4 @@
-# 6. Abstract algebra | Groups, rings, ideals, fields, polynomials, extensions and modules
+# 7. Abstract algebra | Groups, rings, fields, polynomials, modules and quadratic reciprocity
 
 ## Groups and homomorphisms | groups | Nhóm và đồng cấu | Established
 
@@ -24,7 +24,7 @@ When the operation is addition, we write $a+b$, the identity $0$ and the inverse
 
 :::example The integers and the residues mod n
 $(\mathbb{Z},+)$ is a group. The identity is $0$ and the inverse of $a$ is $-a$. The natural numbers $\{0,1,2,\dots\}$ under addition are not a group: $3$ has no inverse among them.
-Fix an integer $n\ge2$. Division with remainder writes each integer uniquely as $a=qn+r$ with $0\le r<n$. Write $\mathbb{Z}/n\mathbb{Z}$ for the set $\{0,1,\dots,n-1\}$ of remainders, with addition followed by taking the remainder. In $\mathbb{Z}/4\mathbb{Z}$ we have $3+3=6=1\cdot4+2$, so $3+3=2$. The identity is $0$, and the inverse of $3$ is $1$ because $3+1=4$ leaves remainder $0$. These residues are studied in detail in [Divisibility and remainders](#residues).
+Fix an integer $n\ge2$. Division with remainder writes each integer uniquely as $a=qn+r$ with $0\le r<n$. Write $\mathbb{Z}/n\mathbb{Z}$ for the set $\{0,1,\dots,n-1\}$ of remainders, with addition followed by taking the remainder. In $\mathbb{Z}/4\mathbb{Z}$ we have $3+3=6=1\cdot4+2$, so $3+3=2$. The identity is $0$, and the inverse of $3$ is $1$ because $3+1=4$ leaves remainder $0$. These are the residues of [Divisibility and remainders](#residues), now viewed as a group.
 
 The next two examples are multiplicative. For an integer $n\ge1$, $GL_n(\mathbb{R})$ is the set of invertible $n\times n$ real matrices, with matrix multiplication. Matrix multiplication is associative, the identity matrix $I$ is the identity, and $A^{-1}$ is the inverse. A product of invertible matrices is invertible, because $(AB)^{-1}=B^{-1}A^{-1}$. So the operation stays inside $GL_n(\mathbb{R})$.
 
@@ -246,7 +246,7 @@ The inverses are $1\cdot1=1$, $2\cdot4=8=7+1$, $3\cdot5=15=2\cdot7+1$, $6\cdot6=
 
 For example, the row of $3$ is $3$, $9\to2$, $2\cdot3=6$, $6\cdot3=18\to4$, $4\cdot3=12\to5$, $5\cdot3=15\to1$. The orders $1,3,6,3,6,2$ all divide $6$. The element $3$ has order $6$, so $(\mathbb{Z}/7\mathbb{Z})^\times$ is cyclic with generator $3$. The last column of powers is all $1$: this is Corollary 2, $a^6=1$.
 
-For a prime $p$, the lecture [Fields and the finite fields F_p](#fields) shows that every nonzero residue mod $p$ is a unit. Then $(\mathbb{Z}/p\mathbb{Z})^\times$ has order $p-1$, and Corollary 2 gives $a^{p-1}\equiv1\pmod p$ for every $a$ not divisible by $p$. This is Fermat's little theorem, studied in [Fermat's little theorem and Euler's theorem](#fermat).
+For a prime $p$, the lecture [Fields and the finite fields F_p](#fields) shows that every nonzero residue mod $p$ is a unit. Then $(\mathbb{Z}/p\mathbb{Z})^\times$ has order $p-1$, and Corollary 2 gives $a^{p-1}\equiv1\pmod p$ for every $a$ not divisible by $p$. This is a second proof of Fermat's little theorem, proved with residues alone in [Fermat's little theorem and Euler's theorem](#fermat).
 
 :::check
 What is the order of $3$ in $\mathbb{Z}/12\mathbb{Z}$ under addition?
@@ -975,4 +975,277 @@ The gcd of $3,6,6,9$ is $3$, so $d_1=3$. The determinant is $27-36=-9$, so $d_1d
 - The cokernel is $\mathbb{Z}^m/A\mathbb{Z}^n\cong\bigoplus_i\mathbb{Z}/d_i\mathbb{Z}\oplus\mathbb{Z}^{m-r}$.
 - The rank of $A$ over $\mathbb{F}_p$ is the number of $d_i$ not divisible by $p$.
 
-The next stage, number theory, starts from [arithmetic](#arithmetic) and uses the groups $\mathbb{Z}/n\mathbb{Z}$, the fields $\mathbb{F}_p$ and the polynomial facts of this stage throughout.
+The last two lectures of this stage return to residues modulo a prime $p$. [Quadratic residues](#quadres) combines the field $\mathbb{F}_p$ with the polynomial facts of this stage.
+
+## Quadratic residues and the Legendre symbol | quadres | Thặng dư bậc hai và ký hiệu Legendre | Established
+
+This lecture asks which residues modulo a prime $p$ are squares. It defines quadratic residues and the Legendre symbol, and proves Euler's criterion, which decides squareness with one power computation. The proof combines [Fermat's little theorem](#fermat) with the fact from [polynomials](#polynomials) that a polynomial of degree $d$ over a field has at most $d$ roots.
+
+### Squares modulo a prime
+
+Throughout, $p$ is an odd prime and $\mathbb{F}_p=\mathbb{Z}/p\mathbb{Z}$ is the field of residues modulo $p$.
+
+:::definition Quadratic residue
+Let $a$ be an integer with $p\nmid a$. Then $a$ is a **quadratic residue** modulo $p$ if $x^2\equiv a\pmod p$ has a solution $x$. Otherwise $a$ is a **quadratic non-residue** modulo $p$. The residue $0$ is counted as neither.
+
+To find the quadratic residues, square every nonzero residue and reduce. For $p=5$:
+
+$$1^2=1,\quad 2^2=4,\quad 3^2=9\equiv4,\quad 4^2=16\equiv1.$$
+
+For $p=7$:
+
+$$1^2=1,\quad 2^2=4,\quad 3^2=9\equiv2,\quad 4^2=16\equiv2,\quad 5^2=25\equiv4,\quad 6^2=36\equiv1.$$
+
+For $p=11$ the squares of $1,\dots,10$ reduce to $1,4,9,5,3,3,5,9,4,1$, since $16=11+5$, $25=22+3$, $36=33+3$, $49=44+5$, $64=55+9$, $81=77+4$ and $100=99+1$. For $p=13$ the squares of $1,\dots,12$ reduce to $1,4,9,3,12,10,10,12,3,9,4,1$.
+
+| $p$ | quadratic residues | non-residues |
+|---|---|---|
+| $5$ | $1,4$ | $2,3$ |
+| $7$ | $1,2,4$ | $3,5,6$ |
+| $11$ | $1,3,4,5,9$ | $2,6,7,8,10$ |
+| $13$ | $1,3,4,9,10,12$ | $2,5,6,7,8,11$ |
+
+In every row the two lists have the same length. The next theorem explains this.
+
+:::theorem Half of the nonzero residues are squares
+Modulo an odd prime $p$ there are exactly $(p-1)/2$ quadratic residues and $(p-1)/2$ non-residues.
+
+:::proof
+Consider the map $x\mapsto x^2$ on the $p-1$ nonzero residues. Suppose $x^2\equiv y^2\pmod p$. Then $p\mid(x-y)(x+y)$, and since $p$ is prime, $p\mid x-y$ or $p\mid x+y$. So $y\equiv x$ or $y\equiv-x$. The residues $x$ and $-x$ are different, because $x\equiv-x$ would give $p\mid 2x$, which is impossible for odd $p$ and $p\nmid x$. Hence every square has exactly two square roots, the map is two-to-one, and its image has $(p-1)/2$ elements. The remaining $(p-1)/2$ nonzero residues are non-residues.
+
+The proof also shows that the squares of $1,2,\dots,(p-1)/2$ already list every quadratic residue once. For $p=13$ these are $1,4,9,3,12,10$.
+
+### The Legendre symbol and Euler's criterion
+
+:::definition Legendre symbol
+For an odd prime $p$ and an integer $a$, the **Legendre symbol** is
+$$\left(\frac ap\right)=\begin{cases}1&\text{if }p\nmid a\text{ and }a\text{ is a quadratic residue mod }p,\\-1&\text{if }a\text{ is a non-residue mod }p,\\0&\text{if }p\mid a.\end{cases}$$
+
+The symbol depends only on $a$ modulo $p$. From the table, $\left(\frac{2}{7}\right)=1$ and $\left(\frac{2}{11}\right)=-1$.
+
+:::theorem Euler's criterion
+Let $p$ be an odd prime and $a$ an integer. Then
+$$a^{(p-1)/2}\equiv\left(\frac ap\right)\pmod p.$$
+
+:::proof
+If $p\mid a$ both sides are $0$. Assume $p\nmid a$ and put $t=a^{(p-1)/2}$. By Fermat's little theorem $t^2=a^{p-1}\equiv1$, so $p\mid(t-1)(t+1)$ and $t\equiv1$ or $t\equiv-1$. If $a\equiv b^2$ is a residue, then $t\equiv b^{p-1}\equiv1$ by Fermat again. So all $(p-1)/2$ quadratic residues are roots of the polynomial $x^{(p-1)/2}-1$ over the field $\mathbb{F}_p$. This polynomial has degree $(p-1)/2$, so it has at most $(p-1)/2$ roots, and therefore no other roots. A non-residue $a$ is not a root, so $t\not\equiv1$, which leaves $t\equiv-1$.
+
+:::example Euler's criterion modulo 11
+For $a=3$: $3^5=243=22\cdot11+1$, so $3^5\equiv1$ and $\left(\frac{3}{11}\right)=1$. Indeed $5^2=25\equiv3$.
+For $a=2$: $2^5=32=3\cdot11-1$, so $2^5\equiv-1$ and $\left(\frac{2}{11}\right)=-1$, matching the table.
+
+For large $p$, listing squares takes about $p/2$ multiplications, while [square-and-multiply](#fermat) computes $a^{(p-1)/2}$ with about $2\log_2p$ of them.
+
+### Multiplicativity
+
+:::theorem The symbol is multiplicative
+For every odd prime $p$ and integers $a,b$,
+$$\left(\frac{ab}{p}\right)=\left(\frac ap\right)\left(\frac bp\right).$$
+
+:::proof
+By Euler's criterion, $\left(\frac{ab}{p}\right)\equiv(ab)^{(p-1)/2}=a^{(p-1)/2}\,b^{(p-1)/2}\equiv\left(\frac ap\right)\left(\frac bp\right)\pmod p$. Both sides lie in $\{-1,0,1\}$, and two of these numbers that are congruent modulo $p\ge3$ are equal.
+
+In words: residue times residue is a residue, residue times non-residue is a non-residue, and non-residue times non-residue is a residue.
+
+:::example A product of two non-residues modulo 13
+$2^6=64=5\cdot13-1$, so $\left(\frac{2}{13}\right)=-1$. Next $5^2=25\equiv-1$, so $5^6=(5^2)^3\equiv(-1)^3=-1$ and $\left(\frac{5}{13}\right)=-1$. Multiplicativity gives
+$$\left(\frac{10}{13}\right)=(-1)(-1)=1,$$
+and indeed $10$ appears in the table: $6^2=36=2\cdot13+10$.
+
+So to evaluate $\left(\frac ap\right)$ it is enough to factor $a$ and know the symbol at $-1$ and at each prime factor. The [next lecture](#reciprocity) gives a rule for each prime factor.
+
+### When is $-1$ a square?
+
+Euler's criterion with $a=-1$ gives $\left(\frac{-1}{p}\right)\equiv(-1)^{(p-1)/2}$. Both sides are $\pm1$, so they are equal:
+
+$$\left(\frac{-1}{p}\right)=(-1)^{(p-1)/2}=\begin{cases}1&\text{if }p\equiv1\pmod4,\\-1&\text{if }p\equiv3\pmod4.\end{cases}$$
+
+The table agrees: $-1\equiv4$ is a square modulo $5$ and $-1\equiv12$ is a square modulo $13$, while $-1\equiv6$ modulo $7$ and $-1\equiv10$ modulo $11$ are not.
+
+This decides which primes are sums of two squares. Suppose an odd prime satisfies $p=x^2+y^2$ with integers $x,y$. Then $p\nmid y$, since otherwise $p$ divides $x$ too and $p^2\mid p$. Let $y^{-1}$ be an inverse of $y$ modulo $p$. Multiplying $x^2\equiv-y^2$ by $(y^{-1})^2$ gives $(xy^{-1})^2\equiv-1$. So $-1$ is a square and $p\equiv1\pmod4$. The converse is also true.
+
+:::theorem Fermat's two-squares theorem
+An odd prime $p$ is a sum of two integer squares if and only if $p\equiv1\pmod4$.
+
+The direction "sum of two squares implies $p\equiv1\pmod4$" is the argument above. We state the other direction without proof; see Dummit–Foote, *Abstract Algebra*, Section 8.3, where it is proved with the Gaussian integers. Examples: $5=1^2+2^2$, $13=2^2+3^2$, $17=1^2+4^2$, while $3,7,11,19$ are not sums of two squares.
+
+The same question returns in [counting points](#finitepoints), where $\left(\frac{-1}{p}\right)$ decides how many points the circle $x^2+y^2=1$ has over $\mathbb{F}_p$, and in [rings of integers](#integers), where it decides how $p$ factors in $\mathbb{Z}[i]$.
+
+```python
+def legendre(a, p):
+    # Euler's criterion: returns 1, -1 or 0
+    t = pow(a, (p - 1) // 2, p)
+    return -1 if t == p - 1 else t
+
+p = 13
+print(sorted({x * x % p for x in range(1, p)}))   # [1, 3, 4, 9, 10, 12]
+print([legendre(a, p) for a in range(1, p)])      # [1, -1, 1, 1, -1, -1, -1, -1, 1, 1, -1, 1]
+print([q for q in [5, 7, 11, 13, 17, 19] if legendre(-1, q) == 1])   # [5, 13, 17]
+```
+
+:::check
+What is $\left(\frac{6}{13}\right)$?
+Use $6=2\cdot3$ and the values $\left(\frac{2}{13}\right)=-1$, $\left(\frac{3}{13}\right)=1$.
+By multiplicativity $\left(\frac{6}{13}\right)=(-1)\cdot1=-1$. The table confirms that $6$ is not among $1,3,4,9,10,12$.
+-1
+
+:::exercise
+Use Euler's criterion to decide whether $3$ is a quadratic residue modulo $17$, and confirm by listing the squares modulo $17$.
+Compute $3^8\bmod17$ by repeated squaring.
+$3^2=9$, $3^4=81=4\cdot17+13\equiv-4$, $3^8\equiv16\equiv-1$. So $\left(\frac{3}{17}\right)=-1$ and $3$ is a non-residue. The squares of $1,\dots,8$ modulo $17$ are $1,4,9,16,8,2,15,13$, and $3$ is not among them.
+
+:::exercise
+List the primes $p<30$ with $\left(\frac{-1}{p}\right)=1$ and write each as a sum of two squares.
+These are the primes $p\equiv1\pmod4$.
+The primes below $30$ that are $1$ modulo $4$ are $5,13,17,29$. Then $5=1^2+2^2$, $13=2^2+3^2$, $17=1^2+4^2$ and $29=2^2+5^2$.
+
+### Summary
+
+- Modulo an odd prime $p$, exactly $(p-1)/2$ nonzero residues are squares, because $x\mapsto x^2$ is two-to-one.
+- The Legendre symbol $\left(\frac ap\right)$ is $1$, $-1$ or $0$ according as $a$ is a residue, a non-residue or divisible by $p$.
+- Euler's criterion: $a^{(p-1)/2}\equiv\left(\frac ap\right)\pmod p$; the proof uses Fermat's theorem and the root bound for polynomials.
+- The symbol is multiplicative, and $\left(\frac{-1}{p}\right)=1$ exactly when $p\equiv1\pmod4$, the primes that are sums of two squares.
+
+The next lecture uses multiplicativity and $\left(\frac{-1}{p}\right)$ to evaluate $\left(\frac ap\right)$ quickly through quadratic reciprocity.
+
+## Quadratic reciprocity | reciprocity | Luật thuận nghịch bậc hai | Established
+
+The [previous lecture](#quadres) defined the Legendre symbol $\left(\frac ap\right)$, proved Euler's criterion and showed that the symbol is multiplicative. This lecture states the law of quadratic reciprocity, which relates $\left(\frac pq\right)$ to $\left(\frac qp\right)$ for two odd primes, together with its two supplements for $-1$ and $2$. With these three rules any Legendre symbol can be computed by repeated reduction, much like [Euclid's algorithm](#euclid).
+
+### The statement
+
+:::theorem Quadratic reciprocity
+Let $p$ and $q$ be distinct odd primes. Then
+$$\left(\frac pq\right)\left(\frac qp\right)=(-1)^{\frac{p-1}{2}\cdot\frac{q-1}{2}}.$$
+**First supplement:** $\left(\frac{-1}{p}\right)=(-1)^{(p-1)/2}$.
+**Second supplement:** $\left(\frac{2}{p}\right)=(-1)^{(p^2-1)/8}$.
+
+The exponent $\frac{p-1}{2}\cdot\frac{q-1}{2}$ is odd exactly when both $\frac{p-1}{2}$ and $\frac{q-1}{2}$ are odd, that is, when $p\equiv q\equiv3\pmod4$. So the main law says:
+
+$$\left(\frac pq\right)=\begin{cases}-\left(\frac qp\right)&\text{if }p\equiv q\equiv3\pmod4,\\\phantom{-}\left(\frac qp\right)&\text{otherwise.}\end{cases}$$
+
+The first supplement was proved in the previous lecture. For the second, $(p^2-1)/8$ is even when $p\equiv\pm1\pmod8$ and odd when $p\equiv\pm3\pmod8$. For example $p=7$: $(49-1)/8=6$, so $\left(\frac27\right)=1$, and indeed $3^2=9\equiv2\pmod7$. For $p=5$: $(25-1)/8=3$, so $\left(\frac25\right)=-1$.
+
+| $p\bmod 8$ | $1$ | $3$ | $5$ | $7$ |
+|---|---|---|---|---|
+| $\left(\frac{-1}{p}\right)$ | $1$ | $-1$ | $1$ | $-1$ |
+| $\left(\frac{2}{p}\right)$ | $1$ | $-1$ | $-1$ | $1$ |
+
+### Computing with reciprocity
+
+The method: reduce the top number modulo the bottom prime, factor it, split the symbol by multiplicativity, apply the supplements to $-1$ and $2$, and flip each odd prime with reciprocity. Each flip makes the numbers smaller.
+
+:::example The symbol (3/7)
+Both $3$ and $7$ are $3$ modulo $4$, so the sign flips:
+$$\left(\frac37\right)=-\left(\frac73\right)=-\left(\frac13\right)=-1,$$
+using $7\equiv1\pmod3$. Check by Euler's criterion: $3^3=27=4\cdot7-1\equiv-1\pmod7$. Check by squaring: the squares modulo $7$ are $1,2,4$, and $3$ is not one of them.
+
+:::example The symbol (5/11)
+Here $5\equiv1\pmod4$, so there is no sign change:
+$$\left(\frac5{11}\right)=\left(\frac{11}5\right)=\left(\frac15\right)=1,$$
+using $11\equiv1\pmod5$. Check by Euler's criterion: $5^2=25\equiv3$, $5^4\equiv9$, $5^5\equiv45=4\cdot11+1\equiv1\pmod{11}$. Check by squaring: $4^2=16\equiv5\pmod{11}$.
+
+:::example The symbol (30/67)
+The modulus $67$ is prime. Factor $30=2\cdot3\cdot5$ and use multiplicativity:
+$$\left(\frac{30}{67}\right)=\left(\frac{2}{67}\right)\left(\frac{3}{67}\right)\left(\frac{5}{67}\right).$$
+Since $67=8\cdot8+3$, the second supplement gives $\left(\frac{2}{67}\right)=-1$.
+Both $3$ and $67$ are $3$ modulo $4$, so $\left(\frac{3}{67}\right)=-\left(\frac{67}{3}\right)=-\left(\frac13\right)=-1$, using $67=22\cdot3+1$.
+Since $5\equiv1\pmod4$, $\left(\frac{5}{67}\right)=\left(\frac{67}{5}\right)=\left(\frac25\right)=-1$, using $67=13\cdot5+2$.
+The product is $(-1)(-1)(-1)=-1$, so $30$ is not a square modulo $67$.
+
+The last answer can be checked with Euler's criterion. We need $30^{33}\bmod 67$, and $33=32+1$. Square repeatedly, reducing each time:
+
+$$30^2=900=13\cdot67+29,\quad 29^2=841=12\cdot67+37,\quad 37^2=1369=20\cdot67+29.$$
+
+So $30^2\equiv29$, $30^4\equiv37$, $30^8\equiv29$, $30^{16}\equiv37$ and $30^{32}\equiv29$. Then
+
+$$30^{33}\equiv29\cdot30=870=13\cdot67-1\equiv-1\pmod{67},$$
+
+in agreement with the reciprocity computation.
+
+### Why it is true: Gauss's lemma
+
+We state the main law without proof. Ireland–Rosen, *A Classical Introduction to Modern Number Theory*, Chapter 5, gives a complete proof. One classical route goes through the following lemma, which we also state without proof.
+
+:::theorem Gauss's lemma
+Let $p$ be an odd prime and $p\nmid a$. Reduce each of $a,2a,3a,\dots,\frac{p-1}{2}a$ to its residue in $\{1,\dots,p-1\}$, and let $\mu$ be the number of these residues that are greater than $p/2$. Then $\left(\frac ap\right)=(-1)^\mu$.
+
+:::example Gauss's lemma for a = 2, p = 7
+The multiples are $2,4,6$. Two of them, $4$ and $6$, exceed $7/2$. So $\mu=2$ and $\left(\frac27\right)=(-1)^2=1$, as found above.
+
+:::note Notation
+$\lfloor x\rfloor$, the **floor** of $x$, is the largest integer that is at most $x$. So $\lfloor7/4\rfloor=1$ and $\lfloor3\rfloor=3$.
+
+Gauss's lemma proves the second supplement. For $a=2$ the multiples $2,4,\dots,p-1$ are already reduced. They number $\frac{p-1}{2}$, and those at most $p/2$ number $\lfloor p/4\rfloor$. So $\mu=\frac{p-1}{2}-\lfloor p/4\rfloor$. Writing $p=8k+r$:
+
+| $p$ | $\frac{p-1}{2}$ | $\lfloor p/4\rfloor$ | $\mu$ | $\left(\frac2p\right)$ |
+|---|---|---|---|---|
+| $8k+1$ | $4k$ | $2k$ | $2k$ | $1$ |
+| $8k+3$ | $4k+1$ | $2k$ | $2k+1$ | $-1$ |
+| $8k+5$ | $4k+2$ | $2k+1$ | $2k+1$ | $-1$ |
+| $8k+7$ | $4k+3$ | $2k+1$ | $2k+2$ | $1$ |
+
+This is the second row of the table in the first section. The main law follows from Gauss's lemma by a lattice-point count; see the reference above.
+
+### The Jacobi symbol
+
+Reciprocity as stated needs the bottom number to be prime, so each step requires factoring. The Jacobi symbol removes this requirement.
+
+:::definition Jacobi symbol
+Let $n$ be an odd positive integer with prime factorization $n=p_1p_2\cdots p_k$ (primes repeated as needed). For an integer $a$, the **Jacobi symbol** is
+$$\left(\frac an\right)=\left(\frac a{p_1}\right)\left(\frac a{p_2}\right)\cdots\left(\frac a{p_k}\right).$$
+
+The Jacobi symbol is multiplicative in $a$ and obeys the same reciprocity law and supplements for odd positive $m,n$ that are coprime (Ireland–Rosen, Chapter 5). So it can be computed by reduction and flipping without factoring the bottom number.
+
+:::warning A Jacobi symbol 1 does not mean a square
+If $\left(\frac an\right)=-1$, then $a$ is not a square modulo $n$, because it is not a square modulo some $p_i$. The converse fails. For $n=15$: $\left(\frac2{15}\right)=\left(\frac23\right)\left(\frac25\right)=(-1)(-1)=1$, but the squares modulo $15$ are $0,1,4,6,9,10$, and $2$ is not among them.
+
+### Application: which square roots exist
+
+Reciprocity decides whether $x^2\equiv a\pmod p$ is solvable without searching for $x$. For example $x^2\equiv30\pmod{67}$ has no solution by the computation above. In the other direction, $x^2\equiv10\pmod{89}$ is solvable: $89=11\cdot8+1$ gives $\left(\frac2{89}\right)=1$, and $\left(\frac5{89}\right)=\left(\frac{89}5\right)=\left(\frac45\right)=1$. A search finds $30^2=900=10\cdot89+10$.
+
+This is the local information used in [the local–global lecture](#localglobal). Let $p$ be an odd prime and consider the quadratic form $x^2+y^2-pz^2$, which is the homogenized [conic](#conics) $x^2+y^2=p$.
+
+- If $\left(\frac{-1}{p}\right)=-1$, the argument used there for $p=3$ applies word for word: a primitive zero in $\mathbb{Z}_p$ forces $x\equiv y\equiv0$, then $p\mid z$, a contradiction. So there is no zero in $\mathbb{Q}_p$ and no rational point. This covers $p=3,7,11,19$.
+- If $\left(\frac{-1}{p}\right)=1$, take $c$ with $c^2\equiv-1\pmod p$. [Hensel's lemma](#hensel) applied to $x^2+1$ at $c$ (the derivative $2c$ is not divisible by $p$) gives $x\in\mathbb{Z}_p$ with $x^2+1=0$, so $(x,1,0)$ is a zero in $\mathbb{Q}_p$. In fact this conic has a rational point, since $p$ is a sum of two squares by [Fermat's theorem](#quadres): $(1,2)$ for $p=5$ and $(2,3)$ for $p=13$.
+
+So the local condition at $p$ for this family is exactly the value of one Legendre symbol, and reciprocity computes it.
+
+```python
+def legendre(a, p):
+    # Euler's criterion
+    t = pow(a, (p - 1) // 2, p)
+    return -1 if t == p - 1 else t
+
+odd_primes = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31]
+ok = all(legendre(p, q) * legendre(q, p) == (-1) ** ((p - 1) // 2 * ((q - 1) // 2))
+         for p in odd_primes for q in odd_primes if p != q)
+print(ok)                                     # True
+print(legendre(30, 67), pow(30, 33, 67))      # -1 66
+```
+
+:::check
+What is $\left(\frac{7}{19}\right)$?
+Both primes are $3$ modulo $4$; flip, reduce $19$ modulo $7$, then flip again.
+$\left(\frac7{19}\right)=-\left(\frac{19}7\right)=-\left(\frac57\right)=-\left(\frac75\right)=-\left(\frac25\right)=-(-1)=1$. Indeed $8^2=64=3\cdot19+7$.
+1
+
+:::exercise
+Show that for a prime $p>3$, $\left(\frac{-3}{p}\right)=1$ exactly when $p\equiv1\pmod3$.
+Write $\left(\frac{-3}p\right)=\left(\frac{-1}p\right)\left(\frac3p\right)$ and apply reciprocity to $\left(\frac3p\right)$.
+Since $\frac{3-1}{2}=1$, reciprocity gives $\left(\frac3p\right)=(-1)^{(p-1)/2}\left(\frac p3\right)$. The first supplement gives $\left(\frac{-1}p\right)=(-1)^{(p-1)/2}$. Multiplying, $\left(\frac{-3}p\right)=(-1)^{p-1}\left(\frac p3\right)=\left(\frac p3\right)$, which is $1$ if $p\equiv1\pmod3$ and $\left(\frac23\right)=-1$ if $p\equiv2\pmod3$. Example: $p=7$, $2^2=4\equiv-3\pmod7$.
+
+:::exercise
+Decide whether $x^2\equiv21\pmod{53}$ has a solution, and confirm by finding one or by Euler's criterion.
+$53$ is prime and $53\equiv1\pmod4$, so no sign changes occur.
+$\left(\frac{21}{53}\right)=\left(\frac3{53}\right)\left(\frac7{53}\right)=\left(\frac{53}3\right)\left(\frac{53}7\right)=\left(\frac23\right)\left(\frac47\right)=(-1)(1)=-1$, using $53=17\cdot3+2$ and $53=7\cdot7+4$. So there is no solution. Euler's criterion agrees: $21^{26}\equiv-1\pmod{53}$.
+
+### Summary
+
+- Reciprocity: for distinct odd primes, $\left(\frac pq\right)=\left(\frac qp\right)$ unless $p\equiv q\equiv3\pmod4$, when $\left(\frac pq\right)=-\left(\frac qp\right)$.
+- Supplements: $\left(\frac{-1}p\right)=(-1)^{(p-1)/2}$ and $\left(\frac2p\right)=1$ exactly when $p\equiv\pm1\pmod8$.
+- Factoring, reducing and flipping computes any Legendre symbol, such as $\left(\frac{30}{67}\right)=-1$; Euler's criterion confirms it.
+- Gauss's lemma proves the second supplement; the Jacobi symbol extends the rules to odd composite bottoms but $1$ no longer guarantees a square.
+- The solvability of $x^2+y^2=pz^2$ in $\mathbb{Q}_p$ is decided by $\left(\frac{-1}{p}\right)$.
+
+The next stage fixes one prime and measures the size of a number by how often that prime divides it. It starts with [valuations](#valuation).

@@ -1,4 +1,4 @@
-# 13. The asymptotic spectrum | From semiring operations to Strassen duality
+# 12. The asymptotic spectrum | From semiring operations to Strassen duality
 
 ## Tensors as a semiring | semiring | Nửa vành tensor | Established
 

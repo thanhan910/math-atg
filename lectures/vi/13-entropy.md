@@ -1,4 +1,4 @@
-# 14. Entropy và phiếm hàm lượng tử | So sánh xác suất, ma trận rút gọn và giá trị phổ
+# 13. Entropy và phiếm hàm lượng tử | So sánh xác suất, ma trận rút gọn và giá trị phổ
 
 ## Entropy và kích thước của một lựa chọn | entropy | Entropy and the size of a choice | Established
 

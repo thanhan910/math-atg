@@ -18,30 +18,32 @@ For live editing run `npm start` and open http://127.0.0.1:4173. The server rere
 
 Without `node_modules`, the build falls back to a portable renderer (native MathML and simple SVG flowcharts) that handles most of the course.
 
-## The 18 stages and 110 lectures
+## The 18 stages and 115 lectures
 
 | Stage | Topic | What it builds |
 | --- | --- | --- |
-| 1 | Linear algebra | Vectors, independence, rank and dimension |
+| 1 | Linear algebra | Vectors, independence, rank, dimension and determinants |
 | 2 | Matrix decomposition | How complicated matrices arise from simple rank-one pieces |
 | 3 | Tensors | Arrays with three or more indices and the tensor product |
-| 4 | Tensor rank | Measuring tensor complexity: rank, border rank, restrictions and subrank |
+| 4 | Tensor rank | Growth rates, rank, border rank, restrictions and subrank |
 | 5 | Tensor networks | Connecting tensors by shared indices and bounding cut ranks |
-| 6 | Abstract algebra | Groups, rings, ideals, fields, polynomials, extensions and modules |
-| 7 | Number theory | Divisibility, primes, modular arithmetic and quadratic reciprocity |
+| 6 | Number theory | Divisibility, primes and modular arithmetic |
+| 7 | Abstract algebra | Groups, rings, fields, polynomials, modules and quadratic reciprocity |
 | 8 | p-adic numbers | Measuring size by divisibility: valuations, Z_p and Q_p |
-| 9 | Arithmetic geometry | Projective space, varieties, points over finite fields, elliptic curves and number fields |
-| 10 | Arithmetic tensor geometry | Two errors, fixed-cut rank, mean width, spectral points and triangle constructions |
-| 11 | Research | Testing claims, open questions and reading the manuscript |
-| 12 | Convex geometry | Projections, cut integrals, exact cost on a line and shared wire layouts |
-| 13 | Asymptotic spectrum | Semirings, Strassen duality and exact interpolation of W powers |
-| 14 | Entropy and quantum functionals | Reduced matrices, single-site weights, slice rank and subrank bounds |
-| 15 | Adeles and comparison | Weak approximation, tensor heights, rank loss at primes and local comparison gaps |
-| 16 | Algebraic independence | Polynomial relations, transcendence bases and the Jacobian test |
-| 17 | Periods and Hodge structures | Integrating along cycles, filtrations and rational tensors of type (1,1) |
-| 18 | Reading applications | Matrix multiplication, Schanuel, abc and the rank part of BSD |
+| 9 | Arithmetic geometry | Number fields, places and heights, then conics, varieties and elliptic curves |
+| 10 | Arithmetic tensor geometry | Two errors, fixed-cut rank, triangle constructions, spectral points, distances and an outline of the main proof |
+| 11 | Convex geometry | Projections, cut integrals, exact cost on a line and shared wire layouts |
+| 12 | Asymptotic spectrum | Semirings, Strassen duality and exact interpolation of W powers |
+| 13 | Entropy and quantum functionals | Reduced matrices, single-site weights, slice rank and subrank bounds |
+| 14 | Adeles and comparison | Weak approximation, tensor heights, rank loss at primes and local comparison gaps |
+| 15 | Algebraic independence | Polynomial relations, transcendence bases and the Jacobian test |
+| 16 | Periods and Hodge structures | Integrating along cycles, filtrations and rational tensors of type (1,1) |
+| 17 | Reading applications | Matrix multiplication, Schanuel, abc and the rank part of BSD |
+| 18 | Research | Open questions and reading the manuscript |
 
-The first 11 stages form the core. Follow stages 12–14 for geometry and complexity or 15–17 for arithmetic and periods. Stage 18 separates worked deductions from the claims in four manuscripts. Each lecture includes a check and a worked exercise.
+The first 10 stages form the core. Follow stages 11–13 for geometry and complexity or 14–16 for arithmetic and periods. Stage 17 separates worked deductions from the claims in four manuscripts, and stage 18 plans a reading of the preprint. Each lecture includes a check and a worked exercise.
+
+A **short route** of 50 lectures leads to the statement of the main theorem and the outline of its proof. Its lectures carry a dot in the sidebar and a badge above the title, and the course map shows the next one to read. The list is `shortRoute` in `src/reader.js`. Keep it in course order.
 
 Open **Course map** in the sidebar for a diagram of how the stages and topics depend on each other, and the same table with your progress. The arrows live in `topicMap` in `src/reader.js`.
 
@@ -63,7 +65,7 @@ Start at [the ATG overview](https://thanhan910.github.io/math-atg/#atgintro) and
 
 - For the proof, follow the three matrix steps through [block selection](https://thanhan910.github.io/math-atg/#onecut).
 - For the construction, start with [subrank](https://thanhan910.github.io/math-atg/#subrank), then try [projecting a triangle](https://thanhan910.github.io/math-atg/#geometry) and [testing three local maps](https://thanhan910.github.io/math-atg/#triangle-rate).
-- For the manuscript, the [spectral points lecture](https://thanhan910.github.io/math-atg/#spectral) explains the sum rule and derives the asymptotic bound assuming Theorem 1.1. The general stability inequality remains unverified here.
+- For the manuscript, the [spectral points lecture](https://thanhan910.github.io/math-atg/#spectral) explains the sum rule and derives the asymptotic bound assuming Theorem 1.1. The [proof outline](https://thanhan910.github.io/math-atg/#proof-outline) describes how the preprint argues for that theorem. The general stability inequality remains unverified here.
 
 ## How to study
 

@@ -1,4 +1,4 @@
-# 9. Hình học số học | Không gian xạ ảnh, đa tạp, điểm trên trường hữu hạn, đường cong elliptic và trường số
+# 9. Hình học số học | Trường số, chỗ và độ cao, rồi đường conic, đa tạp và đường cong elliptic
 
 ## Phương trình đa thức trên các hệ số khác nhau | equations | Polynomial equations over different number systems | Established
 
@@ -102,11 +102,373 @@ Không có nghiệm thực; trên $\mathbb{C}$ các nghiệm là $\pm i$. Modulo
 - $x^2=2$ không có nghiệm hữu tỉ (tính chẵn lẻ của định giá), có hai nghiệm thực, hai nghiệm modulo 7 nâng lên được $\mathbb{Z}_7$, và không có nghiệm modulo 3.
 - $x^2+y^2=3$ không có điểm hữu tỉ, được chứng minh bằng cách khử mẫu và rút gọn modulo 3 hoặc 4.
 
-Bài giảng tiếp theo dùng ký hiệu $X(\mathbb{Q})$ để mô tả mọi điểm hữu tỉ của một đường tròn.
+Các bài giảng tiếp theo mở rộng $\mathbb{Q}$ thành các trường số, rồi nghiên cứu các chỗ và độ cao của chúng. Sau đó [bài giảng về đường conic](#conics) dùng ký hiệu $X(\mathbb{Q})$ để mô tả mọi điểm hữu tỉ của một đường tròn.
+
+## Vết và trường số | trace | A bridge to number fields | Foundations & motivation
+
+Vì sao một kết quả về các nhãn dùng chung lại có thể nói điều gì đó về các con số? Số học có thể cung cấp một tổng có tính chia hết mạnh, trong khi hình học giới hạn mức độ đơn giản mà các số hạng khác của tổng đó có thể được mô tả.
+
+### Hai cách nhìn một con số
+
+Một **trường số** (number field) là một mở rộng trường của các số hữu tỉ có số chiều hữu hạn khi xem như một không gian vectơ hữu tỉ. Chẳng hạn $\mathbb{Q}(\sqrt2)$ gồm các số $a+b\sqrt2$ với $a,b$ hữu tỉ. Phép nhân giữ nguyên dạng này vì $(\sqrt2)^2=2$. Để chia cho một phần tử khác không, nhân tử và mẫu với liên hợp $a-b\sqrt2$ của nó.
+
+Một phép nhúng (embedding) vào các [số phức](#complex) bảo toàn phép cộng, phép nhân và phần tử đơn vị. Nó cố định các số hữu tỉ và phải gửi $\sqrt2$ tới một nghiệm của $x^2=2$. Hai lựa chọn cho hai cách nhìn cùng một phần tử của trường. Cộng hai giá trị đó lại cho **vết** (field trace) của nó trong ví dụ này.
+
+$$(a+b\sqrt2)+(a-b\sqrt2)=2a.$$
+
+Với $a,b$ nguyên, vết này chẵn. Nó không nhất thiết chia hết cho bốn. Chẳng hạn $1+\sqrt2$ có vết bằng hai.
+
+### Áp dụng phép tính theo từng phần tử
+
+Giả sử hai mảng đã nhúng có tổng là một mảng chia hết $G$. Tổng của chúng có thể được viết $Y+A+E$ nếu một đóng góp gần $Y$ và các đóng góp còn lại có một xấp xỉ đơn giản $A$, với sai số tổng hợp $E$. Sắp xếp lại ta được
+
+$$Y=(-A)+G+(-E).$$
+
+Điều này có dạng của mô hình được nghiên cứu ở chặng 10, với $Z=-A$ và $L=-E$. Bài [từ cận dưới đến lý thuyết số](#trace-bound) phân tích kỹ điều đó. Để dùng định lý, vẫn phải kiểm tra các yêu cầu về độ chính xác, mẫu số, sai số, độ phức tạp dây nối và số số hạng cho một dãy. Một phép sắp xếp lại hình thức không chứng minh được ước lượng nào trong số đó.
+
+### Nơi nghiên cứu bắt đầu
+
+Bản thảo (preprint) mô tả các ứng dụng vào xấp xỉ đồng thời tại các chỗ khác nhau. Ở đây một chỗ chỉ một cách đo độ lớn, chẳng hạn một phép nhúng thông thường hoặc một giá trị tuyệt đối theo một số nguyên tố. Phép tính vết bậc hai minh họa một cơ chế. Nó không xác lập một kết quả siêu việt mới. Xem [bản thảo](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf) để biết các giả thiết định lượng.
+
+:::check
+Vết của $7-3\sqrt2$ trong trường này là bao nhiêu?
+Cộng với phiên bản có dấu ngược lại ở phần vô tỉ.
+Các phần vô tỉ triệt tiêu và vết bằng mười bốn.
+14
+
+:::exercise
+Giải thích vì sao $1/2+\sqrt2$ làm cho khẳng định “mọi vết trong trường này đều chẵn” sai.
+Thử cùng phép tính với một hệ số hữu tỉ.
+Vết của nó bằng một. Lập luận về tính chẵn trước đó đòi hỏi hệ số hữu tỉ $a$ phải nguyên. Đây là một ví dụ thu nhỏ cho thấy vì sao các mẫu số đáng được chú ý.
+
+## Vành số nguyên và cách các số nguyên tố phân tích | integers | Rings of integers and how primes factor | Established
+
+Một [trường số](#extensions) $K$ là một mở rộng hữu hạn của $\mathbb{Q}$. Bên trong nó có một vành đóng vai trò của $\mathbb{Z}$ bên trong $\mathbb{Q}$: vành số nguyên $\mathcal{O}_K$. Bài giảng này định nghĩa vành đó, chỉ ra rằng sự phân tích duy nhất thành các phần tử bất khả quy có thể không còn đúng ở đó, và giải thích cách các iđêan khôi phục nó. Mục cuối mô tả cách một số nguyên tố thông thường $p$ phân tích trong một trường bậc hai, dùng ký hiệu Legendre trong [quadres](#quadres).
+
+### Số nguyên đại số
+
+:::definition Số nguyên đại số; vành số nguyên
+Một số phức $\alpha$ là một **số nguyên đại số** (algebraic integer) nếu nó là nghiệm của một đa thức **monic** với hệ số nguyên, tức là $\alpha^n+c_{n-1}\alpha^{n-1}+\dots+c_0=0$ với mọi $c_i\in\mathbb{Z}$. Với một trường số $K$, **vành số nguyên** (ring of integers) $\mathcal{O}_K$ là tập các số nguyên đại số nằm trong $K$.
+
+Ví dụ:
+- $\sqrt2$ là nghiệm của $x^2-2$, và $i$ là nghiệm của $x^2+1$.
+- $(1+\sqrt5)/2$ là nghiệm của $x^2-x-1$: bình phương của nó là $(6+2\sqrt5)/4=(3+\sqrt5)/2$, và $(3+\sqrt5)/2-(1+\sqrt5)/2-1=0$.
+- $1/2$ không phải là số nguyên đại số. Nếu $r=u/v$ ở dạng tối giản là nghiệm của một đa thức nguyên monic, thì tiêu chuẩn nghiệm hữu tỉ ([polynomials](#polynomials)) cho biết $v$ chia hết hệ số cao nhất 1. Vậy các số nguyên đại số hữu tỉ chính là các số nguyên: $\mathcal{O}_{\mathbb{Q}}=\mathbb{Z}$.
+
+Ta thừa nhận không chứng minh rằng $\mathcal{O}_K$ là một vành (tổng và tích của các số nguyên đại số là số nguyên đại số) và mô tả nó cho các trường bậc hai (Marcus, *Number Fields*, Chương 2). Cho $d\neq0,1$ là một số nguyên không có ước chính phương và $K=\mathbb{Q}(\sqrt d)$. Khi đó
+
+$$\mathcal{O}_K=\begin{cases}\mathbb{Z}[\sqrt d]=\{a+b\sqrt d: a,b\in\mathbb{Z}\} & \text{if } d\equiv2,3\pmod4,\\ \mathbb{Z}\left[\tfrac{1+\sqrt d}{2}\right] & \text{if } d\equiv1\pmod4.\end{cases}$$
+
+Vậy $\mathcal{O}_{\mathbb{Q}(i)}=\mathbb{Z}[i]$ (ở đây $d=-1\equiv3$), $\mathcal{O}_{\mathbb{Q}(\sqrt2)}=\mathbb{Z}[\sqrt2]$ và $\mathcal{O}_{\mathbb{Q}(\sqrt{-5})}=\mathbb{Z}[\sqrt{-5}]$ (ở đây $-5\equiv3\pmod4$).
+
+### Chuẩn
+
+:::definition Chuẩn trong một vành bậc hai
+Với $\alpha=a+b\sqrt d$, $a,b\in\mathbb{Z}$, đặt $\bar\alpha=a-b\sqrt d$ và
+$$N(\alpha)=\alpha\bar\alpha=a^2-db^2.$$
+Đây là định thức của phép nhân với $\alpha$ trong cơ sở $1,\sqrt d$ ([extensions](#extensions)).
+
+Chuẩn là một số nguyên và có tính nhân: $N(\alpha\beta)=N(\alpha)N(\beta)$, vì phép liên hợp bảo toàn tích. Một phần tử $u$ là một **phần tử khả nghịch** (unit; có nghịch đảo trong vành) khi và chỉ khi $N(u)=\pm1$: nếu $uv=1$ thì $N(u)N(v)=1$, và nếu $N(u)=\pm1$ thì $\pm\bar u$ là nghịch đảo. Một phần tử khác không, không khả nghịch $\alpha$ là **bất khả quy** (irreducible) nếu mọi phân tích $\alpha=\beta\gamma$ đều có $\beta$ hoặc $\gamma$ khả nghịch.
+
+Chuẩn biến các câu hỏi về phân tích trong vành thành các câu hỏi về phân tích số nguyên. Nếu $\alpha=\beta\gamma$ với không thừa số nào khả nghịch, thì $N(\alpha)=N(\beta)N(\gamma)$ với $|N(\beta)|,|N(\gamma)|>1$.
+
+| vành | chuẩn của $a+b\sqrt d$ | phần tử khả nghịch |
+|---|---|---|
+| $\mathbb{Z}[i]$ | $a^2+b^2$ | $\pm1,\pm i$ |
+| $\mathbb{Z}[\sqrt{-5}]$ | $a^2+5b^2$ | $\pm1$ |
+| $\mathbb{Z}[\sqrt2]$ | $a^2-2b^2$ | vô hạn, ví dụ $1+\sqrt2$ |
+
+### Phân tích duy nhất không còn đúng trong $\mathbb{Z}[\sqrt{-5}]$
+
+Trong $\mathbb{Z}[\sqrt{-5}]$ số 6 có hai cách phân tích:
+
+$$6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5}).$$
+
+Kiểm tra cách thứ hai: $(1+\sqrt{-5})(1-\sqrt{-5})=1-(-5)=6$. Các chuẩn là
+
+$$N(2)=4,\qquad N(3)=9,\qquad N(1+\sqrt{-5})=N(1-\sqrt{-5})=1+5=6.$$
+
+Các giá trị của $a^2+5b^2$ là $0,1,4,5,6,9,\dots$: với $b=0$ ta được các số chính phương, và với $|b|\ge1$ ta được ít nhất 5. Đặc biệt, **không có phần tử nào có chuẩn 2 hoặc 3**.
+
+- $2$ bất khả quy: một phân tích thành các phần tử không khả nghịch sẽ cần hai thừa số có chuẩn 2.
+- $3$ bất khả quy: nó sẽ cần hai thừa số có chuẩn 3.
+- $1\pm\sqrt{-5}$ bất khả quy: nó sẽ cần các thừa số có chuẩn 2 và 3.
+
+Các phần tử khả nghịch duy nhất là $\pm1$, vì $a^2+5b^2=1$ buộc $b=0$, $a=\pm1$. Vậy cả $2$ lẫn $3$ đều không phải là bội khả nghịch của $1+\sqrt{-5}$ hay $1-\sqrt{-5}$: các bội khả nghịch có chuẩn bằng nhau, mà các chuẩn 4 và 9 khác 6. Hai cách phân tích của 6 thực sự khác nhau.
+
+:::theorem Các iđêan phân tích duy nhất
+Trong vành số nguyên $\mathcal{O}_K$ của một trường số bất kỳ, mọi iđêan khác không và khác $\mathcal{O}_K$ là tích của các iđêan nguyên tố, duy nhất sai khác thứ tự. Các vành có tính chất này (và một vài tính chất tương đương) được gọi là **miền Dedekind** (Dedekind domain). Ta thừa nhận định lý này không chứng minh (Marcus, *Number Fields*, Chương 3; Neukirch, *Algebraic Number Theory*, Chương I).
+
+:::note Ký hiệu
+- $\mathfrak p$ và $\mathfrak q$ là các chữ p và q viết theo kiểu Fraktur. Chúng là tên của các iđêan.
+- $(a,b)$ ở đây là iđêan sinh bởi $a$ và $b$, tức tập mọi $ra+sb$ với $r,s$ thuộc vành. Nó không phải là một điểm.
+- Tích $\mathfrak p\mathfrak q$ là iđêan sinh bởi mọi tích $xy$ với $x\in\mathfrak p$ và $y\in\mathfrak q$.
+
+Trong $\mathbb{Z}[\sqrt{-5}]$ đặt $\mathfrak p=(2,1+\sqrt{-5})$, $\mathfrak q=(3,1+\sqrt{-5})$ và $\mathfrak q'=(3,1-\sqrt{-5})$. Khi đó $(2)=\mathfrak p^2$, $(3)=\mathfrak q\mathfrak q'$, $(1+\sqrt{-5})=\mathfrak p\mathfrak q$ và $(1-\sqrt{-5})=\mathfrak p\mathfrak q'$, nên cả hai cách phân tích của 6 đều được làm mịn thành $(6)=\mathfrak p^2\mathfrak q\mathfrak q'$. Ta kiểm tra đẳng thức đầu tiên. Iđêan $\mathfrak p^2$ được sinh bởi các tích $4$, $2+2\sqrt{-5}$ và $(1+\sqrt{-5})^2=-4+2\sqrt{-5}$. Cả ba đều là bội của 2, nên $\mathfrak p^2\subseteq(2)$. Ngược lại $(2+2\sqrt{-5})-(-4+2\sqrt{-5})=6$ nằm trong $\mathfrak p^2$, và do đó $6-4=2$ cũng vậy. Vậy $\mathfrak p^2=(2)$.
+
+### Các số nguyên tố phân tích thế nào trong $\mathbb{Z}[i]$
+
+Vành $\mathbb{Z}[i]$ các số nguyên Gauss có phân tích duy nhất thành các phần tử bất khả quy sai khác phần tử khả nghịch; ta thừa nhận điều này không chứng minh (Ireland–Rosen, Chương 1). Một số nguyên tố hữu tỉ $p$ hoặc vẫn bất khả quy trong $\mathbb{Z}[i]$, hoặc $p=\pi\bar\pi$ với $N(\pi)=p$. Trường hợp thứ hai xảy ra khi và chỉ khi $p=a^2+b^2$ với $a,b$ nguyên.
+
+:::example Ba kiểu hành xử
+- **Tách:** $5=(2+i)(2-i)$, vì $4+1=5$. Cả hai thừa số có chuẩn 5, một số nguyên tố, nên chúng bất khả quy. Chúng không phải là bội khả nghịch của nhau: $i(2-i)=1+2i$, $-(2-i)=-2+i$ và $-i(2-i)=-1-2i$ đều khác $2+i$. Tương tự $13=(3+2i)(3-2i)$, vì $9+4=13$.
+- **Trơ:** $3$ vẫn bất khả quy. Một phân tích thành các phần tử không khả nghịch sẽ cần một phần tử có chuẩn 3, tức là $a^2+b^2=3$. Các số chính phương là $0,1,4,\dots$, và không có hai số nào trong đó cộng lại bằng 3.
+- **Rẽ nhánh:** $2=-i(1+i)^2$, vì $(1+i)^2=2i$ và $-i\cdot2i=2$. Số nguyên tố 2 trở thành một phần tử khả nghịch nhân với bình phương của phần tử bất khả quy $1+i$ (chuẩn 2).
+
+Modulo $2+i$ ta có $i\equiv-2\equiv3$, và $3^2=9\equiv-1\pmod5$. Vậy việc 5 tách tương ứng với một căn bậc hai của $-1$ modulo 5. Đây là quy tắc tổng quát: một số nguyên tố lẻ $p$ tách trong $\mathbb{Z}[i]$ khi và chỉ khi $x^2\equiv-1\pmod p$ có nghiệm, tức là khi $\left(\frac{-1}{p}\right)=1$, mà theo [quadres](#quadres) nghĩa là $p\equiv1\pmod4$.
+
+| $p$ | $p\bmod4$ | $\left(\frac{-1}{p}\right)$ | trong $\mathbb{Z}[i]$ |
+|---|---|---|---|
+| 2 | — | — | rẽ nhánh: $-i(1+i)^2$ |
+| 3 | 3 | $-1$ | trơ |
+| 5 | 1 | $1$ | tách: $(2+i)(2-i)$ |
+| 7 | 3 | $-1$ | trơ |
+| 13 | 1 | $1$ | tách: $(3+2i)(3-2i)$ |
+
+:::theorem Số nguyên tố trong trường bậc hai
+Cho $d\neq0,1$ không có ước chính phương, $K=\mathbb{Q}(\sqrt d)$, và $p$ là một số nguyên tố lẻ. Nếu $p\nmid d$ thì iđêan $p\mathcal{O}_K$ là tích của hai iđêan nguyên tố phân biệt khi $\left(\frac dp\right)=1$ (**tách**), và bản thân nó là nguyên tố khi $\left(\frac dp\right)=-1$ (**trơ**). Nếu $p\mid d$ thì $p\mathcal{O}_K=\mathfrak p^2$ với một iđêan nguyên tố (**rẽ nhánh**). Ta thừa nhận định lý này không chứng minh (Marcus, Chương 3).
+
+Với $d=2$ điều này giải thích bảng trong [places](#places): $\left(\frac27\right)=1$ vì $3^2=9\equiv2\pmod7$, nên 7 tách; $\left(\frac23\right)=-1$, nên 3 trơ. Với $d=-5$ và $p=3$: $-5\equiv1\pmod3$ là một bình phương, nên 3 tách, khớp với $(3)=\mathfrak q\mathfrak q'$ ở trên, mặc dù không có phần tử nào có chuẩn 3. Các chỗ nằm trên $p$ trong [places](#places) chính là các iđêan nguyên tố trong phân tích này, và hai phép nhúng đứng sau [vết](#trace) là phần tương ứng archimedes.
+
+:::check
+Chuẩn của $3+2\sqrt{-5}$ trong $\mathbb{Z}[\sqrt{-5}]$ bằng bao nhiêu?
+Dùng $N(a+b\sqrt{-5})=a^2+5b^2$.
+$N=3^2+5\cdot2^2=9+20=29$.
+29
+
+:::exercise
+Phân tích 29 trong $\mathbb{Z}[i]$, và chứng minh rằng 7 trơ trong $\mathbb{Z}[i]$.
+Viết 29 thành tổng hai bình phương; với 7, liệt kê các tổng $a^2+b^2$ đến 8.
+$29=25+4$, nên $29=(5+2i)(5-2i)$, mỗi thừa số có chuẩn nguyên tố 29 nên bất khả quy. Với 7: các tổng hai bình phương lấy từ $0,1,4$ là $0,1,2,4,5,8$, và 7 không nằm trong đó, nên không có phần tử nào có chuẩn 7 và 7 bất khả quy. Điều này khớp với $29\equiv1$ và $7\equiv3\pmod4$.
+
+:::exercise
+Chứng minh rằng $3$ bất khả quy nhưng không nguyên tố trong $\mathbb{Z}[\sqrt{-5}]$: nó chia hết tích $(1+\sqrt{-5})(1-\sqrt{-5})$ nhưng không chia hết thừa số nào.
+Một phần tử $a+b\sqrt{-5}$ chia hết cho 3 trong vành khi và chỉ khi $3\mid a$ và $3\mid b$.
+Tính bất khả quy đã được chứng minh bằng chuẩn: không có phần tử nào có chuẩn 3. Tích bằng $6=3\cdot2$, nên 3 chia hết nó. Nhưng $(1\pm\sqrt{-5})/3=\tfrac13\pm\tfrac13\sqrt{-5}$ không có hệ số nguyên, nên 3 không chia hết thừa số nào. Một phần tử chia hết một tích mà không chia hết thừa số nào thì không nguyên tố. Trong $\mathbb{Z}$ bất khả quy và nguyên tố trùng nhau; ở đây thì không.
+
+### Tóm tắt
+
+- Một số nguyên đại số là nghiệm của một đa thức nguyên monic; $\mathcal{O}_K$ là vành các số như vậy trong $K$, ví dụ $\mathbb{Z}[i]$, $\mathbb{Z}[\sqrt2]$, $\mathbb{Z}[\sqrt{-5}]$.
+- Chuẩn $N(a+b\sqrt d)=a^2-db^2$ có tính nhân và phát hiện các phần tử khả nghịch và bất khả quy.
+- Trong $\mathbb{Z}[\sqrt{-5}]$, $6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})$ với cả bốn thừa số bất khả quy; các iđêan nguyên tố khôi phục tính duy nhất.
+- Trong $\mathbb{Z}[i]$ một số nguyên tố lẻ tách nếu $p\equiv1\pmod4$ và trơ nếu $p\equiv3\pmod4$; $2$ rẽ nhánh. Trong $\mathbb{Q}(\sqrt d)$ ký hiệu Legendre $\left(\frac dp\right)$ quyết định.
+
+Bài giảng tiếp theo dùng các thừa số nguyên tố này làm các chỗ hữu hạn của một trường số.
+
+## Các chỗ (place) của một trường số | places | Places of a number field | Established
+
+Một **chỗ** (place) là một cách đo độ lớn của các số trong một trường, sai khác một quan hệ tương đương. Với $\mathbb{Q}$, các chỗ được liệt kê bởi [định lý Ostrowski](#ostrowski). Bài giảng này liệt kê chúng, sau đó mô tả các chỗ của trường $\mathbb{Q}(\sqrt2)$ từ [bài giảng về vết](#trace), và kết thúc bằng xấp xỉ đồng thời tại nhiều chỗ.
+
+### Các chỗ của $\mathbb{Q}$
+
+:::definition Giá trị tuyệt đối tương đương; chỗ
+Hai giá trị tuyệt đối $|\cdot|_1$ và $|\cdot|_2$ trên một trường được gọi là **tương đương** nếu có một hằng số $c>0$ với $|x|_2=|x|_1^{\,c}$ với mọi $x$. Một **chỗ** của trường là một lớp tương đương các giá trị tuyệt đối không tầm thường. (Giá trị tuyệt đối tầm thường gán cho mọi phần tử khác không độ lớn 1.)
+
+:::theorem Ostrowski
+Mọi giá trị tuyệt đối không tầm thường trên $\mathbb{Q}$ tương đương với đúng một trong các giá trị sau: giá trị tuyệt đối thông thường $|\cdot|_\infty$, hoặc giá trị tuyệt đối $p$-adic $|\cdot|_p$ với một số nguyên tố $p$.
+
+Đây là nội dung của [bài giảng Ostrowski](#ostrowski). Vậy các chỗ của $\mathbb{Q}$ là
+
+$$\infty,\ 2,\ 3,\ 5,\ 7,\ 11,\ \dots$$
+
+Chỗ $\infty$ được gọi là **archimedes** (archimedean); các chỗ $p$ được gọi là **hữu hạn** hoặc **phi archimedes** (non-archimedean). Mỗi chỗ có một bổ sung đầy đủ: $\mathbb{R}$ cho $\infty$ và $\mathbb{Q}_p$ cho $p$. Đây chính là các trường địa phương mà [bài giảng địa phương–toàn cục](#localglobal) sẽ dùng.
+
+### Hai chỗ archimedes của $\mathbb{Q}(\sqrt2)$
+
+Nhắc lại từ bài giảng về vết rằng $K=\mathbb{Q}(\sqrt2)=\{a+b\sqrt2: a,b\in\mathbb{Q}\}$ có hai phép nhúng vào $\mathbb{C}$:
+
+$$\sigma_1(a+b\sqrt2)=a+b\sqrt2,\qquad \sigma_2(a+b\sqrt2)=a-b\sqrt2,$$
+
+trong đó $\sqrt2$ ở vế phải là số thực dương $1.41421\ldots$. Cả hai ảnh đều thực, nên cả hai phép nhúng đều là **phép nhúng thực**.
+
+:::definition Giá trị tuyệt đối archimedes từ các phép nhúng
+Với một phép nhúng $\sigma:K\to\mathbb{R}$, định nghĩa $|\alpha|_\sigma=|\sigma(\alpha)|$, giá trị tuyệt đối thông thường của số thực $\sigma(\alpha)$.
+
+Hai phép nhúng cho hai chỗ khác nhau. Lấy $\alpha=\sqrt2-1$:
+
+$$|\alpha|_{\sigma_1}=|1.41421\ldots-1|=0.41421\ldots<1,\qquad |\alpha|_{\sigma_2}=|-1.41421\ldots-1|=2.41421\ldots>1.$$
+
+Nếu hai giá trị tuyệt đối tương đương thì $|\alpha|_{\sigma_2}=|\alpha|_{\sigma_1}^{\,c}$ với $c>0$ cũng sẽ nhỏ hơn 1. Nhưng không phải vậy, nên chúng không tương đương. Do đó $\mathbb{Q}(\sqrt2)$ có **hai chỗ archimedes**, cả hai đều thực. Cả hai đều thu hẹp thành giá trị tuyệt đối thông thường trên $\mathbb{Q}$, nên ta nói cả hai nằm **trên** $\infty$.
+
+**Chuẩn** (norm) $N(\alpha)=\sigma_1(\alpha)\sigma_2(\alpha)=a^2-2b^2$ kết hợp hai chỗ bằng phép nhân, cũng như vết $\sigma_1(\alpha)+\sigma_2(\alpha)=2a$ kết hợp chúng bằng phép cộng. Chuẩn có tính nhân: $N(\alpha\beta)=N(\alpha)N(\beta)$, vì mỗi $\sigma_i$ bảo toàn tích.
+
+### Các chỗ hữu hạn: các số nguyên tố phân tích thế nào trong $\mathbb{Z}[\sqrt2]$
+
+:::note Ký hiệu
+Trong mục này $\pi$ là tên của một phần tử nguyên tố của vành $\mathbb{Z}[\sqrt2]$. Nó không phải là số $3.14159\dots$
+
+Vành $\mathbb{Z}[\sqrt2]=\{a+b\sqrt2: a,b\in\mathbb{Z}\}$ đóng vai trò các số nguyên bên trong $K$. Ta thừa nhận không chứng minh rằng nó có phân tích duy nhất thành các phần tử nguyên tố, sai khác các phần tử khả nghịch (các phần tử có chuẩn $\pm1$, chẳng hạn $1+\sqrt2$, có chuẩn bằng $1-2=-1$). Với mỗi phần tử nguyên tố $\pi$ có một định giá $v_\pi(\alpha)$, là số mũ của $\pi$ trong $\alpha$, và một chỗ hữu hạn đo tính chia hết cho $\pi$. Các chỗ nằm trên một số nguyên tố hữu tỉ $p$ đến từ các phần tử nguyên tố chia hết $p$. Ta kiểm tra ba số nguyên tố.
+
+:::example Số nguyên tố 7 tách thành hai
+$$(3+\sqrt2)(3-\sqrt2)=9-2=7.$$
+Mỗi thừa số có chuẩn $9-2=7$, một số nguyên tố. Nếu $3+\sqrt2=\beta\gamma$ thì $N(\beta)N(\gamma)=7$, nên một thừa số có chuẩn $\pm1$ và là phần tử khả nghịch. Vậy $3+\sqrt2$ bất khả quy, và tương tự với $3-\sqrt2$. Chúng không phải là bội khả nghịch của nhau: $(3+\sqrt2)/(3-\sqrt2)=(3+\sqrt2)^2/7=(11+6\sqrt2)/7$, không nằm trong $\mathbb{Z}[\sqrt2]$. Vậy có **hai chỗ nằm trên 7**. Modulo $3+\sqrt2$ ta có $\sqrt2\equiv-3\equiv4$; modulo $3-\sqrt2$ ta có $\sqrt2\equiv3$. Đây là hai căn bậc hai của 2 modulo 7 đã tìm được trong [bài giảng về phương trình](#equations).
+
+:::example Số nguyên tố 2 rẽ nhánh
+$$2=(\sqrt2)^2.$$
+Phần tử $\sqrt2$ có chuẩn $0-2\cdot1=-2$, là số nguyên tố sai khác dấu, nên nó bất khả quy. Số nguyên tố 2 trở thành bình phương của một phần tử nguyên tố. Có **một chỗ nằm trên 2**, và $v_{\sqrt2}(2)=2$.
+
+:::example Số nguyên tố 3 vẫn nguyên tố
+Rút gọn modulo 3 cho $\mathbb{Z}[\sqrt2]/(3)\cong(\mathbb{Z}/3)[x]/(x^2-2)$. Các bình phương modulo 3 là 0 và 1, nên $x^2-2$ không có nghiệm modulo 3 và, vì có bậc 2, nó bất khả quy. Do đó thương là một trường có 9 phần tử, nghĩa là 3 là một phần tử nguyên tố của $\mathbb{Z}[\sqrt2]$. Có **một chỗ nằm trên 3**.
+
+| $p$ | nghiệm của $x^2\equiv2\pmod p$ | phân tích trong $\mathbb{Z}[\sqrt2]$ | số chỗ nằm trên $p$ |
+|---|---|---|---|
+| 2 | $x\equiv0$ (kép) | $(\sqrt2)^2$ | 1 |
+| 3 | không có | $3$ | 1 |
+| 7 | $3,4$ | $(3+\sqrt2)(3-\sqrt2)$ | 2 |
+
+Bảng minh họa một định lý tổng quát (tiêu chuẩn phân tích Dedekind) liên hệ sự phân tích của $p$ với sự phân tích của $x^2-2$ modulo $p$. Ta chỉ dùng ba trường hợp đã kiểm tra.
+
+### Xấp xỉ đồng thời tại nhiều chỗ
+
+:::definition Xấp xỉ đồng thời
+Cho trước nhiều chỗ $v_1,\dots,v_k$ của một trường và các giá trị đích $t_1,\dots,t_k$ (trong các bổ sung đầy đủ tương ứng), bài toán **xấp xỉ đồng thời** (simultaneous approximation) tìm một phần tử $\alpha$ của trường sao cho $|\alpha-t_i|_{v_i}$ nhỏ với mọi $i$ cùng một lúc.
+
+Với $\mathbb{Q}(\sqrt2)$ và hai chỗ thực của nó, điều này rất cụ thể. Ta muốn $\alpha=a+b\sqrt2$ với $\sigma_1(\alpha)\approx u$ và $\sigma_2(\alpha)\approx w$ cho các số thực $u,w$ cho trước. Giải chính xác $a+b\sqrt2=u$, $a-b\sqrt2=w$ ta được $a=(u+w)/2$ và $b=(u-w)/(2\sqrt2)$. Đây là các số thực; thay chúng bằng các số hữu tỉ gần đó cho một $\alpha\in K$ gần cả hai đích.
+
+:::example Một chỗ gần 1, chỗ kia gần 0
+Lấy $u=1$, $w=0$. Khi đó $a=1/2$ và $b=1/(2\sqrt2)$. Thay $\sqrt2$ trong $b$ bằng xấp xỉ hữu tỉ $7/5$, ta có $b=5/14$ và $\alpha=\tfrac12+\tfrac{5}{14}\sqrt2$. Bây giờ
+$$\sigma_1(\alpha)=0.5+\tfrac{5}{14}(1.41421\ldots)=1.00508\ldots,\qquad \sigma_2(\alpha)=0.5-0.50508\ldots=-0.00508\ldots$$
+Các xấp xỉ hữu tỉ tốt hơn của $\sqrt2$ làm cả hai sai số nhỏ hơn.
+
+Vết của $\alpha$ này là $2a=1$: gần như toàn bộ đến từ chỗ thứ nhất, còn chỗ thứ hai đóng góp gần như không gì. Bài giảng về vết đã dùng đúng kiểu kiểm soát này, một tổng trên các phép nhúng trong đó các chỗ được chọn chiếm ưu thế. Như bài giảng về vết đã nêu, bản thảo ATG mô tả các ứng dụng vào xấp xỉ đồng thời tại các chỗ khác nhau; đó là các khẳng định của bản thảo và không được dùng ở đây.
+
+:::check
+Có bao nhiêu chỗ của $\mathbb{Q}(\sqrt2)$ nằm trên số nguyên tố 7?
+Đếm các thừa số nguyên tố không liên kết của 7 trong $\mathbb{Z}[\sqrt2]$.
+$7=(3+\sqrt2)(3-\sqrt2)$ với hai thừa số nguyên tố không liên kết, nên có hai chỗ.
+2
+
+:::exercise
+Chứng minh rằng 5 vẫn nguyên tố trong $\mathbb{Z}[\sqrt2]$.
+Làm theo lập luận cho 3.
+Các bình phương modulo 5 là $0,1,4,4,1$, nên $x^2\equiv2\pmod5$ vô nghiệm và $x^2-2$ bất khả quy trên $\mathbb{Z}/5$. Do đó $\mathbb{Z}[\sqrt2]/(5)\cong(\mathbb{Z}/5)[x]/(x^2-2)$ là một trường có 25 phần tử, và 5 là nguyên tố. Có một chỗ nằm trên 5.
+
+:::exercise
+Tìm $\alpha\in\mathbb{Q}(\sqrt2)$ với $|\sigma_1(\alpha)|<0.01$ và $|\sigma_2(\alpha)-1|<0.01$.
+Hoán đổi vai trò của $u$ và $w$ trong ví dụ chi tiết.
+Với $u=0$, $w=1$ ta được $a=1/2$, $b=-1/(2\sqrt2)$. Dùng $7/5$ cho $\sqrt2$ ta có $\alpha=\tfrac12-\tfrac5{14}\sqrt2$. Khi đó $\sigma_1(\alpha)=0.5-0.50508\ldots=-0.00508\ldots$ và $\sigma_2(\alpha)=0.5+0.50508\ldots=1.00508\ldots$, cả hai đều cách đích không quá 0.01.
+
+### Tóm tắt
+
+- Một chỗ là một lớp tương đương các giá trị tuyệt đối không tầm thường; các chỗ của $\mathbb{Q}$ là $\infty$ và các số nguyên tố.
+- Mỗi phép nhúng thực của một trường số cho một chỗ archimedes; $\mathbb{Q}(\sqrt2)$ có hai chỗ như vậy, cả hai nằm trên $\infty$.
+- Các chỗ hữu hạn của $\mathbb{Q}(\sqrt2)$ đến từ các thừa số nguyên tố trong $\mathbb{Z}[\sqrt2]$: 7 tách, 2 rẽ nhánh, 3 vẫn nguyên tố.
+- Xấp xỉ đồng thời tìm một phần tử của trường gần các đích cho trước tại nhiều chỗ; với hai chỗ thực của $\mathbb{Q}(\sqrt2)$ nó quy về việc xấp xỉ $a$ và $b$ bằng các số hữu tỉ.
+
+Bài giảng tiếp theo nhân các giá trị tuyệt đối trên mọi chỗ để định nghĩa độ cao và công thức tích.
+
+## Độ cao và công thức tích | heights | Heights and the product formula | Established
+
+**Độ cao** (height) của một số hữu tỉ đo lượng thông tin cần thiết để viết nó ra. Bài giảng này định nghĩa độ cao ngây thơ, chỉ ra rằng chỉ có hữu hạn số hữu tỉ có độ cao bị chặn, và viết lại độ cao thành một tích trên mọi [chỗ](#places). Cùng tích trên các chỗ đó, [công thức tích](#absvalue), giải thích cơ chế cơ bản của nhiều chứng minh số học, trong đó có [chứng minh hai vị trí](#lower) của giai đoạn 10.
+
+### Độ cao ngây thơ
+
+:::definition Độ cao ngây thơ
+Viết một số hữu tỉ khác không dưới dạng tối giản $x=a/b$, với $a,b$ nguyên, $b\ge1$ và $\gcd(a,b)=1$. **Độ cao** của nó là $H(x)=\max(|a|,|b|)$. Đặt $H(0)=1$ (từ $0=0/1$).
+
+Ví dụ:
+
+$$H(3)=\max(3,1)=3,\qquad H\!\left(-\tfrac{6}{4}\right)=H\!\left(-\tfrac32\right)=3,\qquad H\!\left(\tfrac{12}{35}\right)=35.$$
+
+Phân số phải được rút gọn trước: $-6/4$ và $-3/2$ là cùng một số, và độ cao dùng dạng tối giản.
+
+Độ cao không phải là độ lớn. Các số $1/1000$ và $1000$ cách xa nhau trên đường thẳng thực nhưng cả hai đều có độ cao 1000. Các số $1/2$ và $500/1001$ gần nhau trên đường thẳng thực, nhưng độ cao của chúng là 2 và 1001.
+
+### Hữu hạn số hữu tỉ có độ cao bị chặn
+
+:::theorem Tính hữu hạn
+Với mọi $N\ge1$, tập các số hữu tỉ $x$ với $H(x)\le N$ là hữu hạn. Nó có không quá $(2N+1)N$ phần tử.
+
+:::proof Đếm tử số và mẫu số
+Nếu $H(a/b)\le N$ ở dạng tối giản thì $|a|\le N$ và $1\le b\le N$. Có $2N+1$ lựa chọn cho $a$ và $N$ cho $b$, nên có không quá $(2N+1)N$ cặp.
+
+Số lượng chính xác nhỏ hơn, vì cần các cặp tối giản. Với độ cao đúng bằng $k\ge2$, các phân số tối giản là $a/b$ với $|a|=k$ và $b<k$ nguyên tố cùng nhau với $k$, hoặc $b=k$ và $|a|<k$ nguyên tố cùng nhau với $k$. Ký hiệu $\varphi(k)$ là số các số nguyên trong $1,\dots,k$ nguyên tố cùng nhau với $k$, ta có $4\varphi(k)$ số. Độ cao 1 cho $0,1,-1$.
+
+| $N$ | các số hữu tỉ mới có độ cao đúng bằng $N$ | tổng số với $H\le N$ |
+|---|---|---|
+| 1 | $0,\ \pm1$ | 3 |
+| 2 | $\pm2,\ \pm\tfrac12$ | 7 |
+| 3 | $\pm3,\ \pm\tfrac13,\ \pm\tfrac23,\ \pm\tfrac32$ | 15 |
+
+Tính hữu hạn này là lý do độ cao hữu ích: một mệnh đề về "mọi điểm hữu tỉ có độ cao không quá $N$" là một mệnh đề về một danh sách hữu hạn, tính toán được.
+
+### Công thức tích và độ cao qua các chỗ
+
+Nhắc lại [công thức tích](#absvalue): với mọi số hữu tỉ khác không $x$,
+
+$$|x|_\infty\prod_p|x|_p=1,$$
+
+trong đó chỉ hữu hạn thừa số khác 1.
+
+:::example Công thức tích cho $x=12/35$
+Phân tích: $12=2^2\cdot3$ và $35=5\cdot7$. Các thừa số không tầm thường là
+$$|x|_\infty=\tfrac{12}{35},\quad |x|_2=2^{-2}=\tfrac14,\quad |x|_3=3^{-1}=\tfrac13,\quad |x|_5=5^{1}=5,\quad |x|_7=7^{1}=7.$$
+Mọi số nguyên tố khác cho 1. Tích bằng $\tfrac{12}{35}\cdot\tfrac14\cdot\tfrac13\cdot5\cdot7=\tfrac{12}{35}\cdot\tfrac{35}{12}=1$.
+
+Độ cao có thể được viết thành một tích trên các chỗ cùng kiểu.
+
+:::theorem Độ cao như một tích trên các chỗ
+Với mọi số hữu tỉ khác không $x$,
+$$H(x)=\prod_{v}\max(1,|x|_v),$$
+trong đó $v$ chạy qua $\infty$ và mọi số nguyên tố.
+
+:::proof
+Viết $x=a/b$ ở dạng tối giản với $b\ge1$. Với một số nguyên tố $p$ chia hết $b$, $p$ không chia hết $a$, nên $|x|_p=p^{v_p(b)}>1$. Với một số nguyên tố không chia hết $b$, $|x|_p\le1$ và thừa số bằng 1. Do đó $\prod_p\max(1,|x|_p)=\prod_{p\mid b}p^{v_p(b)}=b$. Thừa số archimedes là $\max(1,|a|/b)$. Nhân lại, $b\cdot\max(1,|a|/b)=\max(b,|a|)=H(x)$.
+
+Kiểm tra với $x=12/35$: các thừa số là $\max(1,12/35)=1$ tại $\infty$, $\max(1,1/4)=1$ tại 2, $\max(1,1/3)=1$ tại 3, $\max(1,5)=5$ tại 5 và $\max(1,7)=7$ tại 7. Tích bằng $35=\max(12,35)$, đúng như mong đợi.
+
+Dạng định nghĩa này mở rộng được cho các trường số, dùng các chỗ của chúng, và là điểm xuất phát của lý thuyết độ cao trong hình học số học.
+
+### Nhỏ tại một số chỗ, lớn tại các chỗ khác
+
+Công thức tích có một hệ quả trực tiếp cho các số nguyên. Nếu $N$ là một số nguyên khác không thì $|N|_p\le1$ với mọi số nguyên tố $p$, nên
+
+$$|N|_\infty=\frac{1}{\prod_p|N|_p}\ge1.$$
+
+Nếu hơn nữa $2^k$ chia hết $N$ thì $|N|_2\le2^{-k}$, và cùng phép tính cho $|N|_\infty\ge2^k$. Đây là mệnh đề được dùng trong [Bước 2 của chứng minh hai vị trí](#lower): một bội nguyên khác không của $2^k$ có giá trị tuyệt đối ít nhất $2^k$.
+
+Nhiều chứng minh số học theo một mô thức:
+
+1. Xây dựng một số $N$ là một số nguyên khác không (hoặc một số nguyên đại số khác không).
+2. Chỉ ra rằng $N$ nhỏ tại một số chỗ, dùng giải tích (ước lượng, chuẩn, xấp xỉ).
+3. Chỉ ra rằng $N$ nhỏ theo nghĩa $p$-adic, tức là chia hết, tại các chỗ khác, dùng số học.
+4. Công thức tích không cho phép $N$ nhỏ tại mọi chỗ cùng lúc, dẫn đến một mâu thuẫn hoặc một bất đẳng thức.
+
+:::example Một số nguyên không thể nhỏ: xấp xỉ $\sqrt2$
+Cho $a,b$ là các số nguyên với $b\ge1$. Khi đó $a^2-2b^2=(a+b\sqrt2)(a-b\sqrt2)$ là một số nguyên, chính là chuẩn từ [bài giảng về các chỗ](#places). Nó khác không vì $\sqrt2$ vô tỉ ([bài giảng về phương trình](#equations)). Vậy $|a^2-2b^2|\ge1$. Chia cho $b^2$:
+$$\left|\frac ab-\sqrt2\right|\cdot\left|\frac ab+\sqrt2\right|\ge\frac1{b^2}.$$
+Nếu $|a/b-\sqrt2|\le1$ thì $0<a/b+\sqrt2\le2\sqrt2+1<4$, nên $|a/b-\sqrt2|>1/(4b^2)$. Các số hữu tỉ có độ cao nhỏ không thể cực kỳ gần $\sqrt2$.
+
+Trong chứng minh hai vị trí, các vai trò là như nhau. Số nguyên là một định thức. Tính chia hết cho một lũy thừa của 2 (chỗ 2) làm nó lớn trên đường thẳng thực; ước lượng chuẩn Frobenius (chỗ $\infty$) làm nó nhỏ. Hai cận này cùng nhau giới hạn hạng.
+
+:::check
+Độ cao của $-6/4$ là bao nhiêu?
+Rút gọn phân số trước.
+$-6/4=-3/2$ ở dạng tối giản, nên $H=\max(3,2)=3$.
+3
+
+:::exercise
+Liệt kê các số hữu tỉ có độ cao đúng bằng 4 và cho biết số các số hữu tỉ với $H(x)\le4$.
+Dùng $|a|=4$ với $b\in\{1,3\}$, và $b=4$ với $|a|\in\{1,3\}$.
+Độ cao đúng bằng 4: $\pm4$, $\pm\tfrac43$, $\pm\tfrac14$, $\pm\tfrac34$, tức $8=4\varphi(4)$ số. Cộng thêm 15 số có độ cao không quá 3 ta được 23.
+
+:::exercise
+Dùng công thức tích trên các chỗ để chứng minh $H(1/x)=H(x)$ với số hữu tỉ khác không $x$.
+Chỉ ra rằng $\max(1,|1/x|_v)=\max(1,|x|_v)/|x|_v$ tại mỗi chỗ.
+Tại mỗi chỗ, $\max(1,1/t)=\max(t,1)/t$ với $t=|x|_v>0$. Lấy tích trên mọi chỗ, $H(1/x)=\prod_v\max(1,|x|_v)\big/\prod_v|x|_v=H(x)/1$ theo công thức tích. (Trực tiếp: $a/b$ và $b/a$ có cùng hai số $|a|,|b|$.)
+
+### Tóm tắt
+
+- Độ cao ngây thơ của $a/b$ ở dạng tối giản là $\max(|a|,|b|)$; nó đo độ phức tạp, không phải độ lớn.
+- Chỉ có hữu hạn số hữu tỉ có độ cao không quá $N$: 3, 7, 15, 23 với $N=1,2,3,4$.
+- Công thức tích cho $H(x)=\prod_v\max(1,|x|_v)$, được kiểm tra trên $12/35$ với cả hai vế bằng 35.
+- Một số nguyên khác không có $|N|_\infty\ge1$, và $|N|_\infty\ge2^k$ nếu $2^k\mid N$: nhỏ tại một chỗ buộc lớn tại chỗ khác.
+
+Cơ chế "chia hết nhưng bị chặn" này sẽ trở lại ở chặng 10, khi [hình học tensor số học](#atgintro) áp dụng nó cho phép xấp xỉ tensor. Bài giảng tiếp theo quay lại với phương trình và tìm mọi điểm hữu tỉ của một đường tròn.
 
 ## Điểm hữu tỉ trên đường conic | conics | Rational points on conics | Established
 
-[Bài giảng trước](#equations) đã chỉ ra rằng $x^2+y^2=3$ không có điểm hữu tỉ. Bài giảng này chỉ ra hiện tượng ngược lại đối với $x^2+y^2=1$: nó có vô hạn điểm hữu tỉ, và ta có thể liệt kê tất cả chúng bằng một công thức. Phương pháp dùng các đường thẳng có hệ số góc hữu tỉ và sự kiện rằng một phương trình bậc hai có một nghiệm hữu tỉ thì có nghiệm hữu tỉ thứ hai.
+[Bài giảng về phương trình](#equations) đã chỉ ra rằng $x^2+y^2=3$ không có điểm hữu tỉ. Bài giảng này chỉ ra hiện tượng ngược lại đối với $x^2+y^2=1$: nó có vô hạn điểm hữu tỉ, và ta có thể liệt kê tất cả chúng bằng một công thức. Phương pháp dùng các đường thẳng có hệ số góc hữu tỉ và sự kiện rằng một phương trình bậc hai có một nghiệm hữu tỉ thì có nghiệm hữu tỉ thứ hai.
 
 ### Đường conic và đường thẳng hữu tỉ
 
@@ -480,7 +842,7 @@ Bài giảng tiếp theo, về [nguyên lý địa phương–toàn cục](#loca
 
 ## Nguyên lý địa phương–toàn cục | localglobal | Local–global principle | Established
 
-[Bài giảng trước](#conics) đã chỉ ra rằng một đường conic có một điểm hữu tỉ thì có vô hạn điểm. Bài giảng này hỏi làm thế nào để quyết định có tồn tại điểm hữu tỉ đầu tiên hay không. Câu trả lời cho các phương trình bậc hai là định lý Hasse–Minkowski: một nghiệm hữu tỉ tồn tại khi và chỉ khi các nghiệm thực và $p$-adic tồn tại. Nó dựa trên các [bổ sung đầy đủ](#qp) $\mathbb{R}$ và $\mathbb{Q}_p$ của $\mathbb{Q}$.
+[Bài giảng về đường conic](#conics) đã chỉ ra rằng một đường conic có một điểm hữu tỉ thì có vô hạn điểm. Bài giảng này hỏi làm thế nào để quyết định có tồn tại điểm hữu tỉ đầu tiên hay không. Câu trả lời cho các phương trình bậc hai là định lý Hasse–Minkowski: một nghiệm hữu tỉ tồn tại khi và chỉ khi các nghiệm thực và $p$-adic tồn tại. Nó dựa trên các [bổ sung đầy đủ](#qp) $\mathbb{R}$ và $\mathbb{Q}_p$ của $\mathbb{Q}$.
 
 ### Tính giải được địa phương
 
@@ -572,7 +934,7 @@ Tại $(1,1,0)$ giá trị là $3+4=7\equiv0\pmod7$. Cố định $y=1,z=0$ và 
 - Hasse–Minkowski: với các dạng toàn phương, tính giải được địa phương kéo theo tính giải được hữu tỉ (Serre, *A Course in Arithmetic*, Chương IV).
 - Phương trình bậc ba của Selmer $3x^3+4y^3+5z^3=0$ giải được địa phương nhưng không có nghiệm hữu tỉ, nên nguyên lý thất bại với phương trình bậc ba.
 
-Bài giảng tiếp theo đếm điểm trên trường hữu hạn. Về sau, bài [trường số và vết](#trace) giới thiệu $\mathbb{Q}(\sqrt2)$, và bài [chỗ](#places) gọi mỗi bổ sung đầy đủ $\mathbb{R},\mathbb{Q}_2,\mathbb{Q}_3,\dots$ là một "chỗ" (place) và mở rộng ý tưởng đó cho $\mathbb{Q}(\sqrt2)$.
+Các bổ sung đầy đủ $\mathbb{R},\mathbb{Q}_2,\mathbb{Q}_3,\dots$ ứng với các [chỗ](#places) của $\mathbb{Q}$. Có thể đặt cùng câu hỏi địa phương–toàn cục trên một [trường số](#trace) như $\mathbb{Q}(\sqrt2)$, dùng mọi chỗ của nó. Với phương trình bậc hai, câu trả lời giống như trên $\mathbb{Q}$ (Hasse). Bài giảng tiếp theo đếm điểm trên trường hữu hạn.
 
 ## Đếm điểm trên trường hữu hạn | finitepoints | Counting points over finite fields | Established
 
@@ -934,366 +1296,4 @@ $7803=9\cdot867$, nên $(4,-9)$ vượt qua phép thử Nagell–Lutz, điều n
 - Phép rút gọn modulo một số nguyên tố lẻ tốt là đơn ánh trên phần xoắn, nên $\#T$ chia hết mỗi $\#E(\mathbb{F}_p)$; với $y^2=x^3+17$ điều này chỉ ra $T$ là tầm thường.
 - Giả thuyết BSD về hạng liên hệ hạng của phần tự do với cấp triệt tiêu của hàm $L$.
 
-Bài giảng tiếp theo chuyển từ đường cong elliptic sang trường số; sự tăng trưởng của các tọa độ của $nP$ sẽ trở lại trong [heights](#heights).
-
-## Vết và trường số | trace | A bridge to number fields | Foundations & motivation
-
-Vì sao một kết quả về các nhãn dùng chung lại có thể nói điều gì đó về các con số? Số học có thể cung cấp một tổng có tính chia hết mạnh, trong khi hình học giới hạn mức độ đơn giản mà các số hạng khác của tổng đó có thể được mô tả.
-
-### Hai cách nhìn một con số
-
-Một **trường số** (number field) là một mở rộng trường của các số hữu tỉ có số chiều hữu hạn khi xem như một không gian vectơ hữu tỉ. Chẳng hạn $\mathbb{Q}(\sqrt2)$ gồm các số $a+b\sqrt2$ với $a,b$ hữu tỉ. Phép nhân giữ nguyên dạng này vì $(\sqrt2)^2=2$. Để chia cho một phần tử khác không, nhân tử và mẫu với liên hợp $a-b\sqrt2$ của nó.
-
-Một phép nhúng (embedding) vào các số phức bảo toàn phép cộng, phép nhân và phần tử đơn vị. Nó cố định các số hữu tỉ và phải gửi $\sqrt2$ tới một nghiệm của $x^2=2$. Hai lựa chọn cho hai cách nhìn cùng một phần tử của trường. Cộng hai giá trị đó lại cho **vết** (field trace) của nó trong ví dụ này.
-
-$$(a+b\sqrt2)+(a-b\sqrt2)=2a.$$
-
-Với $a,b$ nguyên, vết này chẵn. Nó không nhất thiết chia hết cho bốn. Chẳng hạn $1+\sqrt2$ có vết bằng hai.
-
-### Áp dụng phép tính theo từng phần tử
-
-Giả sử hai mảng đã nhúng có tổng là một mảng chia hết $G$. Tổng của chúng có thể được viết $Y+A+E$ nếu một đóng góp gần $Y$ và các đóng góp còn lại có một xấp xỉ đơn giản $A$, với sai số tổng hợp $E$. Sắp xếp lại ta được
-
-$$Y=(-A)+G+(-E).$$
-
-Điều này giống mô hình của ta với $Z=-A$ và $L=-E$. Để dùng định lý, vẫn phải kiểm tra các yêu cầu về độ chính xác, mẫu số, sai số, độ phức tạp dây nối và số số hạng cho một dãy. Một phép sắp xếp lại hình thức không chứng minh được ước lượng nào trong số đó.
-
-### Nơi nghiên cứu bắt đầu
-
-Bản thảo (preprint) mô tả các ứng dụng vào xấp xỉ đồng thời tại các chỗ khác nhau. Ở đây một chỗ chỉ một cách đo độ lớn, chẳng hạn một phép nhúng thông thường hoặc một giá trị tuyệt đối theo một số nguyên tố. Phép tính vết bậc hai minh họa một cơ chế. Nó không xác lập một kết quả siêu việt mới. Xem [bản thảo](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf) để biết các giả thiết định lượng.
-
-:::check
-Vết của $7-3\sqrt2$ trong trường này là bao nhiêu?
-Cộng với phiên bản có dấu ngược lại ở phần vô tỉ.
-Các phần vô tỉ triệt tiêu và vết bằng mười bốn.
-14
-
-:::exercise
-Giải thích vì sao $1/2+\sqrt2$ làm cho khẳng định “mọi vết trong trường này đều chẵn” sai.
-Thử cùng phép tính với một hệ số hữu tỉ.
-Vết của nó bằng một. Lập luận về tính chẵn trước đó đòi hỏi hệ số hữu tỉ $a$ phải nguyên. Đây là một ví dụ thu nhỏ cho thấy vì sao các mẫu số đáng được chú ý.
-
-## Vành số nguyên và cách các số nguyên tố phân tích | integers | Rings of integers and how primes factor | Established
-
-Một [trường số](#extensions) $K$ là một mở rộng hữu hạn của $\mathbb{Q}$. Bên trong nó có một vành đóng vai trò của $\mathbb{Z}$ bên trong $\mathbb{Q}$: vành số nguyên $\mathcal{O}_K$. Bài giảng này định nghĩa vành đó, chỉ ra rằng sự phân tích duy nhất thành các phần tử bất khả quy có thể không còn đúng ở đó, và giải thích cách các iđêan khôi phục nó. Mục cuối mô tả cách một số nguyên tố thông thường $p$ phân tích trong một trường bậc hai, dùng ký hiệu Legendre trong [quadres](#quadres).
-
-### Số nguyên đại số
-
-:::definition Số nguyên đại số; vành số nguyên
-Một số phức $\alpha$ là một **số nguyên đại số** (algebraic integer) nếu nó là nghiệm của một đa thức **monic** với hệ số nguyên, tức là $\alpha^n+c_{n-1}\alpha^{n-1}+\dots+c_0=0$ với mọi $c_i\in\mathbb{Z}$. Với một trường số $K$, **vành số nguyên** (ring of integers) $\mathcal{O}_K$ là tập các số nguyên đại số nằm trong $K$.
-
-Ví dụ:
-- $\sqrt2$ là nghiệm của $x^2-2$, và $i$ là nghiệm của $x^2+1$.
-- $(1+\sqrt5)/2$ là nghiệm của $x^2-x-1$: bình phương của nó là $(6+2\sqrt5)/4=(3+\sqrt5)/2$, và $(3+\sqrt5)/2-(1+\sqrt5)/2-1=0$.
-- $1/2$ không phải là số nguyên đại số. Nếu $r=u/v$ ở dạng tối giản là nghiệm của một đa thức nguyên monic, thì tiêu chuẩn nghiệm hữu tỉ ([polynomials](#polynomials)) cho biết $v$ chia hết hệ số cao nhất 1. Vậy các số nguyên đại số hữu tỉ chính là các số nguyên: $\mathcal{O}_{\mathbb{Q}}=\mathbb{Z}$.
-
-Ta thừa nhận không chứng minh rằng $\mathcal{O}_K$ là một vành (tổng và tích của các số nguyên đại số là số nguyên đại số) và mô tả nó cho các trường bậc hai (Marcus, *Number Fields*, Chương 2). Cho $d\neq0,1$ là một số nguyên không có ước chính phương và $K=\mathbb{Q}(\sqrt d)$. Khi đó
-
-$$\mathcal{O}_K=\begin{cases}\mathbb{Z}[\sqrt d]=\{a+b\sqrt d: a,b\in\mathbb{Z}\} & \text{if } d\equiv2,3\pmod4,\\ \mathbb{Z}\left[\tfrac{1+\sqrt d}{2}\right] & \text{if } d\equiv1\pmod4.\end{cases}$$
-
-Vậy $\mathcal{O}_{\mathbb{Q}(i)}=\mathbb{Z}[i]$ (ở đây $d=-1\equiv3$), $\mathcal{O}_{\mathbb{Q}(\sqrt2)}=\mathbb{Z}[\sqrt2]$ và $\mathcal{O}_{\mathbb{Q}(\sqrt{-5})}=\mathbb{Z}[\sqrt{-5}]$ (ở đây $-5\equiv3\pmod4$).
-
-### Chuẩn
-
-:::definition Chuẩn trong một vành bậc hai
-Với $\alpha=a+b\sqrt d$, $a,b\in\mathbb{Z}$, đặt $\bar\alpha=a-b\sqrt d$ và
-$$N(\alpha)=\alpha\bar\alpha=a^2-db^2.$$
-Đây là định thức của phép nhân với $\alpha$ trong cơ sở $1,\sqrt d$ ([extensions](#extensions)).
-
-Chuẩn là một số nguyên và có tính nhân: $N(\alpha\beta)=N(\alpha)N(\beta)$, vì phép liên hợp bảo toàn tích. Một phần tử $u$ là một **phần tử khả nghịch** (unit; có nghịch đảo trong vành) khi và chỉ khi $N(u)=\pm1$: nếu $uv=1$ thì $N(u)N(v)=1$, và nếu $N(u)=\pm1$ thì $\pm\bar u$ là nghịch đảo. Một phần tử khác không, không khả nghịch $\alpha$ là **bất khả quy** (irreducible) nếu mọi phân tích $\alpha=\beta\gamma$ đều có $\beta$ hoặc $\gamma$ khả nghịch.
-
-Chuẩn biến các câu hỏi về phân tích trong vành thành các câu hỏi về phân tích số nguyên. Nếu $\alpha=\beta\gamma$ với không thừa số nào khả nghịch, thì $N(\alpha)=N(\beta)N(\gamma)$ với $|N(\beta)|,|N(\gamma)|>1$.
-
-| vành | chuẩn của $a+b\sqrt d$ | phần tử khả nghịch |
-|---|---|---|
-| $\mathbb{Z}[i]$ | $a^2+b^2$ | $\pm1,\pm i$ |
-| $\mathbb{Z}[\sqrt{-5}]$ | $a^2+5b^2$ | $\pm1$ |
-| $\mathbb{Z}[\sqrt2]$ | $a^2-2b^2$ | vô hạn, ví dụ $1+\sqrt2$ |
-
-### Phân tích duy nhất không còn đúng trong $\mathbb{Z}[\sqrt{-5}]$
-
-Trong $\mathbb{Z}[\sqrt{-5}]$ số 6 có hai cách phân tích:
-
-$$6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5}).$$
-
-Kiểm tra cách thứ hai: $(1+\sqrt{-5})(1-\sqrt{-5})=1-(-5)=6$. Các chuẩn là
-
-$$N(2)=4,\qquad N(3)=9,\qquad N(1+\sqrt{-5})=N(1-\sqrt{-5})=1+5=6.$$
-
-Các giá trị của $a^2+5b^2$ là $0,1,4,5,6,9,\dots$: với $b=0$ ta được các số chính phương, và với $|b|\ge1$ ta được ít nhất 5. Đặc biệt, **không có phần tử nào có chuẩn 2 hoặc 3**.
-
-- $2$ bất khả quy: một phân tích thành các phần tử không khả nghịch sẽ cần hai thừa số có chuẩn 2.
-- $3$ bất khả quy: nó sẽ cần hai thừa số có chuẩn 3.
-- $1\pm\sqrt{-5}$ bất khả quy: nó sẽ cần các thừa số có chuẩn 2 và 3.
-
-Các phần tử khả nghịch duy nhất là $\pm1$, vì $a^2+5b^2=1$ buộc $b=0$, $a=\pm1$. Vậy cả $2$ lẫn $3$ đều không phải là bội khả nghịch của $1+\sqrt{-5}$ hay $1-\sqrt{-5}$: các bội khả nghịch có chuẩn bằng nhau, mà các chuẩn 4 và 9 khác 6. Hai cách phân tích của 6 thực sự khác nhau.
-
-:::theorem Các iđêan phân tích duy nhất
-Trong vành số nguyên $\mathcal{O}_K$ của một trường số bất kỳ, mọi iđêan khác không và khác $\mathcal{O}_K$ là tích của các iđêan nguyên tố, duy nhất sai khác thứ tự. Các vành có tính chất này (và một vài tính chất tương đương) được gọi là **miền Dedekind** (Dedekind domain). Ta thừa nhận định lý này không chứng minh (Marcus, *Number Fields*, Chương 3; Neukirch, *Algebraic Number Theory*, Chương I).
-
-:::note Ký hiệu
-- $\mathfrak p$ và $\mathfrak q$ là các chữ p và q viết theo kiểu Fraktur. Chúng là tên của các iđêan.
-- $(a,b)$ ở đây là iđêan sinh bởi $a$ và $b$, tức tập mọi $ra+sb$ với $r,s$ thuộc vành. Nó không phải là một điểm.
-- Tích $\mathfrak p\mathfrak q$ là iđêan sinh bởi mọi tích $xy$ với $x\in\mathfrak p$ và $y\in\mathfrak q$.
-
-Trong $\mathbb{Z}[\sqrt{-5}]$ đặt $\mathfrak p=(2,1+\sqrt{-5})$, $\mathfrak q=(3,1+\sqrt{-5})$ và $\mathfrak q'=(3,1-\sqrt{-5})$. Khi đó $(2)=\mathfrak p^2$, $(3)=\mathfrak q\mathfrak q'$, $(1+\sqrt{-5})=\mathfrak p\mathfrak q$ và $(1-\sqrt{-5})=\mathfrak p\mathfrak q'$, nên cả hai cách phân tích của 6 đều được làm mịn thành $(6)=\mathfrak p^2\mathfrak q\mathfrak q'$. Ta kiểm tra đẳng thức đầu tiên. Iđêan $\mathfrak p^2$ được sinh bởi các tích $4$, $2+2\sqrt{-5}$ và $(1+\sqrt{-5})^2=-4+2\sqrt{-5}$. Cả ba đều là bội của 2, nên $\mathfrak p^2\subseteq(2)$. Ngược lại $(2+2\sqrt{-5})-(-4+2\sqrt{-5})=6$ nằm trong $\mathfrak p^2$, và do đó $6-4=2$ cũng vậy. Vậy $\mathfrak p^2=(2)$.
-
-### Các số nguyên tố phân tích thế nào trong $\mathbb{Z}[i]$
-
-Vành $\mathbb{Z}[i]$ các số nguyên Gauss có phân tích duy nhất thành các phần tử bất khả quy sai khác phần tử khả nghịch; ta thừa nhận điều này không chứng minh (Ireland–Rosen, Chương 1). Một số nguyên tố hữu tỉ $p$ hoặc vẫn bất khả quy trong $\mathbb{Z}[i]$, hoặc $p=\pi\bar\pi$ với $N(\pi)=p$. Trường hợp thứ hai xảy ra khi và chỉ khi $p=a^2+b^2$ với $a,b$ nguyên.
-
-:::example Ba kiểu hành xử
-- **Tách:** $5=(2+i)(2-i)$, vì $4+1=5$. Cả hai thừa số có chuẩn 5, một số nguyên tố, nên chúng bất khả quy. Chúng không phải là bội khả nghịch của nhau: $i(2-i)=1+2i$, $-(2-i)=-2+i$ và $-i(2-i)=-1-2i$ đều khác $2+i$. Tương tự $13=(3+2i)(3-2i)$, vì $9+4=13$.
-- **Trơ:** $3$ vẫn bất khả quy. Một phân tích thành các phần tử không khả nghịch sẽ cần một phần tử có chuẩn 3, tức là $a^2+b^2=3$. Các số chính phương là $0,1,4,\dots$, và không có hai số nào trong đó cộng lại bằng 3.
-- **Rẽ nhánh:** $2=-i(1+i)^2$, vì $(1+i)^2=2i$ và $-i\cdot2i=2$. Số nguyên tố 2 trở thành một phần tử khả nghịch nhân với bình phương của phần tử bất khả quy $1+i$ (chuẩn 2).
-
-Modulo $2+i$ ta có $i\equiv-2\equiv3$, và $3^2=9\equiv-1\pmod5$. Vậy việc 5 tách tương ứng với một căn bậc hai của $-1$ modulo 5. Đây là quy tắc tổng quát: một số nguyên tố lẻ $p$ tách trong $\mathbb{Z}[i]$ khi và chỉ khi $x^2\equiv-1\pmod p$ có nghiệm, tức là khi $\left(\frac{-1}{p}\right)=1$, mà theo [quadres](#quadres) nghĩa là $p\equiv1\pmod4$.
-
-| $p$ | $p\bmod4$ | $\left(\frac{-1}{p}\right)$ | trong $\mathbb{Z}[i]$ |
-|---|---|---|---|
-| 2 | — | — | rẽ nhánh: $-i(1+i)^2$ |
-| 3 | 3 | $-1$ | trơ |
-| 5 | 1 | $1$ | tách: $(2+i)(2-i)$ |
-| 7 | 3 | $-1$ | trơ |
-| 13 | 1 | $1$ | tách: $(3+2i)(3-2i)$ |
-
-:::theorem Số nguyên tố trong trường bậc hai
-Cho $d\neq0,1$ không có ước chính phương, $K=\mathbb{Q}(\sqrt d)$, và $p$ là một số nguyên tố lẻ. Nếu $p\nmid d$ thì iđêan $p\mathcal{O}_K$ là tích của hai iđêan nguyên tố phân biệt khi $\left(\frac dp\right)=1$ (**tách**), và bản thân nó là nguyên tố khi $\left(\frac dp\right)=-1$ (**trơ**). Nếu $p\mid d$ thì $p\mathcal{O}_K=\mathfrak p^2$ với một iđêan nguyên tố (**rẽ nhánh**). Ta thừa nhận định lý này không chứng minh (Marcus, Chương 3).
-
-Với $d=2$ điều này giải thích bảng trong [places](#places): $\left(\frac27\right)=1$ vì $3^2=9\equiv2\pmod7$, nên 7 tách; $\left(\frac23\right)=-1$, nên 3 trơ. Với $d=-5$ và $p=3$: $-5\equiv1\pmod3$ là một bình phương, nên 3 tách, khớp với $(3)=\mathfrak q\mathfrak q'$ ở trên, mặc dù không có phần tử nào có chuẩn 3. Các chỗ nằm trên $p$ trong [places](#places) chính là các iđêan nguyên tố trong phân tích này, và hai phép nhúng đứng sau [vết](#trace) là phần tương ứng archimedes.
-
-:::check
-Chuẩn của $3+2\sqrt{-5}$ trong $\mathbb{Z}[\sqrt{-5}]$ bằng bao nhiêu?
-Dùng $N(a+b\sqrt{-5})=a^2+5b^2$.
-$N=3^2+5\cdot2^2=9+20=29$.
-29
-
-:::exercise
-Phân tích 29 trong $\mathbb{Z}[i]$, và chứng minh rằng 7 trơ trong $\mathbb{Z}[i]$.
-Viết 29 thành tổng hai bình phương; với 7, liệt kê các tổng $a^2+b^2$ đến 8.
-$29=25+4$, nên $29=(5+2i)(5-2i)$, mỗi thừa số có chuẩn nguyên tố 29 nên bất khả quy. Với 7: các tổng hai bình phương lấy từ $0,1,4$ là $0,1,2,4,5,8$, và 7 không nằm trong đó, nên không có phần tử nào có chuẩn 7 và 7 bất khả quy. Điều này khớp với $29\equiv1$ và $7\equiv3\pmod4$.
-
-:::exercise
-Chứng minh rằng $3$ bất khả quy nhưng không nguyên tố trong $\mathbb{Z}[\sqrt{-5}]$: nó chia hết tích $(1+\sqrt{-5})(1-\sqrt{-5})$ nhưng không chia hết thừa số nào.
-Một phần tử $a+b\sqrt{-5}$ chia hết cho 3 trong vành khi và chỉ khi $3\mid a$ và $3\mid b$.
-Tính bất khả quy đã được chứng minh bằng chuẩn: không có phần tử nào có chuẩn 3. Tích bằng $6=3\cdot2$, nên 3 chia hết nó. Nhưng $(1\pm\sqrt{-5})/3=\tfrac13\pm\tfrac13\sqrt{-5}$ không có hệ số nguyên, nên 3 không chia hết thừa số nào. Một phần tử chia hết một tích mà không chia hết thừa số nào thì không nguyên tố. Trong $\mathbb{Z}$ bất khả quy và nguyên tố trùng nhau; ở đây thì không.
-
-### Tóm tắt
-
-- Một số nguyên đại số là nghiệm của một đa thức nguyên monic; $\mathcal{O}_K$ là vành các số như vậy trong $K$, ví dụ $\mathbb{Z}[i]$, $\mathbb{Z}[\sqrt2]$, $\mathbb{Z}[\sqrt{-5}]$.
-- Chuẩn $N(a+b\sqrt d)=a^2-db^2$ có tính nhân và phát hiện các phần tử khả nghịch và bất khả quy.
-- Trong $\mathbb{Z}[\sqrt{-5}]$, $6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})$ với cả bốn thừa số bất khả quy; các iđêan nguyên tố khôi phục tính duy nhất.
-- Trong $\mathbb{Z}[i]$ một số nguyên tố lẻ tách nếu $p\equiv1\pmod4$ và trơ nếu $p\equiv3\pmod4$; $2$ rẽ nhánh. Trong $\mathbb{Q}(\sqrt d)$ ký hiệu Legendre $\left(\frac dp\right)$ quyết định.
-
-Bài giảng tiếp theo dùng các thừa số nguyên tố này làm các chỗ hữu hạn của một trường số.
-
-## Các chỗ (place) của một trường số | places | Places of a number field | Established
-
-Một **chỗ** (place) là một cách đo độ lớn của các số trong một trường, sai khác một quan hệ tương đương. Với $\mathbb{Q}$, các chỗ được liệt kê bởi [định lý Ostrowski](#ostrowski). Bài giảng này liệt kê chúng, sau đó mô tả các chỗ của trường $\mathbb{Q}(\sqrt2)$ từ [bài giảng về vết](#trace), và kết thúc bằng xấp xỉ đồng thời tại nhiều chỗ.
-
-### Các chỗ của $\mathbb{Q}$
-
-:::definition Giá trị tuyệt đối tương đương; chỗ
-Hai giá trị tuyệt đối $|\cdot|_1$ và $|\cdot|_2$ trên một trường được gọi là **tương đương** nếu có một hằng số $c>0$ với $|x|_2=|x|_1^{\,c}$ với mọi $x$. Một **chỗ** của trường là một lớp tương đương các giá trị tuyệt đối không tầm thường. (Giá trị tuyệt đối tầm thường gán cho mọi phần tử khác không độ lớn 1.)
-
-:::theorem Ostrowski
-Mọi giá trị tuyệt đối không tầm thường trên $\mathbb{Q}$ tương đương với đúng một trong các giá trị sau: giá trị tuyệt đối thông thường $|\cdot|_\infty$, hoặc giá trị tuyệt đối $p$-adic $|\cdot|_p$ với một số nguyên tố $p$.
-
-Đây là nội dung của [bài giảng Ostrowski](#ostrowski). Vậy các chỗ của $\mathbb{Q}$ là
-
-$$\infty,\ 2,\ 3,\ 5,\ 7,\ 11,\ \dots$$
-
-Chỗ $\infty$ được gọi là **archimedes** (archimedean); các chỗ $p$ được gọi là **hữu hạn** hoặc **phi archimedes** (non-archimedean). Mỗi chỗ có một bổ sung đầy đủ: $\mathbb{R}$ cho $\infty$ và $\mathbb{Q}_p$ cho $p$. Đây chính là các trường địa phương được dùng trong [bài giảng địa phương–toàn cục](#localglobal).
-
-### Hai chỗ archimedes của $\mathbb{Q}(\sqrt2)$
-
-Nhắc lại từ bài giảng về vết rằng $K=\mathbb{Q}(\sqrt2)=\{a+b\sqrt2: a,b\in\mathbb{Q}\}$ có hai phép nhúng vào $\mathbb{C}$:
-
-$$\sigma_1(a+b\sqrt2)=a+b\sqrt2,\qquad \sigma_2(a+b\sqrt2)=a-b\sqrt2,$$
-
-trong đó $\sqrt2$ ở vế phải là số thực dương $1.41421\ldots$. Cả hai ảnh đều thực, nên cả hai phép nhúng đều là **phép nhúng thực**.
-
-:::definition Giá trị tuyệt đối archimedes từ các phép nhúng
-Với một phép nhúng $\sigma:K\to\mathbb{R}$, định nghĩa $|\alpha|_\sigma=|\sigma(\alpha)|$, giá trị tuyệt đối thông thường của số thực $\sigma(\alpha)$.
-
-Hai phép nhúng cho hai chỗ khác nhau. Lấy $\alpha=\sqrt2-1$:
-
-$$|\alpha|_{\sigma_1}=|1.41421\ldots-1|=0.41421\ldots<1,\qquad |\alpha|_{\sigma_2}=|-1.41421\ldots-1|=2.41421\ldots>1.$$
-
-Nếu hai giá trị tuyệt đối tương đương thì $|\alpha|_{\sigma_2}=|\alpha|_{\sigma_1}^{\,c}$ với $c>0$ cũng sẽ nhỏ hơn 1. Nhưng không phải vậy, nên chúng không tương đương. Do đó $\mathbb{Q}(\sqrt2)$ có **hai chỗ archimedes**, cả hai đều thực. Cả hai đều thu hẹp thành giá trị tuyệt đối thông thường trên $\mathbb{Q}$, nên ta nói cả hai nằm **trên** $\infty$.
-
-**Chuẩn** (norm) $N(\alpha)=\sigma_1(\alpha)\sigma_2(\alpha)=a^2-2b^2$ kết hợp hai chỗ bằng phép nhân, cũng như vết $\sigma_1(\alpha)+\sigma_2(\alpha)=2a$ kết hợp chúng bằng phép cộng. Chuẩn có tính nhân: $N(\alpha\beta)=N(\alpha)N(\beta)$, vì mỗi $\sigma_i$ bảo toàn tích.
-
-### Các chỗ hữu hạn: các số nguyên tố phân tích thế nào trong $\mathbb{Z}[\sqrt2]$
-
-:::note Ký hiệu
-Trong mục này $\pi$ là tên của một phần tử nguyên tố của vành $\mathbb{Z}[\sqrt2]$. Nó không phải là số $3.14159\dots$
-
-Vành $\mathbb{Z}[\sqrt2]=\{a+b\sqrt2: a,b\in\mathbb{Z}\}$ đóng vai trò các số nguyên bên trong $K$. Ta thừa nhận không chứng minh rằng nó có phân tích duy nhất thành các phần tử nguyên tố, sai khác các phần tử khả nghịch (các phần tử có chuẩn $\pm1$, chẳng hạn $1+\sqrt2$, có chuẩn bằng $1-2=-1$). Với mỗi phần tử nguyên tố $\pi$ có một định giá $v_\pi(\alpha)$, là số mũ của $\pi$ trong $\alpha$, và một chỗ hữu hạn đo tính chia hết cho $\pi$. Các chỗ nằm trên một số nguyên tố hữu tỉ $p$ đến từ các phần tử nguyên tố chia hết $p$. Ta kiểm tra ba số nguyên tố.
-
-:::example Số nguyên tố 7 tách thành hai
-$$(3+\sqrt2)(3-\sqrt2)=9-2=7.$$
-Mỗi thừa số có chuẩn $9-2=7$, một số nguyên tố. Nếu $3+\sqrt2=\beta\gamma$ thì $N(\beta)N(\gamma)=7$, nên một thừa số có chuẩn $\pm1$ và là phần tử khả nghịch. Vậy $3+\sqrt2$ bất khả quy, và tương tự với $3-\sqrt2$. Chúng không phải là bội khả nghịch của nhau: $(3+\sqrt2)/(3-\sqrt2)=(3+\sqrt2)^2/7=(11+6\sqrt2)/7$, không nằm trong $\mathbb{Z}[\sqrt2]$. Vậy có **hai chỗ nằm trên 7**. Modulo $3+\sqrt2$ ta có $\sqrt2\equiv-3\equiv4$; modulo $3-\sqrt2$ ta có $\sqrt2\equiv3$. Đây là hai căn bậc hai của 2 modulo 7 đã tìm được trong [bài giảng về phương trình](#equations).
-
-:::example Số nguyên tố 2 rẽ nhánh
-$$2=(\sqrt2)^2.$$
-Phần tử $\sqrt2$ có chuẩn $0-2\cdot1=-2$, là số nguyên tố sai khác dấu, nên nó bất khả quy. Số nguyên tố 2 trở thành bình phương của một phần tử nguyên tố. Có **một chỗ nằm trên 2**, và $v_{\sqrt2}(2)=2$.
-
-:::example Số nguyên tố 3 vẫn nguyên tố
-Rút gọn modulo 3 cho $\mathbb{Z}[\sqrt2]/(3)\cong(\mathbb{Z}/3)[x]/(x^2-2)$. Các bình phương modulo 3 là 0 và 1, nên $x^2-2$ không có nghiệm modulo 3 và, vì có bậc 2, nó bất khả quy. Do đó thương là một trường có 9 phần tử, nghĩa là 3 là một phần tử nguyên tố của $\mathbb{Z}[\sqrt2]$. Có **một chỗ nằm trên 3**.
-
-| $p$ | nghiệm của $x^2\equiv2\pmod p$ | phân tích trong $\mathbb{Z}[\sqrt2]$ | số chỗ nằm trên $p$ |
-|---|---|---|---|
-| 2 | $x\equiv0$ (kép) | $(\sqrt2)^2$ | 1 |
-| 3 | không có | $3$ | 1 |
-| 7 | $3,4$ | $(3+\sqrt2)(3-\sqrt2)$ | 2 |
-
-Bảng minh họa một định lý tổng quát (tiêu chuẩn phân tích Dedekind) liên hệ sự phân tích của $p$ với sự phân tích của $x^2-2$ modulo $p$. Ta chỉ dùng ba trường hợp đã kiểm tra.
-
-### Xấp xỉ đồng thời tại nhiều chỗ
-
-:::definition Xấp xỉ đồng thời
-Cho trước nhiều chỗ $v_1,\dots,v_k$ của một trường và các giá trị đích $t_1,\dots,t_k$ (trong các bổ sung đầy đủ tương ứng), bài toán **xấp xỉ đồng thời** (simultaneous approximation) tìm một phần tử $\alpha$ của trường sao cho $|\alpha-t_i|_{v_i}$ nhỏ với mọi $i$ cùng một lúc.
-
-Với $\mathbb{Q}(\sqrt2)$ và hai chỗ thực của nó, điều này rất cụ thể. Ta muốn $\alpha=a+b\sqrt2$ với $\sigma_1(\alpha)\approx u$ và $\sigma_2(\alpha)\approx w$ cho các số thực $u,w$ cho trước. Giải chính xác $a+b\sqrt2=u$, $a-b\sqrt2=w$ ta được $a=(u+w)/2$ và $b=(u-w)/(2\sqrt2)$. Đây là các số thực; thay chúng bằng các số hữu tỉ gần đó cho một $\alpha\in K$ gần cả hai đích.
-
-:::example Một chỗ gần 1, chỗ kia gần 0
-Lấy $u=1$, $w=0$. Khi đó $a=1/2$ và $b=1/(2\sqrt2)$. Thay $\sqrt2$ trong $b$ bằng xấp xỉ hữu tỉ $7/5$, ta có $b=5/14$ và $\alpha=\tfrac12+\tfrac{5}{14}\sqrt2$. Bây giờ
-$$\sigma_1(\alpha)=0.5+\tfrac{5}{14}(1.41421\ldots)=1.00508\ldots,\qquad \sigma_2(\alpha)=0.5-0.50508\ldots=-0.00508\ldots$$
-Các xấp xỉ hữu tỉ tốt hơn của $\sqrt2$ làm cả hai sai số nhỏ hơn.
-
-Vết của $\alpha$ này là $2a=1$: gần như toàn bộ đến từ chỗ thứ nhất, còn chỗ thứ hai đóng góp gần như không gì. Bài giảng về vết đã dùng đúng kiểu kiểm soát này, một tổng trên các phép nhúng trong đó các chỗ được chọn chiếm ưu thế. Như bài giảng về vết đã nêu, bản thảo ATG mô tả các ứng dụng vào xấp xỉ đồng thời tại các chỗ khác nhau; đó là các khẳng định của bản thảo và không được dùng ở đây.
-
-:::check
-Có bao nhiêu chỗ của $\mathbb{Q}(\sqrt2)$ nằm trên số nguyên tố 7?
-Đếm các thừa số nguyên tố không liên kết của 7 trong $\mathbb{Z}[\sqrt2]$.
-$7=(3+\sqrt2)(3-\sqrt2)$ với hai thừa số nguyên tố không liên kết, nên có hai chỗ.
-2
-
-:::exercise
-Chứng minh rằng 5 vẫn nguyên tố trong $\mathbb{Z}[\sqrt2]$.
-Làm theo lập luận cho 3.
-Các bình phương modulo 5 là $0,1,4,4,1$, nên $x^2\equiv2\pmod5$ vô nghiệm và $x^2-2$ bất khả quy trên $\mathbb{Z}/5$. Do đó $\mathbb{Z}[\sqrt2]/(5)\cong(\mathbb{Z}/5)[x]/(x^2-2)$ là một trường có 25 phần tử, và 5 là nguyên tố. Có một chỗ nằm trên 5.
-
-:::exercise
-Tìm $\alpha\in\mathbb{Q}(\sqrt2)$ với $|\sigma_1(\alpha)|<0.01$ và $|\sigma_2(\alpha)-1|<0.01$.
-Hoán đổi vai trò của $u$ và $w$ trong ví dụ chi tiết.
-Với $u=0$, $w=1$ ta được $a=1/2$, $b=-1/(2\sqrt2)$. Dùng $7/5$ cho $\sqrt2$ ta có $\alpha=\tfrac12-\tfrac5{14}\sqrt2$. Khi đó $\sigma_1(\alpha)=0.5-0.50508\ldots=-0.00508\ldots$ và $\sigma_2(\alpha)=0.5+0.50508\ldots=1.00508\ldots$, cả hai đều cách đích không quá 0.01.
-
-### Tóm tắt
-
-- Một chỗ là một lớp tương đương các giá trị tuyệt đối không tầm thường; các chỗ của $\mathbb{Q}$ là $\infty$ và các số nguyên tố.
-- Mỗi phép nhúng thực của một trường số cho một chỗ archimedes; $\mathbb{Q}(\sqrt2)$ có hai chỗ như vậy, cả hai nằm trên $\infty$.
-- Các chỗ hữu hạn của $\mathbb{Q}(\sqrt2)$ đến từ các thừa số nguyên tố trong $\mathbb{Z}[\sqrt2]$: 7 tách, 2 rẽ nhánh, 3 vẫn nguyên tố.
-- Xấp xỉ đồng thời tìm một phần tử của trường gần các đích cho trước tại nhiều chỗ; với hai chỗ thực của $\mathbb{Q}(\sqrt2)$ nó quy về việc xấp xỉ $a$ và $b$ bằng các số hữu tỉ.
-
-Bài giảng tiếp theo nhân các giá trị tuyệt đối trên mọi chỗ để định nghĩa độ cao và công thức tích.
-
-## Độ cao và công thức tích | heights | Heights and the product formula | Established
-
-**Độ cao** (height) của một số hữu tỉ đo lượng thông tin cần thiết để viết nó ra. Bài giảng này định nghĩa độ cao ngây thơ, chỉ ra rằng chỉ có hữu hạn số hữu tỉ có độ cao bị chặn, và viết lại độ cao thành một tích trên mọi [chỗ](#places). Cùng tích trên các chỗ đó, [công thức tích](#absvalue), giải thích cơ chế cơ bản của nhiều chứng minh số học, trong đó có [chứng minh hai vị trí](#lower) của giai đoạn 10.
-
-### Độ cao ngây thơ
-
-:::definition Độ cao ngây thơ
-Viết một số hữu tỉ khác không dưới dạng tối giản $x=a/b$, với $a,b$ nguyên, $b\ge1$ và $\gcd(a,b)=1$. **Độ cao** của nó là $H(x)=\max(|a|,|b|)$. Đặt $H(0)=1$ (từ $0=0/1$).
-
-Ví dụ:
-
-$$H(3)=\max(3,1)=3,\qquad H\!\left(-\tfrac{6}{4}\right)=H\!\left(-\tfrac32\right)=3,\qquad H\!\left(\tfrac{12}{35}\right)=35.$$
-
-Phân số phải được rút gọn trước: $-6/4$ và $-3/2$ là cùng một số, và độ cao dùng dạng tối giản.
-
-Độ cao không phải là độ lớn. Các số $1/1000$ và $1000$ cách xa nhau trên đường thẳng thực nhưng cả hai đều có độ cao 1000. Các số $1/2$ và $500/1001$ gần nhau trên đường thẳng thực, nhưng độ cao của chúng là 2 và 1001.
-
-### Hữu hạn số hữu tỉ có độ cao bị chặn
-
-:::theorem Tính hữu hạn
-Với mọi $N\ge1$, tập các số hữu tỉ $x$ với $H(x)\le N$ là hữu hạn. Nó có không quá $(2N+1)N$ phần tử.
-
-:::proof Đếm tử số và mẫu số
-Nếu $H(a/b)\le N$ ở dạng tối giản thì $|a|\le N$ và $1\le b\le N$. Có $2N+1$ lựa chọn cho $a$ và $N$ cho $b$, nên có không quá $(2N+1)N$ cặp.
-
-Số lượng chính xác nhỏ hơn, vì cần các cặp tối giản. Với độ cao đúng bằng $k\ge2$, các phân số tối giản là $a/b$ với $|a|=k$ và $b<k$ nguyên tố cùng nhau với $k$, hoặc $b=k$ và $|a|<k$ nguyên tố cùng nhau với $k$. Ký hiệu $\varphi(k)$ là số các số nguyên trong $1,\dots,k$ nguyên tố cùng nhau với $k$, ta có $4\varphi(k)$ số. Độ cao 1 cho $0,1,-1$.
-
-| $N$ | các số hữu tỉ mới có độ cao đúng bằng $N$ | tổng số với $H\le N$ |
-|---|---|---|
-| 1 | $0,\ \pm1$ | 3 |
-| 2 | $\pm2,\ \pm\tfrac12$ | 7 |
-| 3 | $\pm3,\ \pm\tfrac13,\ \pm\tfrac23,\ \pm\tfrac32$ | 15 |
-
-Tính hữu hạn này là lý do độ cao hữu ích: một mệnh đề về "mọi điểm hữu tỉ có độ cao không quá $N$" là một mệnh đề về một danh sách hữu hạn, tính toán được.
-
-### Công thức tích và độ cao qua các chỗ
-
-Nhắc lại [công thức tích](#absvalue): với mọi số hữu tỉ khác không $x$,
-
-$$|x|_\infty\prod_p|x|_p=1,$$
-
-trong đó chỉ hữu hạn thừa số khác 1.
-
-:::example Công thức tích cho $x=12/35$
-Phân tích: $12=2^2\cdot3$ và $35=5\cdot7$. Các thừa số không tầm thường là
-$$|x|_\infty=\tfrac{12}{35},\quad |x|_2=2^{-2}=\tfrac14,\quad |x|_3=3^{-1}=\tfrac13,\quad |x|_5=5^{1}=5,\quad |x|_7=7^{1}=7.$$
-Mọi số nguyên tố khác cho 1. Tích bằng $\tfrac{12}{35}\cdot\tfrac14\cdot\tfrac13\cdot5\cdot7=\tfrac{12}{35}\cdot\tfrac{35}{12}=1$.
-
-Độ cao có thể được viết thành một tích trên các chỗ cùng kiểu.
-
-:::theorem Độ cao như một tích trên các chỗ
-Với mọi số hữu tỉ khác không $x$,
-$$H(x)=\prod_{v}\max(1,|x|_v),$$
-trong đó $v$ chạy qua $\infty$ và mọi số nguyên tố.
-
-:::proof
-Viết $x=a/b$ ở dạng tối giản với $b\ge1$. Với một số nguyên tố $p$ chia hết $b$, $p$ không chia hết $a$, nên $|x|_p=p^{v_p(b)}>1$. Với một số nguyên tố không chia hết $b$, $|x|_p\le1$ và thừa số bằng 1. Do đó $\prod_p\max(1,|x|_p)=\prod_{p\mid b}p^{v_p(b)}=b$. Thừa số archimedes là $\max(1,|a|/b)$. Nhân lại, $b\cdot\max(1,|a|/b)=\max(b,|a|)=H(x)$.
-
-Kiểm tra với $x=12/35$: các thừa số là $\max(1,12/35)=1$ tại $\infty$, $\max(1,1/4)=1$ tại 2, $\max(1,1/3)=1$ tại 3, $\max(1,5)=5$ tại 5 và $\max(1,7)=7$ tại 7. Tích bằng $35=\max(12,35)$, đúng như mong đợi.
-
-Dạng định nghĩa này mở rộng được cho các trường số, dùng các chỗ của chúng, và là điểm xuất phát của lý thuyết độ cao trong hình học số học.
-
-### Nhỏ tại một số chỗ, lớn tại các chỗ khác
-
-Công thức tích có một hệ quả trực tiếp cho các số nguyên. Nếu $N$ là một số nguyên khác không thì $|N|_p\le1$ với mọi số nguyên tố $p$, nên
-
-$$|N|_\infty=\frac{1}{\prod_p|N|_p}\ge1.$$
-
-Nếu hơn nữa $2^k$ chia hết $N$ thì $|N|_2\le2^{-k}$, và cùng phép tính cho $|N|_\infty\ge2^k$. Đây là mệnh đề được dùng trong [Bước 2 của chứng minh hai vị trí](#lower): một bội nguyên khác không của $2^k$ có giá trị tuyệt đối ít nhất $2^k$.
-
-Nhiều chứng minh số học theo một mô thức:
-
-1. Xây dựng một số $N$ là một số nguyên khác không (hoặc một số nguyên đại số khác không).
-2. Chỉ ra rằng $N$ nhỏ tại một số chỗ, dùng giải tích (ước lượng, chuẩn, xấp xỉ).
-3. Chỉ ra rằng $N$ nhỏ theo nghĩa $p$-adic, tức là chia hết, tại các chỗ khác, dùng số học.
-4. Công thức tích không cho phép $N$ nhỏ tại mọi chỗ cùng lúc, dẫn đến một mâu thuẫn hoặc một bất đẳng thức.
-
-:::example Một số nguyên không thể nhỏ: xấp xỉ $\sqrt2$
-Cho $a,b$ là các số nguyên với $b\ge1$. Khi đó $a^2-2b^2=(a+b\sqrt2)(a-b\sqrt2)$ là một số nguyên, chính là chuẩn từ [bài giảng về các chỗ](#places). Nó khác không vì $\sqrt2$ vô tỉ ([bài giảng về phương trình](#equations)). Vậy $|a^2-2b^2|\ge1$. Chia cho $b^2$:
-$$\left|\frac ab-\sqrt2\right|\cdot\left|\frac ab+\sqrt2\right|\ge\frac1{b^2}.$$
-Nếu $|a/b-\sqrt2|\le1$ thì $0<a/b+\sqrt2\le2\sqrt2+1<4$, nên $|a/b-\sqrt2|>1/(4b^2)$. Các số hữu tỉ có độ cao nhỏ không thể cực kỳ gần $\sqrt2$.
-
-Trong chứng minh hai vị trí, các vai trò là như nhau. Số nguyên là một định thức. Tính chia hết cho một lũy thừa của 2 (chỗ 2) làm nó lớn trên đường thẳng thực; ước lượng chuẩn Frobenius (chỗ $\infty$) làm nó nhỏ. Hai cận này cùng nhau giới hạn hạng.
-
-:::check
-Độ cao của $-6/4$ là bao nhiêu?
-Rút gọn phân số trước.
-$-6/4=-3/2$ ở dạng tối giản, nên $H=\max(3,2)=3$.
-3
-
-:::exercise
-Liệt kê các số hữu tỉ có độ cao đúng bằng 4 và cho biết số các số hữu tỉ với $H(x)\le4$.
-Dùng $|a|=4$ với $b\in\{1,3\}$, và $b=4$ với $|a|\in\{1,3\}$.
-Độ cao đúng bằng 4: $\pm4$, $\pm\tfrac43$, $\pm\tfrac14$, $\pm\tfrac34$, tức $8=4\varphi(4)$ số. Cộng thêm 15 số có độ cao không quá 3 ta được 23.
-
-:::exercise
-Dùng công thức tích trên các chỗ để chứng minh $H(1/x)=H(x)$ với số hữu tỉ khác không $x$.
-Chỉ ra rằng $\max(1,|1/x|_v)=\max(1,|x|_v)/|x|_v$ tại mỗi chỗ.
-Tại mỗi chỗ, $\max(1,1/t)=\max(t,1)/t$ với $t=|x|_v>0$. Lấy tích trên mọi chỗ, $H(1/x)=\prod_v\max(1,|x|_v)\big/\prod_v|x|_v=H(x)/1$ theo công thức tích. (Trực tiếp: $a/b$ và $b/a$ có cùng hai số $|a|,|b|$.)
-
-### Tóm tắt
-
-- Độ cao ngây thơ của $a/b$ ở dạng tối giản là $\max(|a|,|b|)$; nó đo độ phức tạp, không phải độ lớn.
-- Chỉ có hữu hạn số hữu tỉ có độ cao không quá $N$: 3, 7, 15, 23 với $N=1,2,3,4$.
-- Công thức tích cho $H(x)=\prod_v\max(1,|x|_v)$, được kiểm tra trên $12/35$ với cả hai vế bằng 35.
-- Một số nguyên khác không có $|N|_\infty\ge1$, và $|N|_\infty\ge2^k$ nếu $2^k\mid N$: nhỏ tại một chỗ buộc lớn tại chỗ khác.
-
-Bài giảng tiếp theo dùng cơ chế "chia hết nhưng bị chặn" này để mô tả điều mà hình học tensor số học đặt ra.
+Chặng 10 quay lại với tensor. Chặng này kết hợp tính chia hết và độ lớn của chặng hiện tại với cận lát cắt của chặng 5, bắt đầu từ [câu hỏi mà hình học tensor số học đặt ra](#atgintro).

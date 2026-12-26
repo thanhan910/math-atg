@@ -1,4 +1,38 @@
-# 4. Tensor rank | Measuring tensor complexity: rank, border rank, restrictions and subrank
+# 4. Tensor rank | Growth rates, rank, border rank, restrictions and subrank
+
+## Bits, growth and limits | growth | Bit, tốc độ tăng và giới hạn
+
+Two choices need one bit. Four choices need two bits. Sharing several independent labels multiplies the number of possibilities, so we need a way to turn products into sums.
+
+### Read a logarithm backwards
+
+The statement $\log_2 r=b$ means $2^b=r$. For example, eight labels need three bits, and four labels need two. A pair chosen independently has $8\cdot4=32$ possibilities and logarithm five. This follows from $2^{a+b}=2^a2^b$.
+
+For three labels $\log_2 3$ is about 1.585. One fixed-length binary message would require two whole bits. The mathematical cost uses the real logarithm. Encoding $n$ independent choices together takes the next whole number above or equal to $n\log_2 3$, so the rounding overhead per choice tends to zero.
+
+### Small compared with what?
+
+Write $a_n=o(n)$ if $a_n/n\to0$ as $n$ grows. The numerator can grow. For example $\sqrt{n}/n=1/\sqrt{n}$ tends to zero. A loss of $0.01n$ fails the definition because its ratio stays at 0.01.
+
+:::note Notation
+$o(1)$ stands for a term that tends to $0$. $a_n=O(b_n)$ means that $|a_n|\le c\,b_n$ for some constant $c$ and all large enough $n$. So $0.01n$ is $O(n)$ but not $o(n)$.
+
+A positive integer count $m_n$ is **subexponential** here when $\log_2(m_n)/n\to0$. Examples include $n^3$ and $2^{\sqrt n}$. The sequence $2^{0.01n}$ fails even though its initial growth looks slow.
+
+### Read an eventual lower bound
+
+Saying $C_n\ge nw-o(n)$ means that for every fixed tolerance $\eta>0$, all sufficiently late ratios $C_n/n$ are at least $w-\eta$. There is no claim that $C_n$ ever equals $nw$. The threshold can depend on the tolerance.
+
+:::check
+What is $\log_2(8\cdot16)$?
+Add the bit counts.
+Three plus four gives seven. Indeed $2^7=128$.
+7
+
+:::exercise
+If $q_n=n^2$ and $b_n=n$, is $b_n=o(q_n)$? What if $q_n$ stays equal to five and $b_n$ is a nonnegative integer?
+Inspect the ratio. A positive integer cannot be smaller than one.
+In the first case the ratio is $1/n$, hence tends to zero. In the second case each positive $b_n$ gives ratio at least $1/5$, so the condition requires eventual zero.
 
 ## Flattening and tensor rank | flatten | Trải phẳng và hạng tensor
 

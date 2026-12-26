@@ -1,44 +1,4 @@
-# 11. Nghiên cứu | Kiểm tra khẳng định, câu hỏi mở và cách đọc bản thảo
-
-## Bài tổng kết · Kiểm tra một khẳng định | capstone | Capstone · Audit a claim | Guided synthesis
-
-Có người đề xuất lối tắt sau. “Tôi có thể chia sẻ tám nhãn trên một tam giác 3–4–5 với chi phí 15 đơn vị cho mỗi bản sao. Tôi chỉ cần một dây nối dọc theo cạnh dài nhất. Tôi có thể làm cho đỉnh còn lại khớp bằng xử lý cục bộ.” Bạn sẽ xem xét khẳng định đó như thế nào?
-
-### Xét một bản sao trước
-
-Gọi đỉnh thứ ba là C. Một dây nối giữa A và B, với C cố định, có hạng trải phẳng bằng một qua lát cắt C với AB. Các ánh xạ cục bộ bảo toàn chặn trên bằng một qua lát cắt này. Tensor bằng nhau ba chiều mong muốn có tám hàng độc lập trong phép trải phẳng đó. Điều này lập tức loại bỏ cách xây dựng chính xác một số hạng được đề xuất.
-
-### Sau đó kiểm tra một phiên bản mạnh hơn
-
-Giả sử có $n^3$ số hạng đã xử lý cục bộ cho $n$ bản sao. Mỗi số hạng có chi phí nhiều nhất $15n$. Cho phép $Z_n$ nguyên, lấy $q_n=n$, cho phép $G_n$ chia hết cho $2^n$ và $L_n$ có chuẩn tương đối nhiều nhất $1/n$. Giả sử mọi điều kiện về tensor đích và về phân tích trong [định lý phẳng](#planar) đều được thỏa mãn.
-
-Số số hạng thỏa điều kiện vì $3\log_2(n)/n\to0$. Ta có thể lấy $b_n=0$. Trọng số hình học bằng 18. Chọn $\eta=1$, định lý đã phát biểu về sau sẽ đòi hỏi một chi phí nào đó ít nhất bằng $17n$. Điều đó mâu thuẫn với mức trần được đề xuất. Kết luận thứ hai này có điều kiện, phụ thuộc vào kết quả của bản thảo (preprint).
-
-```mermaid
-flowchart TD
-A[Đọc khẳng định được đề xuất] --> B[Một dây nối chính xác]
-A --> C[Nhiều số hạng xấp xỉ]
-B --> D[So sánh hạng qua lát cắt]
-C --> E[Kiểm tra mọi giả thiết]
-E --> F[Áp dụng chặn đã công bố]
-```
-
-:::check
-Giữ mức trần chi phí 15 cho mỗi bản sao. Hiệu giữa mức 17 bắt buộc và mức trần được đề xuất cho mỗi bản sao là bao nhiêu?
-Trừ hai tốc độ, không nhân với số bản sao.
-Khoảng cách là hai cho mỗi bản sao, hay $2n$ tổng cộng.
-2
-
-:::exercise
-Xây dựng một cách xây dựng chính xác hợp lệ cho cùng tam giác và so sánh chi phí của nó với 18. Sau đó giải thích tác động của việc cho phép $8^n$ số hạng.
-Dùng hai cạnh ngắn hơn và phép kiểm tra bằng nhau tại đỉnh chung của chúng.
-Hai dây tốn $3(3+4)=21$ mỗi bản sao. [Phương pháp ba dây](#triangle-rate) chia sẻ $3n$ bit với $3n/2+o(n)$ bit trên mỗi cạnh. Tổng chi phí bằng $(3+4+5)(3n/2+o(n))=18n+o(n)$. Với $8^n$ số hạng, khai triển theo cơ sở không cần dây nhưng $\log_2(8^n)/n=3$ vi phạm điều kiện về số số hạng.
-
-### Cách tiếp tục đọc
-
-Về đại số tuyến tính, hãy xem lại [khóa Linear Algebra của MIT](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) song song với chặng 1 và 2. Về số học, hãy xem [khóa Introduction to Arithmetic Geometry của MIT](https://ocw.mit.edu/courses/18-782-introduction-to-arithmetic-geometry-fall-2013/) sau khi đã học xong các chặng 6–9.
-
-Đọc [ấn bản ngày 11 tháng 12](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026) với ghi chép ba cột. Ghi lại các định nghĩa, các phát biểu mà giờ bạn đã chứng minh được, và các kết quả bạn tiếp nhận từ các tác giả. Hãy thử dựng lại chứng minh ba bước của chặng 10 mà không nhìn tài liệu. Khi đến lập luận phẳng, hãy xác định chính xác bước nào đòi hỏi nhiều hơn một định thức con của một ma trận. Khóa học này dừng ở phát biểu và các hệ quả của nó. Khóa học không xác nhận toàn bộ chứng minh của bản thảo.
+# 18. Nghiên cứu | Câu hỏi mở và cách đọc bản thảo
 
 ## Câu hỏi mở và hướng mở rộng | open | Open questions and extensions | Research
 
@@ -155,7 +115,7 @@ Chỉ chuyển một phát biểu từ cột thứ ba sang cột thứ hai khi b
 
 | Thành phần trong bài báo | Được chuẩn bị bởi |
 |---|---|
-| Ma trận, hạng, hạt nhân, định thức con | [hạng](#rank), [định thức con](#minors) |
+| Ma trận, hạng, hạt nhân, định thức con | [hạng](#rank), [định thức con](#minors), [định thức](#determinants) |
 | Chuẩn Frobenius và chặn thể tích (kiểu Hadamard) | [chuẩn](#norms) |
 | Tích tensor, trải phẳng, hạng lát cắt | [tensor](#tensor), [trải phẳng](#flatten), [chặn lát cắt](#cutbound) |
 | Ánh xạ cục bộ (phép hạn chế tensor) | [dây nối](#wires), [phép hạn chế](#restriction) |
@@ -164,9 +124,11 @@ Chỉ chuyển một phát biểu từ cột thứ ba sang cột thứ hai khi b
 | Chặn hạng với hai loại sai số (Định lý 2.1) | [mất mát](#loss), [chặn dưới](#lower), [so sánh](#compare), [lát cắt cố định](#onecut) |
 | Vì sao các lát cắt có thể có số hạng chi phối khác nhau | [lát cắt](#cuts) |
 | Chặn phẳng được công bố (Hệ quả 1.2) | [định lý phẳng](#planar) |
-| Vết của trường, phép nhúng, chỗ | [vết](#trace), [chỗ](#places), [độ cao](#heights) |
+| Vết của trường, phép nhúng, chỗ | [số phức](#complex), [vết](#trace), [chỗ](#places), [độ cao](#heights), [lập luận dùng vết](#trace-bound) |
 | Giới hạn kiểu biên so với mẫu số bị chặn | [hạng biên](#border), [sai số](#errors) |
-| Điểm phổ và quy tắc cho tổng | [Điểm phổ](#spectral). Phép dựng đầy đủ và chứng minh tính ổn định nằm ngoài phạm vi khóa học. |
+| Điểm phổ và quy tắc cho tổng | [điểm phổ](#spectral) |
+| Khoảng cách và không gian phẳng (Mục 3–4) | [khoảng cách giữa các vị trí](#site-distance) |
+| So sánh modular, hộp ô lát và phép quy nạp (Mục 5–15) | [phác thảo chứng minh](#proof-outline). Các chứng minh đầy đủ nằm ngoài phạm vi khóa học. |
 
 ### Kiểm chứng một khẳng định: trường hợp nhỏ và mã
 
@@ -229,8 +191,8 @@ Phần thứ nhất xác nhận đồng nhất thức trong bài [sai số](#err
 - Sheldon Axler, *Linear Algebra Done Right*: chặng 1–2, chứng minh không dùng định thức trước.
 - J. M. Landsberg, *Tensors: Geometry and Applications*: chặng 3–4, hạng tensor, hạng biên, trải phẳng.
 - Peter Bürgisser, Michael Clausen và M. Amin Shokrollahi, *Algebraic Complexity Theory*: hạng tensor và phép nhân ma trận.
-- David S. Dummit và Richard M. Foote, *Abstract Algebra*: nhóm, vành, trường và môđun (chặng 6).
-- Kenneth Ireland và Michael Rosen, *A Classical Introduction to Modern Number Theory*: chặng 7.
+- David S. Dummit và Richard M. Foote, *Abstract Algebra*: nhóm, vành, trường và môđun (chặng 7).
+- Kenneth Ireland và Michael Rosen, *A Classical Introduction to Modern Number Theory*: chặng 6, và luật thuận nghịch bậc hai ở cuối chặng 7.
 - Fernando Q. Gouvêa, *p-adic Numbers: An Introduction*: chặng 8.
 - Jean-Pierre Serre, *A Course in Arithmetic*: trường $p$-adic và định lý Hasse–Minkowski (chặng 9).
 - Joseph H. Silverman và John Tate, *Rational Points on Elliptic Curves*: điểm hữu tỉ và độ cao (chặng 9 trở đi).
@@ -259,6 +221,6 @@ Thay định nghĩa của `T` bằng `T = {k: 0 for k in product(range(d), repea
 - Phân biệt quy tắc sơ cấp cho tổng với phép dựng và tính ổn định của các hệ trên mặt phẳng.
 - Kiểm tra các khẳng định trên những trường hợp nhỏ nhất không tầm thường bằng số học chính xác trước khi tin hay mở rộng chúng.
 - Chương trình kiểm chứng đồng nhất thức gần-gian-lận và rằng mọi lát cắt của tensor bằng nhau ba vị trí đều có hạng $d$.
-### Chọn một nhánh nâng cao
+### Quay lại các chặng nâng cao
 
-Với hình học và độ phức tạp, bắt đầu từ [hàm tựa](#support) và [nửa vành tensor](#semiring). Với số học, bắt đầu từ [ađen](#adeles) và [bậc siêu việt](#trdeg). Phần [ứng dụng](#omega) vận dụng lại phương pháp ba cột cho bốn bản thảo riêng biệt.
+Lần đầu đọc bản thảo không cần đến các chặng 11–17. Hãy quay lại chúng khi cần nền tảng cho một ứng dụng cụ thể. Với hình học và độ phức tạp, bắt đầu từ [hàm tựa](#support) và [nửa vành tensor](#semiring). Với số học, bắt đầu từ [ađen](#adeles) và [bậc siêu việt](#trdeg). Phần [ứng dụng](#omega) vận dụng lại phương pháp ba cột cho bốn bản thảo riêng biệt.

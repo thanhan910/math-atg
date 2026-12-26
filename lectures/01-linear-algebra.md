@@ -1,4 +1,4 @@
-# 1. Linear algebra | Vectors, independence, rank and dimension
+# 1. Linear algebra | Vectors, independence, rank, dimension and determinants
 
 ## What is a matrix? | matrix | Ma trận là gì?
 
@@ -627,7 +627,7 @@ The first two columns give determinant zero. Columns one and three give determin
 
 For rank $s$, choose $s$ independent columns. The resulting matrix with $s$ columns has no nonzero kernel vector. Its rows must span the full coordinate space of dimension $s$. Otherwise a nonzero vector perpendicular to all rows would belong to the kernel. Choose $s$ independent rows. This square matrix is invertible and its determinant is nonzero.
 
-We will also use **multilinearity**. Holding all other columns fixed, the determinant is linear in one column. Splitting every column into two choices produces $2^s$ terms. Any term with dependent columns vanishes.
+We will also use **multilinearity**. Holding all other columns fixed, the determinant is linear in one column. Splitting every column into two choices produces $2^s$ terms. Any term with dependent columns vanishes. The [next lecture](#determinants) proves these rules for determinants of every size.
 
 :::check
 What is the determinant using columns two and three of $M$ in that order?
@@ -639,3 +639,124 @@ The result is $2\cdot1-0\cdot4=2$.
 Why does adding a multiple of column one to column two leave a determinant unchanged?
 Expand in the new second column.
 The first term is the old determinant. The other term has two copies of the first column after the scalar is taken out. Its determinant is zero by dependence.
+
+## Determinants of any size | determinants | Định thức cỡ bất kỳ | Established
+
+The [previous lecture](#minors) defined the determinant of an $n\times n$ matrix by expanding along the first row. That definition is slow to compute and hides the properties that proofs use. This lecture turns the expansion into a sum over permutations, derives the column rules, and proves the product formula. It ends with the calculation on which the [two-site proof](#lower) of stage 10 rests.
+
+### From the expansion to permutations
+
+:::note Notation
+- A **permutation** $\sigma$ of $\{1,\dots,n\}$ is a reordering, written as the list $\sigma(1)\,\sigma(2)\cdots\sigma(n)$.
+- An **inversion** is a pair of places $i<k$ with $\sigma(i)>\sigma(k)$: a larger number stands before a smaller one.
+- The **sign** $\operatorname{sgn}(\sigma)$ is $1$ if the number of inversions is even and $-1$ if it is odd.
+- $n!=1\cdot2\cdots n$ is the number of permutations of $\{1,\dots,n\}$.
+
+The list $312$ has the inversions $(3,1)$ and $(3,2)$, so its sign is $1$. The list $321$ has three inversions, so its sign is $-1$.
+
+:::theorem Permutation formula
+For every $n\times n$ matrix $A$,
+$$\det A=\sum_{\sigma}\operatorname{sgn}(\sigma)\,a_{1\sigma(1)}a_{2\sigma(2)}\cdots a_{n\sigma(n)}.$$
+The sum runs over all permutations $\sigma$ of $\{1,\dots,n\}$.
+
+:::proof
+For $n=1$ both sides are $a_{11}$. Suppose the formula holds for size $n-1$. The first-row expansion takes $(-1)^{1+j}a_{1j}$ times $\det A_{1j}$, and by assumption $\det A_{1j}$ is a sum over the orderings of the remaining columns. Together these give every list that starts with $j$. Starting with $j$ adds exactly $j-1$ inversions, one for each smaller number, which all come later. So the sign changes by $(-1)^{j-1}=(-1)^{1+j}$, as the expansion says.
+
+In words: choose one entry from every row so that no column is used twice, multiply them, attach the sign, and add over all choices. For $n=3$ there are six terms:
+
+$$\det A=a_{11}a_{22}a_{33}-a_{11}a_{23}a_{32}-a_{12}a_{21}a_{33}+a_{12}a_{23}a_{31}+a_{13}a_{21}a_{32}-a_{13}a_{22}a_{31}.$$
+
+One consequence is immediate. If all entries are integers, the determinant is an integer, because it is built from the entries by multiplication, addition and subtraction alone.
+
+### The column rules
+
+:::theorem Rules for columns
+1. The determinant is linear in each column when the other columns are held fixed.
+2. Exchanging two columns changes the sign.
+3. If two columns are equal, the determinant is $0$. More generally it is $0$ whenever the columns are linearly dependent.
+4. $\det A^T=\det A$, so the same rules hold for rows.
+
+:::proof
+*Rule 1.* Every term of the permutation formula contains exactly one entry from the given column.
+*Rule 2.* Exchanging two neighbouring entries of a list changes the number of inversions by exactly one. Exchanging two entries with $m$ entries between them takes $2m+1$ neighbouring exchanges, an odd number. So exchanging the numbers $j$ and $k$ in every list reverses every sign.
+*Rule 3.* With two equal columns, exchanging them changes nothing, yet it reverses the sign. So $\det A=-\det A$, which gives $\det A=0$. If the columns are dependent, one of them is a combination of the others. Split the determinant by linearity in that column: every resulting term has two equal columns.
+*Rule 4.* Reading a term of $\det A^T$ by columns instead of rows replaces $\sigma$ by the inverse permutation. A pair of places is an inversion of $\sigma$ exactly when the corresponding pair of values is an inversion of the inverse, so the signs agree.
+
+### Computing by elimination
+
+The permutation formula has $n!$ terms, which for $n=20$ is more than $2\cdot10^{18}$. [Elimination](#elimination) is much faster, because the rules say what each row operation does:
+
+- adding a multiple of one row to another leaves the determinant unchanged;
+- exchanging two rows changes its sign;
+- multiplying a row by $c$ multiplies it by $c$.
+
+A matrix with zeros below the diagonal has determinant equal to the product of its diagonal entries, since every other choice of entries meets a zero.
+
+:::example Three row operations
+Subtract twice row one from row two, subtract row one from row three, then subtract twice row two from row three:
+$$\begin{bmatrix}2&1&1\\4&3&1\\2&3&5\end{bmatrix}\to\begin{bmatrix}2&1&1\\0&1&-1\\0&2&4\end{bmatrix}\to\begin{bmatrix}2&1&1\\0&1&-1\\0&0&6\end{bmatrix}.$$
+The determinant is $2\cdot1\cdot6=12$. The first-row expansion agrees: $2\cdot12-1\cdot18+1\cdot6=12$.
+
+:::theorem Invertibility test
+For an $n\times n$ matrix the following are equivalent: $\det A\ne0$, the rank of $A$ is $n$, and $A$ is invertible.
+
+:::proof
+Row operations change the determinant by nonzero factors only and do not change the rank. They lead to a matrix with zeros below the diagonal. If there are $n$ pivots, the diagonal entries are nonzero, the determinant is nonzero and the rank is $n$. Otherwise the last row is zero, so the determinant is $0$ and the rank is below $n$. Rank $n$ is the same as invertible by [rank and kernel](#rank).
+
+### Products
+
+:::theorem Product formula
+For $n\times n$ matrices, $\det(AB)=\det A\,\det B$.
+
+:::proof
+Write $a_1,\dots,a_n$ for the columns of $A$. Column $j$ of $AB$ is $\sum_i b_{ij}a_i$. Expand $\det(AB)$ by linearity in every column. Terms that use some $a_i$ twice vanish. Each remaining term uses the columns of $A$ in some order $\sigma$, and restoring the order contributes $\operatorname{sgn}(\sigma)$. Hence
+$$\det(AB)=\det A\,\sum_\sigma\operatorname{sgn}(\sigma)\,b_{\sigma(1)1}\cdots b_{\sigma(n)n}=\det A\,\det B^T=\det A\,\det B.$$
+
+With $B=A^{-1}$ this gives $\det(A^{-1})=1/\det A$. Suppose an integer matrix has an inverse with integer entries. Then two integers multiply to $1$, so $\det A=\pm1$. This returns in [modules](#modules) and in [matrices over $\mathbb{Z}_p$](#padicmatrix).
+
+### Splitting columns: the calculation behind stage 10
+
+Suppose every column of an $s\times s$ matrix is a sum, so the matrix is $U+V$. Linearity in each column splits $\det(U+V)$ into $2^s$ determinants. Label each one by a word that says which matrix supplies each column: for $s=3$ the word UUV takes columns one and two from $U$ and column three from $V$.
+
+:::theorem Few independent columns force divisibility
+Let $U$ and $V$ be integer $s\times s$ matrices, let $\operatorname{rank}U\le R$ with $R\le s$, and let every entry of $V$ be divisible by $2^e$. Then $\det(U+V)$ is divisible by $2^{e(s-R)}$.
+
+:::proof
+A word with more than $R$ letters U contains dependent columns, so its determinant is $0$ by rule 3. Every other word contains at least $s-R$ letters V. By linearity a factor $2^e$ comes out of each of those columns, and the determinant that remains is an integer. A sum of multiples of $2^{e(s-R)}$ is a multiple of it.
+
+:::example Rank one plus four times the identity
+Let $U$ be the $3\times3$ matrix of ones, which has rank $1$, and let $V=4I_3$. The theorem with $e=2$ predicts divisibility by $2^{2(3-1)}=16$. Directly,
+$$\det\begin{bmatrix}5&1&1\\1&5&1\\1&1&5\end{bmatrix}=5\cdot24-1\cdot4+1\cdot(-4)=112=16\cdot7.$$
+
+One more rule is used beside this one. Multiplying the whole matrix by $2^b$ multiplies each of its $s$ columns by $2^b$, so the determinant is multiplied by $2^{bs}$.
+
+:::check
+A $4\times4$ matrix $A$ has $\det A=3$. What is $\det(2A)$?
+A factor of $2$ comes out of each column.
+There are four columns, so the determinant is $2^4\cdot3=48$.
+48
+
+:::check
+In the splitting of $\det(U+V)$ with $s=4$ and $\operatorname{rank}U=1$, how many of the $16$ words can be nonzero?
+A nonzero word has at most one letter U.
+One word has no U, and four words have exactly one. The total is $1+4=5$.
+5
+
+:::exercise
+Every entry of a $3\times3$ integer matrix is odd. Prove that its determinant is divisible by $4$.
+Subtract the first row from the other two.
+The operation leaves the determinant unchanged. Differences of odd numbers are even, so rows two and three now have even entries. A factor of $2$ comes out of each, and an integer determinant remains.
+
+:::exercise
+Let $A$ be an integer matrix with $\det A=6$. For which primes $p$ do the columns of $A$ become dependent modulo $p$?
+The permutation formula uses only sums and products, so it can be reduced modulo $p$.
+Modulo $p$ the determinant is $6$ modulo $p$, which is zero exactly for $p=2$ and $p=3$. The invertibility test works over every [field](#fields), including the residues modulo $p$. So the columns are dependent exactly modulo $2$ and modulo $3$.
+
+### Summary
+
+- The determinant is a signed sum of products, one entry from each row and each column. Integer entries give an integer determinant.
+- It is linear in each column, changes sign when two columns are exchanged, and vanishes on dependent columns.
+- Elimination computes it quickly, and $\det(AB)=\det A\,\det B$.
+- If $U$ has rank at most $R$ and $V$ is divisible by $2^e$, then $\det(U+V)$ is divisible by $2^{e(s-R)}$.
+
+Stage 2 takes matrices apart. The next lecture starts with the simplest nonzero matrices, those of rank one.

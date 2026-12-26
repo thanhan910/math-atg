@@ -1,4 +1,4 @@
-# 6. Đại số trừu tượng | Nhóm, vành, iđêan, trường, đa thức, mở rộng trường và môđun
+# 7. Đại số trừu tượng | Nhóm, vành, trường, đa thức, môđun và luật thuận nghịch bậc hai
 
 ## Nhóm và đồng cấu | groups | Groups and homomorphisms | Established
 
@@ -24,7 +24,7 @@ Khi phép toán là phép cộng, ta viết $a+b$, phần tử đơn vị là $0
 
 :::example Các số nguyên và các thặng dư modulo n
 $(\mathbb{Z},+)$ là một nhóm. Phần tử đơn vị là $0$ và nghịch đảo của $a$ là $-a$. Các số tự nhiên $\{0,1,2,\dots\}$ với phép cộng không phải là một nhóm: $3$ không có nghịch đảo trong đó.
-Cố định số nguyên $n\ge2$. Phép chia có dư viết mỗi số nguyên một cách duy nhất dưới dạng $a=qn+r$ với $0\le r<n$. Ký hiệu $\mathbb{Z}/n\mathbb{Z}$ là tập $\{0,1,\dots,n-1\}$ các số dư, với phép cộng rồi lấy số dư. Trong $\mathbb{Z}/4\mathbb{Z}$ ta có $3+3=6=1\cdot4+2$, nên $3+3=2$. Phần tử đơn vị là $0$, và nghịch đảo của $3$ là $1$ vì $3+1=4$ có số dư $0$. Các thặng dư này được nghiên cứu chi tiết trong bài [Tính chia hết và đồng dư](#residues).
+Cố định số nguyên $n\ge2$. Phép chia có dư viết mỗi số nguyên một cách duy nhất dưới dạng $a=qn+r$ với $0\le r<n$. Ký hiệu $\mathbb{Z}/n\mathbb{Z}$ là tập $\{0,1,\dots,n-1\}$ các số dư, với phép cộng rồi lấy số dư. Trong $\mathbb{Z}/4\mathbb{Z}$ ta có $3+3=6=1\cdot4+2$, nên $3+3=2$. Phần tử đơn vị là $0$, và nghịch đảo của $3$ là $1$ vì $3+1=4$ có số dư $0$. Đây là các thặng dư của bài [Tính chia hết và đồng dư](#residues), nay được xem như một nhóm.
 
 Hai ví dụ tiếp theo là nhóm nhân. Với số nguyên $n\ge1$, $GL_n(\mathbb{R})$ là tập các ma trận thực khả nghịch cỡ $n\times n$, với phép nhân ma trận. Phép nhân ma trận có tính kết hợp, ma trận đơn vị $I$ là phần tử đơn vị, và $A^{-1}$ là phần tử nghịch đảo. Tích của các ma trận khả nghịch là khả nghịch, vì $(AB)^{-1}=B^{-1}A^{-1}$. Do đó phép toán không đưa ra ngoài $GL_n(\mathbb{R})$.
 
@@ -246,7 +246,7 @@ Các nghịch đảo là $1\cdot1=1$, $2\cdot4=8=7+1$, $3\cdot5=15=2\cdot7+1$, $
 
 Chẳng hạn, hàng của $3$ là $3$, $9\to2$, $2\cdot3=6$, $6\cdot3=18\to4$, $4\cdot3=12\to5$, $5\cdot3=15\to1$. Các cấp $1,3,6,3,6,2$ đều chia hết $6$. Phần tử $3$ có cấp $6$, nên $(\mathbb{Z}/7\mathbb{Z})^\times$ là cyclic với phần tử sinh $3$. Cột lũy thừa cuối cùng toàn là $1$: đó là Hệ quả 2, $a^6=1$.
 
-Với số nguyên tố $p$, bài [Trường và các trường hữu hạn F_p](#fields) chỉ ra rằng mọi thặng dư khác không modulo $p$ đều khả nghịch. Khi đó $(\mathbb{Z}/p\mathbb{Z})^\times$ có cấp $p-1$, và Hệ quả 2 cho $a^{p-1}\equiv1\pmod p$ với mọi $a$ không chia hết cho $p$. Đây là định lý nhỏ Fermat, được nghiên cứu trong bài [Định lý nhỏ Fermat và định lý Euler](#fermat).
+Với số nguyên tố $p$, bài [Trường và các trường hữu hạn F_p](#fields) chỉ ra rằng mọi thặng dư khác không modulo $p$ đều khả nghịch. Khi đó $(\mathbb{Z}/p\mathbb{Z})^\times$ có cấp $p-1$, và Hệ quả 2 cho $a^{p-1}\equiv1\pmod p$ với mọi $a$ không chia hết cho $p$. Đây là chứng minh thứ hai của định lý nhỏ Fermat, vốn đã được chứng minh chỉ bằng thặng dư trong bài [Định lý nhỏ Fermat và định lý Euler](#fermat).
 
 :::check
 Cấp của $3$ trong $\mathbb{Z}/12\mathbb{Z}$ với phép cộng là bao nhiêu?
@@ -975,4 +975,277 @@ Dùng ước chung lớn nhất của các phần tử và định thức.
 - Đối hạt nhân là $\mathbb{Z}^m/A\mathbb{Z}^n\cong\bigoplus_i\mathbb{Z}/d_i\mathbb{Z}\oplus\mathbb{Z}^{m-r}$.
 - Hạng của $A$ trên $\mathbb{F}_p$ là số các $d_i$ không chia hết cho $p$.
 
-Chặng tiếp theo, lý thuyết số, bắt đầu từ [số học](#arithmetic) và dùng xuyên suốt các nhóm $\mathbb{Z}/n\mathbb{Z}$, các trường $\mathbb{F}_p$ và các sự kiện về đa thức của chặng này.
+Hai bài cuối của chặng này quay lại với các thặng dư modulo một số nguyên tố $p$. Bài [thặng dư bậc hai](#quadres) kết hợp trường $\mathbb{F}_p$ với các sự kiện về đa thức của chặng này.
+
+## Thặng dư bậc hai và ký hiệu Legendre | quadres | Quadratic residues and the Legendre symbol | Established
+
+Bài này hỏi những thặng dư nào modulo một số nguyên tố $p$ là số chính phương. Bài định nghĩa thặng dư bậc hai và ký hiệu Legendre, rồi chứng minh tiêu chuẩn Euler, cho phép quyết định tính chính phương chỉ bằng một phép tính lũy thừa. Chứng minh kết hợp [định lý nhỏ Fermat](#fermat) với sự kiện trong bài [đa thức](#polynomials): một đa thức bậc $d$ trên một trường có nhiều nhất $d$ nghiệm.
+
+### Số chính phương modulo một số nguyên tố
+
+Trong toàn bài, $p$ là một số nguyên tố lẻ và $\mathbb{F}_p=\mathbb{Z}/p\mathbb{Z}$ là trường các thặng dư modulo $p$.
+
+:::definition Thặng dư bậc hai
+Cho $a$ là số nguyên với $p\nmid a$. Ta nói $a$ là **thặng dư bậc hai** (quadratic residue) modulo $p$ nếu phương trình $x^2\equiv a\pmod p$ có nghiệm $x$. Trái lại, $a$ là **bất thặng dư bậc hai** (quadratic non-residue) modulo $p$. Thặng dư $0$ không được xếp vào loại nào.
+
+Để tìm các thặng dư bậc hai, bình phương mọi thặng dư khác không rồi rút gọn. Với $p=5$:
+
+$$1^2=1,\quad 2^2=4,\quad 3^2=9\equiv4,\quad 4^2=16\equiv1.$$
+
+Với $p=7$:
+
+$$1^2=1,\quad 2^2=4,\quad 3^2=9\equiv2,\quad 4^2=16\equiv2,\quad 5^2=25\equiv4,\quad 6^2=36\equiv1.$$
+
+Với $p=11$, bình phương của $1,\dots,10$ rút gọn thành $1,4,9,5,3,3,5,9,4,1$, vì $16=11+5$, $25=22+3$, $36=33+3$, $49=44+5$, $64=55+9$, $81=77+4$ và $100=99+1$. Với $p=13$, bình phương của $1,\dots,12$ rút gọn thành $1,4,9,3,12,10,10,12,3,9,4,1$.
+
+| $p$ | thặng dư bậc hai | bất thặng dư |
+|---|---|---|
+| $5$ | $1,4$ | $2,3$ |
+| $7$ | $1,2,4$ | $3,5,6$ |
+| $11$ | $1,3,4,5,9$ | $2,6,7,8,10$ |
+| $13$ | $1,3,4,9,10,12$ | $2,5,6,7,8,11$ |
+
+Ở mỗi hàng, hai danh sách có cùng độ dài. Định lý sau giải thích điều này.
+
+:::theorem Một nửa số thặng dư khác không là số chính phương
+Modulo một số nguyên tố lẻ $p$ có đúng $(p-1)/2$ thặng dư bậc hai và $(p-1)/2$ bất thặng dư.
+
+:::proof
+Xét ánh xạ $x\mapsto x^2$ trên $p-1$ thặng dư khác không. Giả sử $x^2\equiv y^2\pmod p$. Khi đó $p\mid(x-y)(x+y)$, và vì $p$ nguyên tố nên $p\mid x-y$ hoặc $p\mid x+y$. Vậy $y\equiv x$ hoặc $y\equiv-x$. Hai thặng dư $x$ và $-x$ khác nhau, vì $x\equiv-x$ sẽ cho $p\mid 2x$, điều không thể xảy ra khi $p$ lẻ và $p\nmid x$. Do đó mỗi số chính phương có đúng hai căn bậc hai, ánh xạ là hai-một, và ảnh của nó có $(p-1)/2$ phần tử. $(p-1)/2$ thặng dư khác không còn lại là bất thặng dư.
+
+Chứng minh cũng cho thấy bình phương của $1,2,\dots,(p-1)/2$ đã liệt kê mỗi thặng dư bậc hai đúng một lần. Với $p=13$, đó là $1,4,9,3,12,10$.
+
+### Ký hiệu Legendre và tiêu chuẩn Euler
+
+:::definition Ký hiệu Legendre
+Với số nguyên tố lẻ $p$ và số nguyên $a$, **ký hiệu Legendre** là
+$$\left(\frac ap\right)=\begin{cases}1&\text{if }p\nmid a\text{ and }a\text{ is a quadratic residue mod }p,\\-1&\text{if }a\text{ is a non-residue mod }p,\\0&\text{if }p\mid a.\end{cases}$$
+
+Ký hiệu chỉ phụ thuộc vào $a$ modulo $p$. Theo bảng, $\left(\frac{2}{7}\right)=1$ và $\left(\frac{2}{11}\right)=-1$.
+
+:::theorem Tiêu chuẩn Euler
+Cho $p$ là số nguyên tố lẻ và $a$ là số nguyên. Khi đó
+$$a^{(p-1)/2}\equiv\left(\frac ap\right)\pmod p.$$
+
+:::proof
+Nếu $p\mid a$ thì cả hai vế bằng $0$. Giả sử $p\nmid a$ và đặt $t=a^{(p-1)/2}$. Theo định lý nhỏ Fermat, $t^2=a^{p-1}\equiv1$, nên $p\mid(t-1)(t+1)$ và $t\equiv1$ hoặc $t\equiv-1$. Nếu $a\equiv b^2$ là thặng dư thì $t\equiv b^{p-1}\equiv1$, lại theo định lý Fermat. Vậy cả $(p-1)/2$ thặng dư bậc hai đều là nghiệm của đa thức $x^{(p-1)/2}-1$ trên trường $\mathbb{F}_p$. Đa thức này có bậc $(p-1)/2$, nên có nhiều nhất $(p-1)/2$ nghiệm, do đó không có nghiệm nào khác. Một bất thặng dư $a$ không phải là nghiệm, nên $t\not\equiv1$, chỉ còn lại $t\equiv-1$.
+
+:::example Tiêu chuẩn Euler modulo 11
+Với $a=3$: $3^5=243=22\cdot11+1$, nên $3^5\equiv1$ và $\left(\frac{3}{11}\right)=1$. Quả thật $5^2=25\equiv3$.
+Với $a=2$: $2^5=32=3\cdot11-1$, nên $2^5\equiv-1$ và $\left(\frac{2}{11}\right)=-1$, khớp với bảng.
+
+Với $p$ lớn, việc liệt kê các số chính phương cần khoảng $p/2$ phép nhân, trong khi [phương pháp bình phương và nhân](#fermat) tính $a^{(p-1)/2}$ chỉ với khoảng $2\log_2p$ phép nhân.
+
+### Tính nhân tính
+
+:::theorem Ký hiệu có tính nhân tính
+Với mọi số nguyên tố lẻ $p$ và mọi số nguyên $a,b$,
+$$\left(\frac{ab}{p}\right)=\left(\frac ap\right)\left(\frac bp\right).$$
+
+:::proof
+Theo tiêu chuẩn Euler, $\left(\frac{ab}{p}\right)\equiv(ab)^{(p-1)/2}=a^{(p-1)/2}\,b^{(p-1)/2}\equiv\left(\frac ap\right)\left(\frac bp\right)\pmod p$. Cả hai vế thuộc $\{-1,0,1\}$, và hai số trong tập này đồng dư modulo $p\ge3$ thì bằng nhau.
+
+Nói bằng lời: thặng dư nhân thặng dư là thặng dư, thặng dư nhân bất thặng dư là bất thặng dư, và bất thặng dư nhân bất thặng dư là thặng dư.
+
+:::example Tích của hai bất thặng dư modulo 13
+$2^6=64=5\cdot13-1$, nên $\left(\frac{2}{13}\right)=-1$. Tiếp theo $5^2=25\equiv-1$, nên $5^6=(5^2)^3\equiv(-1)^3=-1$ và $\left(\frac{5}{13}\right)=-1$. Tính nhân tính cho
+$$\left(\frac{10}{13}\right)=(-1)(-1)=1,$$
+và quả thật $10$ có trong bảng: $6^2=36=2\cdot13+10$.
+
+Vậy để tính $\left(\frac ap\right)$, chỉ cần phân tích $a$ ra thừa số và biết giá trị của ký hiệu tại $-1$ và tại mỗi thừa số nguyên tố. [Bài tiếp theo](#reciprocity) cho một quy tắc với mỗi thừa số nguyên tố.
+
+### Khi nào $-1$ là số chính phương?
+
+Tiêu chuẩn Euler với $a=-1$ cho $\left(\frac{-1}{p}\right)\equiv(-1)^{(p-1)/2}$. Cả hai vế đều là $\pm1$, nên chúng bằng nhau:
+
+$$\left(\frac{-1}{p}\right)=(-1)^{(p-1)/2}=\begin{cases}1&\text{if }p\equiv1\pmod4,\\-1&\text{if }p\equiv3\pmod4.\end{cases}$$
+
+Bảng cho cùng kết quả: $-1\equiv4$ là số chính phương modulo $5$ và $-1\equiv12$ là số chính phương modulo $13$, còn $-1\equiv6$ modulo $7$ và $-1\equiv10$ modulo $11$ thì không.
+
+Điều này quyết định những số nguyên tố nào là tổng của hai bình phương. Giả sử một số nguyên tố lẻ thỏa mãn $p=x^2+y^2$ với các số nguyên $x,y$. Khi đó $p\nmid y$, vì nếu không thì $p$ cũng chia hết $x$ và $p^2\mid p$. Gọi $y^{-1}$ là một nghịch đảo của $y$ modulo $p$. Nhân $x^2\equiv-y^2$ với $(y^{-1})^2$ ta được $(xy^{-1})^2\equiv-1$. Vậy $-1$ là số chính phương và $p\equiv1\pmod4$. Chiều ngược lại cũng đúng.
+
+:::theorem Định lý hai bình phương của Fermat
+Một số nguyên tố lẻ $p$ là tổng của hai bình phương số nguyên khi và chỉ khi $p\equiv1\pmod4$.
+
+Chiều "tổng của hai bình phương kéo theo $p\equiv1\pmod4$" là lập luận ở trên. Ta phát biểu chiều còn lại mà không chứng minh; xem Dummit–Foote, *Abstract Algebra*, Mục 8.3, nơi nó được chứng minh bằng số nguyên Gauss. Ví dụ: $5=1^2+2^2$, $13=2^2+3^2$, $17=1^2+4^2$, trong khi $3,7,11,19$ không là tổng của hai bình phương.
+
+Câu hỏi này trở lại trong bài [đếm điểm](#finitepoints), nơi $\left(\frac{-1}{p}\right)$ quyết định đường tròn $x^2+y^2=1$ có bao nhiêu điểm trên $\mathbb{F}_p$, và trong bài [vành số nguyên](#integers), nơi nó quyết định cách $p$ phân tích trong $\mathbb{Z}[i]$.
+
+```python
+def legendre(a, p):
+    # tiêu chuẩn Euler: trả về 1, -1 hoặc 0
+    t = pow(a, (p - 1) // 2, p)
+    return -1 if t == p - 1 else t
+
+p = 13
+print(sorted({x * x % p for x in range(1, p)}))   # [1, 3, 4, 9, 10, 12]
+print([legendre(a, p) for a in range(1, p)])      # [1, -1, 1, 1, -1, -1, -1, -1, 1, 1, -1, 1]
+print([q for q in [5, 7, 11, 13, 17, 19] if legendre(-1, q) == 1])   # [5, 13, 17]
+```
+
+:::check
+$\left(\frac{6}{13}\right)$ bằng bao nhiêu?
+Dùng $6=2\cdot3$ và các giá trị $\left(\frac{2}{13}\right)=-1$, $\left(\frac{3}{13}\right)=1$.
+Theo tính nhân tính, $\left(\frac{6}{13}\right)=(-1)\cdot1=-1$. Bảng xác nhận $6$ không nằm trong $1,3,4,9,10,12$.
+-1
+
+:::exercise
+Dùng tiêu chuẩn Euler để quyết định $3$ có phải là thặng dư bậc hai modulo $17$ hay không, rồi xác nhận bằng cách liệt kê các số chính phương modulo $17$.
+Tính $3^8\bmod17$ bằng cách bình phương liên tiếp.
+$3^2=9$, $3^4=81=4\cdot17+13\equiv-4$, $3^8\equiv16\equiv-1$. Vậy $\left(\frac{3}{17}\right)=-1$ và $3$ là bất thặng dư. Bình phương của $1,\dots,8$ modulo $17$ là $1,4,9,16,8,2,15,13$, và $3$ không nằm trong số đó.
+
+:::exercise
+Liệt kê các số nguyên tố $p<30$ với $\left(\frac{-1}{p}\right)=1$ và viết mỗi số thành tổng của hai bình phương.
+Đó là các số nguyên tố $p\equiv1\pmod4$.
+Các số nguyên tố nhỏ hơn $30$ đồng dư $1$ modulo $4$ là $5,13,17,29$. Khi đó $5=1^2+2^2$, $13=2^2+3^2$, $17=1^2+4^2$ và $29=2^2+5^2$.
+
+### Tóm tắt
+
+- Modulo một số nguyên tố lẻ $p$, có đúng $(p-1)/2$ thặng dư khác không là số chính phương, vì $x\mapsto x^2$ là ánh xạ hai-một.
+- Ký hiệu Legendre $\left(\frac ap\right)$ bằng $1$, $-1$ hoặc $0$ tùy theo $a$ là thặng dư, bất thặng dư hay chia hết cho $p$.
+- Tiêu chuẩn Euler: $a^{(p-1)/2}\equiv\left(\frac ap\right)\pmod p$; chứng minh dùng định lý Fermat và cận số nghiệm của đa thức.
+- Ký hiệu có tính nhân tính, và $\left(\frac{-1}{p}\right)=1$ đúng khi $p\equiv1\pmod4$, tức là các số nguyên tố là tổng của hai bình phương.
+
+Bài tiếp theo dùng tính nhân tính và $\left(\frac{-1}{p}\right)$ để tính nhanh $\left(\frac ap\right)$ nhờ luật thuận nghịch bậc hai.
+
+## Luật thuận nghịch bậc hai | reciprocity | Quadratic reciprocity | Established
+
+[Bài trước](#quadres) đã định nghĩa ký hiệu Legendre $\left(\frac ap\right)$, chứng minh tiêu chuẩn Euler và chỉ ra rằng ký hiệu có tính nhân tính. Bài này phát biểu luật thuận nghịch bậc hai, liên hệ $\left(\frac pq\right)$ với $\left(\frac qp\right)$ cho hai số nguyên tố lẻ, cùng với hai luật bổ sung cho $-1$ và $2$. Với ba quy tắc này, mọi ký hiệu Legendre đều tính được bằng cách rút gọn lặp lại, giống như [thuật toán Euclid](#euclid).
+
+### Phát biểu
+
+:::theorem Luật thuận nghịch bậc hai
+Cho $p$ và $q$ là hai số nguyên tố lẻ phân biệt. Khi đó
+$$\left(\frac pq\right)\left(\frac qp\right)=(-1)^{\frac{p-1}{2}\cdot\frac{q-1}{2}}.$$
+**Luật bổ sung thứ nhất:** $\left(\frac{-1}{p}\right)=(-1)^{(p-1)/2}$.
+**Luật bổ sung thứ hai:** $\left(\frac{2}{p}\right)=(-1)^{(p^2-1)/8}$.
+
+Số mũ $\frac{p-1}{2}\cdot\frac{q-1}{2}$ lẻ đúng khi cả $\frac{p-1}{2}$ và $\frac{q-1}{2}$ đều lẻ, tức là khi $p\equiv q\equiv3\pmod4$. Vậy luật chính nói rằng:
+
+$$\left(\frac pq\right)=\begin{cases}-\left(\frac qp\right)&\text{if }p\equiv q\equiv3\pmod4,\\\phantom{-}\left(\frac qp\right)&\text{otherwise.}\end{cases}$$
+
+Luật bổ sung thứ nhất đã được chứng minh trong bài trước. Với luật thứ hai, $(p^2-1)/8$ chẵn khi $p\equiv\pm1\pmod8$ và lẻ khi $p\equiv\pm3\pmod8$. Chẳng hạn $p=7$: $(49-1)/8=6$, nên $\left(\frac27\right)=1$, và quả thật $3^2=9\equiv2\pmod7$. Với $p=5$: $(25-1)/8=3$, nên $\left(\frac25\right)=-1$.
+
+| $p\bmod 8$ | $1$ | $3$ | $5$ | $7$ |
+|---|---|---|---|---|
+| $\left(\frac{-1}{p}\right)$ | $1$ | $-1$ | $1$ | $-1$ |
+| $\left(\frac{2}{p}\right)$ | $1$ | $-1$ | $-1$ | $1$ |
+
+### Tính toán bằng luật thuận nghịch
+
+Phương pháp: rút gọn số ở trên modulo số nguyên tố ở dưới, phân tích nó ra thừa số, tách ký hiệu theo tính nhân tính, áp dụng các luật bổ sung cho $-1$ và $2$, và lật mỗi số nguyên tố lẻ bằng luật thuận nghịch. Mỗi lần lật làm các số nhỏ đi.
+
+:::example Ký hiệu (3/7)
+Cả $3$ và $7$ đều đồng dư $3$ modulo $4$, nên dấu đổi:
+$$\left(\frac37\right)=-\left(\frac73\right)=-\left(\frac13\right)=-1,$$
+do $7\equiv1\pmod3$. Kiểm tra bằng tiêu chuẩn Euler: $3^3=27=4\cdot7-1\equiv-1\pmod7$. Kiểm tra bằng cách bình phương: các số chính phương modulo $7$ là $1,2,4$, và $3$ không nằm trong số đó.
+
+:::example Ký hiệu (5/11)
+Ở đây $5\equiv1\pmod4$, nên dấu không đổi:
+$$\left(\frac5{11}\right)=\left(\frac{11}5\right)=\left(\frac15\right)=1,$$
+do $11\equiv1\pmod5$. Kiểm tra bằng tiêu chuẩn Euler: $5^2=25\equiv3$, $5^4\equiv9$, $5^5\equiv45=4\cdot11+1\equiv1\pmod{11}$. Kiểm tra bằng cách bình phương: $4^2=16\equiv5\pmod{11}$.
+
+:::example Ký hiệu (30/67)
+Modulo $67$ là số nguyên tố. Phân tích $30=2\cdot3\cdot5$ và dùng tính nhân tính:
+$$\left(\frac{30}{67}\right)=\left(\frac{2}{67}\right)\left(\frac{3}{67}\right)\left(\frac{5}{67}\right).$$
+Vì $67=8\cdot8+3$, luật bổ sung thứ hai cho $\left(\frac{2}{67}\right)=-1$.
+Cả $3$ và $67$ đều đồng dư $3$ modulo $4$, nên $\left(\frac{3}{67}\right)=-\left(\frac{67}{3}\right)=-\left(\frac13\right)=-1$, do $67=22\cdot3+1$.
+Vì $5\equiv1\pmod4$, $\left(\frac{5}{67}\right)=\left(\frac{67}{5}\right)=\left(\frac25\right)=-1$, do $67=13\cdot5+2$.
+Tích bằng $(-1)(-1)(-1)=-1$, nên $30$ không là số chính phương modulo $67$.
+
+Kết quả cuối có thể kiểm tra bằng tiêu chuẩn Euler. Ta cần $30^{33}\bmod 67$, và $33=32+1$. Bình phương liên tiếp, rút gọn sau mỗi bước:
+
+$$30^2=900=13\cdot67+29,\quad 29^2=841=12\cdot67+37,\quad 37^2=1369=20\cdot67+29.$$
+
+Vậy $30^2\equiv29$, $30^4\equiv37$, $30^8\equiv29$, $30^{16}\equiv37$ và $30^{32}\equiv29$. Khi đó
+
+$$30^{33}\equiv29\cdot30=870=13\cdot67-1\equiv-1\pmod{67},$$
+
+khớp với phép tính bằng luật thuận nghịch.
+
+### Vì sao luật đúng: bổ đề Gauss
+
+Ta phát biểu luật chính mà không chứng minh. Ireland–Rosen, *A Classical Introduction to Modern Number Theory*, Chương 5, cho một chứng minh đầy đủ. Một con đường cổ điển đi qua bổ đề sau, mà ta cũng phát biểu không chứng minh.
+
+:::theorem Bổ đề Gauss
+Cho $p$ là số nguyên tố lẻ và $p\nmid a$. Rút gọn mỗi số $a,2a,3a,\dots,\frac{p-1}{2}a$ về thặng dư của nó trong $\{1,\dots,p-1\}$, và gọi $\mu$ là số các thặng dư này lớn hơn $p/2$. Khi đó $\left(\frac ap\right)=(-1)^\mu$.
+
+:::example Bổ đề Gauss với a = 2, p = 7
+Các bội là $2,4,6$. Hai trong số đó, $4$ và $6$, lớn hơn $7/2$. Vậy $\mu=2$ và $\left(\frac27\right)=(-1)^2=1$, như đã tìm ở trên.
+
+:::note Ký hiệu
+$\lfloor x\rfloor$, **phần nguyên** của $x$, là số nguyên lớn nhất không vượt quá $x$. Vậy $\lfloor7/4\rfloor=1$ và $\lfloor3\rfloor=3$.
+
+Bổ đề Gauss chứng minh luật bổ sung thứ hai. Với $a=2$, các bội $2,4,\dots,p-1$ đã ở dạng rút gọn. Có $\frac{p-1}{2}$ bội như vậy, và số bội không vượt quá $p/2$ là $\lfloor p/4\rfloor$. Vậy $\mu=\frac{p-1}{2}-\lfloor p/4\rfloor$. Viết $p=8k+r$:
+
+| $p$ | $\frac{p-1}{2}$ | $\lfloor p/4\rfloor$ | $\mu$ | $\left(\frac2p\right)$ |
+|---|---|---|---|---|
+| $8k+1$ | $4k$ | $2k$ | $2k$ | $1$ |
+| $8k+3$ | $4k+1$ | $2k$ | $2k+1$ | $-1$ |
+| $8k+5$ | $4k+2$ | $2k+1$ | $2k+1$ | $-1$ |
+| $8k+7$ | $4k+3$ | $2k+1$ | $2k+2$ | $1$ |
+
+Đây chính là hàng thứ hai của bảng ở mục đầu. Luật chính suy ra từ bổ đề Gauss bằng một phép đếm điểm nguyên; xem tài liệu dẫn ở trên.
+
+### Ký hiệu Jacobi
+
+Luật thuận nghịch như đã phát biểu đòi hỏi số ở dưới là số nguyên tố, nên mỗi bước đều cần phân tích ra thừa số. Ký hiệu Jacobi bỏ đi yêu cầu này.
+
+:::definition Ký hiệu Jacobi
+Cho $n$ là số nguyên dương lẻ với phân tích ra thừa số nguyên tố $n=p_1p_2\cdots p_k$ (các số nguyên tố được lặp lại khi cần). Với số nguyên $a$, **ký hiệu Jacobi** là
+$$\left(\frac an\right)=\left(\frac a{p_1}\right)\left(\frac a{p_2}\right)\cdots\left(\frac a{p_k}\right).$$
+
+Ký hiệu Jacobi có tính nhân tính theo $a$ và tuân theo cùng luật thuận nghịch và các luật bổ sung với $m,n$ dương, lẻ và nguyên tố cùng nhau (Ireland–Rosen, Chương 5). Vì vậy nó có thể tính bằng cách rút gọn và lật mà không cần phân tích số ở dưới.
+
+:::warning Ký hiệu Jacobi bằng 1 không có nghĩa là số chính phương
+Nếu $\left(\frac an\right)=-1$ thì $a$ không là số chính phương modulo $n$, vì nó không là số chính phương modulo một $p_i$ nào đó. Chiều ngược lại sai. Với $n=15$: $\left(\frac2{15}\right)=\left(\frac23\right)\left(\frac25\right)=(-1)(-1)=1$, nhưng các số chính phương modulo $15$ là $0,1,4,6,9,10$, và $2$ không nằm trong số đó.
+
+### Ứng dụng: căn bậc hai nào tồn tại
+
+Luật thuận nghịch quyết định $x^2\equiv a\pmod p$ có giải được hay không mà không cần tìm $x$. Chẳng hạn $x^2\equiv30\pmod{67}$ vô nghiệm theo phép tính ở trên. Theo chiều ngược lại, $x^2\equiv10\pmod{89}$ có nghiệm: $89=11\cdot8+1$ cho $\left(\frac2{89}\right)=1$, và $\left(\frac5{89}\right)=\left(\frac{89}5\right)=\left(\frac45\right)=1$. Tìm kiếm cho $30^2=900=10\cdot89+10$.
+
+Đây là thông tin địa phương được dùng trong [bài nguyên lý địa phương–toàn cục](#localglobal). Cho $p$ là số nguyên tố lẻ và xét dạng toàn phương $x^2+y^2-pz^2$, tức là [đường conic](#conics) $x^2+y^2=p$ sau khi thuần nhất hóa.
+
+- Nếu $\left(\frac{-1}{p}\right)=-1$, lập luận dùng ở đó cho $p=3$ áp dụng nguyên văn: một không điểm nguyên thủy trong $\mathbb{Z}_p$ buộc $x\equiv y\equiv0$, rồi $p\mid z$, mâu thuẫn. Vậy không có không điểm trong $\mathbb{Q}_p$ và không có điểm hữu tỉ. Trường hợp này gồm $p=3,7,11,19$.
+- Nếu $\left(\frac{-1}{p}\right)=1$, lấy $c$ với $c^2\equiv-1\pmod p$. [Bổ đề Hensel](#hensel) áp dụng cho $x^2+1$ tại $c$ (đạo hàm $2c$ không chia hết cho $p$) cho $x\in\mathbb{Z}_p$ với $x^2+1=0$, nên $(x,1,0)$ là một không điểm trong $\mathbb{Q}_p$. Thực ra đường conic này có điểm hữu tỉ, vì $p$ là tổng của hai bình phương theo [định lý Fermat](#quadres): $(1,2)$ với $p=5$ và $(2,3)$ với $p=13$.
+
+Vậy điều kiện địa phương tại $p$ của họ này đúng bằng giá trị của một ký hiệu Legendre, và luật thuận nghịch tính được nó.
+
+```python
+def legendre(a, p):
+    # tiêu chuẩn Euler
+    t = pow(a, (p - 1) // 2, p)
+    return -1 if t == p - 1 else t
+
+odd_primes = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31]
+ok = all(legendre(p, q) * legendre(q, p) == (-1) ** ((p - 1) // 2 * ((q - 1) // 2))
+         for p in odd_primes for q in odd_primes if p != q)
+print(ok)                                     # True
+print(legendre(30, 67), pow(30, 33, 67))      # -1 66
+```
+
+:::check
+$\left(\frac{7}{19}\right)$ bằng bao nhiêu?
+Cả hai số nguyên tố đều đồng dư $3$ modulo $4$; lật, rút gọn $19$ modulo $7$, rồi lật lần nữa.
+$\left(\frac7{19}\right)=-\left(\frac{19}7\right)=-\left(\frac57\right)=-\left(\frac75\right)=-\left(\frac25\right)=-(-1)=1$. Quả thật $8^2=64=3\cdot19+7$.
+1
+
+:::exercise
+Chứng minh rằng với số nguyên tố $p>3$, $\left(\frac{-3}{p}\right)=1$ đúng khi $p\equiv1\pmod3$.
+Viết $\left(\frac{-3}p\right)=\left(\frac{-1}p\right)\left(\frac3p\right)$ và áp dụng luật thuận nghịch cho $\left(\frac3p\right)$.
+Vì $\frac{3-1}{2}=1$, luật thuận nghịch cho $\left(\frac3p\right)=(-1)^{(p-1)/2}\left(\frac p3\right)$. Luật bổ sung thứ nhất cho $\left(\frac{-1}p\right)=(-1)^{(p-1)/2}$. Nhân lại, $\left(\frac{-3}p\right)=(-1)^{p-1}\left(\frac p3\right)=\left(\frac p3\right)$, bằng $1$ nếu $p\equiv1\pmod3$ và bằng $\left(\frac23\right)=-1$ nếu $p\equiv2\pmod3$. Ví dụ: $p=7$, $2^2=4\equiv-3\pmod7$.
+
+:::exercise
+Quyết định $x^2\equiv21\pmod{53}$ có nghiệm hay không, rồi xác nhận bằng cách tìm một nghiệm hoặc bằng tiêu chuẩn Euler.
+$53$ là số nguyên tố và $53\equiv1\pmod4$, nên không có lần đổi dấu nào.
+$\left(\frac{21}{53}\right)=\left(\frac3{53}\right)\left(\frac7{53}\right)=\left(\frac{53}3\right)\left(\frac{53}7\right)=\left(\frac23\right)\left(\frac47\right)=(-1)(1)=-1$, do $53=17\cdot3+2$ và $53=7\cdot7+4$. Vậy phương trình vô nghiệm. Tiêu chuẩn Euler cho cùng kết quả: $21^{26}\equiv-1\pmod{53}$.
+
+### Tóm tắt
+
+- Luật thuận nghịch: với hai số nguyên tố lẻ phân biệt, $\left(\frac pq\right)=\left(\frac qp\right)$ trừ khi $p\equiv q\equiv3\pmod4$, khi đó $\left(\frac pq\right)=-\left(\frac qp\right)$.
+- Các luật bổ sung: $\left(\frac{-1}p\right)=(-1)^{(p-1)/2}$ và $\left(\frac2p\right)=1$ đúng khi $p\equiv\pm1\pmod8$.
+- Phân tích, rút gọn và lật cho phép tính mọi ký hiệu Legendre, chẳng hạn $\left(\frac{30}{67}\right)=-1$; tiêu chuẩn Euler xác nhận kết quả.
+- Bổ đề Gauss chứng minh luật bổ sung thứ hai; ký hiệu Jacobi mở rộng các quy tắc cho số ở dưới là hợp số lẻ, nhưng giá trị $1$ không còn bảo đảm số chính phương.
+- Tính giải được của $x^2+y^2=pz^2$ trong $\mathbb{Q}_p$ được quyết định bởi $\left(\frac{-1}{p}\right)$.
+
+Chặng tiếp theo cố định một số nguyên tố và đo độ lớn của một số bằng số lần số nguyên tố đó chia hết nó. Chặng bắt đầu với [định giá](#valuation).
