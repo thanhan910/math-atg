@@ -6,6 +6,11 @@ Bài giảng này mở đầu giai đoạn hình học số học. Ta lấy mộ
 
 ### Tập nghiệm phụ thuộc vào hệ số
 
+:::note Ký hiệu
+- $K^n$ là tập các danh sách gồm $n$ phần tử của $K$.
+- $\mathbb{Z}/m$ là cách viết gọn của $\mathbb{Z}/m\mathbb{Z}$, các thặng dư modulo $m$.
+- $A\subset B$ nói rằng mọi phần tử của $A$ cũng thuộc $B$.
+
 :::definition Tập nghiệm
 Cho $f_1,\dots,f_k$ là các đa thức theo $x_1,\dots,x_n$ với hệ số hữu tỉ. Với một hệ số $K$ chứa $\mathbb{Q}$ (chẳng hạn $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$ hoặc $\mathbb{Q}_p$), **tập nghiệm trên $K$** là $X(K)=\{(a_1,\dots,a_n)\in K^n : f_1(a)=\dots=f_k(a)=0\}$. Khi các hệ số là số nguyên, cùng định nghĩa này có nghĩa trên $\mathbb{Z}$, trên $\mathbb{Z}_p$ và trên các thặng dư $\mathbb{Z}/m$.
 
@@ -303,6 +308,9 @@ Bản đồ affine cho cùng tổng số: $p^2$ điểm với $z\neq0$, cộng v
 
 Với $p=2$, vô hướng khác không duy nhất là $1$, nên mỗi điểm là một vectơ khác không của $\mathbb{F}_2^3$, và có $2^3-1=7$ điểm. Mỗi đường thẳng $aX+bY+cZ=0$ cũng được cho bởi một vectơ khác không $(a,b,c)$, nên có 7 đường thẳng, và mỗi đường thẳng có $2+1=3$ điểm. Cấu hình này được gọi là **mặt phẳng Fano**.
 
+:::note Ký hiệu
+$\#S$ là số phần tử của tập hữu hạn $S$. Nó có cùng nghĩa với $|S|$.
+
 | $p$ | $\#\mathbb{P}^1(\mathbb{F}_p)$ | $\#\mathbb{P}^2(\mathbb{F}_p)$ |
 |---|---|---|
 | 2 | 3 | 7 |
@@ -420,6 +428,9 @@ Với $x^2+y^2=3$ trên $\mathbb{F}_5$, cách duy nhất để viết $3$ thành
 
 ### Điểm kỳ dị và định lý Bézout
 
+:::note Ký hiệu
+$\frac{\partial f}{\partial x}$ là **đạo hàm riêng**: lấy đạo hàm của $f$ theo $x$ và coi $y$ là hằng số. Với $f=x^2y+y^3$ ta được $\frac{\partial f}{\partial x}=2xy$ và $\frac{\partial f}{\partial y}=x^2+3y^2$. Viết $(P)$ phía sau nghĩa là tính giá trị tại điểm $P$.
+
 :::definition Điểm kỳ dị
 Cho $f(x,y)$ là một đa thức khác hằng và $C=V(f)$ là đường cong phẳng mà nó xác định. Một điểm $P$ của $C$ là **kỳ dị** (singular) nếu
 $$\frac{\partial f}{\partial x}(P)=\frac{\partial f}{\partial y}(P)=0.$$
@@ -477,6 +488,9 @@ Theo [định lý Ostrowski](#ostrowski), mọi giá trị tuyệt đối không
 
 :::definition Tính giải được địa phương
 Một hệ phương trình đa thức với hệ số hữu tỉ được gọi là **giải được địa phương** (locally solvable) nếu nó có một nghiệm trong $\mathbb{R}$ và một nghiệm trong $\mathbb{Q}_p$ với mọi số nguyên tố $p$. Đối với một phương trình thuần nhất, "nghiệm" nghĩa là một nghiệm khác nghiệm toàn không.
+
+:::note Ký hiệu
+$P\Longrightarrow Q$ nói rằng nếu $P$ đúng thì $Q$ đúng. Nó không khẳng định gì theo chiều ngược lại. Mũi tên ngắn $P\Rightarrow Q$ có cùng nghĩa.
 
 Vì $\mathbb{Q}\subset\mathbb{R}$ và $\mathbb{Q}\subset\mathbb{Q}_p$, mọi nghiệm hữu tỉ đều là một nghiệm địa phương tại mọi chỗ. Vậy:
 
@@ -823,6 +837,9 @@ Trong suốt bài, $E:y^2=x^3+ax+b$ với $a,b$ nguyên và $4a^3+27b^2\neq0$.
 
 ### Định lý Mordell–Weil
 
+:::note Ký hiệu
+$nP$ là $P+P+\dots+P$ với $n$ số hạng, dùng phép cộng điểm trên đường cong. Nó không nhân các tọa độ với $n$. Điểm vô cùng $O$ là phần tử đơn vị, nên $0P=O$ và $(-n)P=-(nP)$.
+
 :::definition Điểm xoắn; nhóm con xoắn
 Một điểm $P\in E(\mathbb{Q})$ có **cấp hữu hạn** $n$ nếu $n$ là số nguyên dương nhỏ nhất với $nP=O$. Các điểm có cấp hữu hạn là các **điểm xoắn** (torsion points). Chúng tạo thành một nhóm con $E(\mathbb{Q})_{\mathrm{tors}}$, vì $mP=O$ và $nQ=O$ cho $mn(P+Q)=O$ trong một nhóm abel.
 
@@ -1014,6 +1031,11 @@ Các phần tử khả nghịch duy nhất là $\pm1$, vì $a^2+5b^2=1$ buộc $
 :::theorem Các iđêan phân tích duy nhất
 Trong vành số nguyên $\mathcal{O}_K$ của một trường số bất kỳ, mọi iđêan khác không và khác $\mathcal{O}_K$ là tích của các iđêan nguyên tố, duy nhất sai khác thứ tự. Các vành có tính chất này (và một vài tính chất tương đương) được gọi là **miền Dedekind** (Dedekind domain). Ta thừa nhận định lý này không chứng minh (Marcus, *Number Fields*, Chương 3; Neukirch, *Algebraic Number Theory*, Chương I).
 
+:::note Ký hiệu
+- $\mathfrak p$ và $\mathfrak q$ là các chữ p và q viết theo kiểu Fraktur. Chúng là tên của các iđêan.
+- $(a,b)$ ở đây là iđêan sinh bởi $a$ và $b$, tức tập mọi $ra+sb$ với $r,s$ thuộc vành. Nó không phải là một điểm.
+- Tích $\mathfrak p\mathfrak q$ là iđêan sinh bởi mọi tích $xy$ với $x\in\mathfrak p$ và $y\in\mathfrak q$.
+
 Trong $\mathbb{Z}[\sqrt{-5}]$ đặt $\mathfrak p=(2,1+\sqrt{-5})$, $\mathfrak q=(3,1+\sqrt{-5})$ và $\mathfrak q'=(3,1-\sqrt{-5})$. Khi đó $(2)=\mathfrak p^2$, $(3)=\mathfrak q\mathfrak q'$, $(1+\sqrt{-5})=\mathfrak p\mathfrak q$ và $(1-\sqrt{-5})=\mathfrak p\mathfrak q'$, nên cả hai cách phân tích của 6 đều được làm mịn thành $(6)=\mathfrak p^2\mathfrak q\mathfrak q'$. Ta kiểm tra đẳng thức đầu tiên. Iđêan $\mathfrak p^2$ được sinh bởi các tích $4$, $2+2\sqrt{-5}$ và $(1+\sqrt{-5})^2=-4+2\sqrt{-5}$. Cả ba đều là bội của 2, nên $\mathfrak p^2\subseteq(2)$. Ngược lại $(2+2\sqrt{-5})-(-4+2\sqrt{-5})=6$ nằm trong $\mathfrak p^2$, và do đó $6-4=2$ cũng vậy. Vậy $\mathfrak p^2=(2)$.
 
 ### Các số nguyên tố phân tích thế nào trong $\mathbb{Z}[i]$
@@ -1103,6 +1125,9 @@ Nếu hai giá trị tuyệt đối tương đương thì $|\alpha|_{\sigma_2}=|
 **Chuẩn** (norm) $N(\alpha)=\sigma_1(\alpha)\sigma_2(\alpha)=a^2-2b^2$ kết hợp hai chỗ bằng phép nhân, cũng như vết $\sigma_1(\alpha)+\sigma_2(\alpha)=2a$ kết hợp chúng bằng phép cộng. Chuẩn có tính nhân: $N(\alpha\beta)=N(\alpha)N(\beta)$, vì mỗi $\sigma_i$ bảo toàn tích.
 
 ### Các chỗ hữu hạn: các số nguyên tố phân tích thế nào trong $\mathbb{Z}[\sqrt2]$
+
+:::note Ký hiệu
+Trong mục này $\pi$ là tên của một phần tử nguyên tố của vành $\mathbb{Z}[\sqrt2]$. Nó không phải là số $3.14159\dots$
 
 Vành $\mathbb{Z}[\sqrt2]=\{a+b\sqrt2: a,b\in\mathbb{Z}\}$ đóng vai trò các số nguyên bên trong $K$. Ta thừa nhận không chứng minh rằng nó có phân tích duy nhất thành các phần tử nguyên tố, sai khác các phần tử khả nghịch (các phần tử có chuẩn $\pm1$, chẳng hạn $1+\sqrt2$, có chuẩn bằng $1-2=-1$). Với mỗi phần tử nguyên tố $\pi$ có một định giá $v_\pi(\alpha)$, là số mũ của $\pi$ trong $\alpha$, và một chỗ hữu hạn đo tính chia hết cho $\pi$. Các chỗ nằm trên một số nguyên tố hữu tỉ $p$ đến từ các phần tử nguyên tố chia hết $p$. Ta kiểm tra ba số nguyên tố.
 

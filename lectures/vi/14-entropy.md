@@ -9,6 +9,11 @@ Với các xác suất $p_i\ge0$ thỏa $\sum_i p_i=1$, đặt
 $$H(p)=-\sum_{i:p_i>0} p_i\log_2 p_i.$$
 Khi quan sát một kết quả có xác suất $p_i$, ta nhận $-\log_2 p_i$ bit. Kỳ vọng gán trọng số $p_i$ cho lượng này. Theo quy ước liên tục tại không, $0\log_2 0=0$.
 
+:::note Ký hiệu
+- $H(p)$ là entropy trong chặng này. Trong bài [Độ cao](#heights), cùng chữ cái đó chỉ độ cao của một số.
+- $\ln x$ là logarit tự nhiên, cơ số $e\approx2.718$. Nó liên hệ với bit qua $\ln x=\ln2\cdot\log_2x$.
+- $p\otimes q$ là phân phối của một cặp độc lập. Các xác suất của nó là các tích $p_iq_j$.
+
 ### Vì sao phân phối đều đạt cực đại?
 
 :::theorem

@@ -49,6 +49,9 @@ Fix a vector $g$. Project $x$ to $g\cdot x$ and cut at $t$, putting values below
 
 $$W_g(I)=\max_{x\in I}g\cdot x-\min_{x\in I}g\cdot x.$$
 
+:::note Notation
+$\int_{\mathbb R}f(t)\,dt$ is the integral over the whole real line, also written $\int_{-\infty}^{\infty}f(t)\,dt$.
+
 For a product $Y$ of independent labels, let $r(t)$ be the flattening rank, taking rank one outside the projected range. Crossing sizes multiply. Their logarithms add, so integration gives
 
 $$\int_{\mathbb R}\log_2 r(t)\,dt=\sum_j W_g(I_j)\log_2 d_j.$$
@@ -120,6 +123,9 @@ $$a=(1-\epsilon^2)\frac{q-\log_2(1+\epsilon/\sqrt{1-\epsilon^2})}{q+b}.$$
 
 :::theorem Common layout bound
 $$C\ge n w(Y)-\Delta(S)\log_2(m/a).$$
+
+:::note Notation
+In the proof, $Z_{\mathrm{cut}}$ is the flattening of $Z$ across the chosen cut, where $Z$ is the whole sum of $m$ terms.
 
 :::proof
 Fix a direction and threshold separating the sites into two nonempty groups. Let $r$ be the rank of one copy of the target on this cut and $B$ the number of crossing wire bits in the layout. The lower bound concerns the whole sum. Subadditivity gives the other inequality.

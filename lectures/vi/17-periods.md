@@ -11,6 +11,9 @@ Tích phân một dạng vi phân đóng trên một chu trình kín cho một c
 
 ### Lưới $\Lambda=\mathbb Z+\tau\mathbb Z$
 
+:::note Ký hiệu
+Với số phức $\tau=x+iy$, trong đó $x,y$ là số thực, $\operatorname{Im}\tau=y$ là phần ảo và $\bar\tau=x-iy$ là số phức liên hợp. Tương tự, $dz=dx+i\,dy$ và $d\bar z=dx-i\,dy$.
+
 Chọn $\operatorname{Im}\tau>0$. Đồng nhất hai số phức khi hiệu thuộc $\Lambda$. Không gian thương $E=\mathbb C/\Lambda$ là xuyến phức. Các cạnh đối của hình bình hành cơ sở được dán lại. Vì vậy hai đường từ không đến $1$ và từ không đến $\tau$ trở thành các vòng $a,b$.
 
 Tịnh tiến theo một phần tử lưới giữ nguyên $dz$, nên vi phân này xác định trên xuyến. Hai chu kỳ là $1,\tau$. Vi phân liên hợp $d\bar z$ cho $1,\bar\tau$. Đặt các chu trình theo hàng ta được
@@ -33,6 +36,12 @@ Hệ sinh trở thành $1,\tau+1$. Trừ phần tử thứ nhất khỏi phần 
 ## Từ phân rã đến lọc Hodge | hodge | From a decomposition to a Hodge filtration | Established
 
 Trong [ma trận chu kỳ](#periods), hai cột liên hợp sinh hai đường thẳng phức phân biệt. Đây là đại số tuyến tính đằng sau cấu trúc Hodge trọng số một đơn giản nhất.
+
+:::note Ký hiệu
+- Trong $V^{p,q}$, các chữ $p,q$ là hai nhãn nguyên. Chúng không phải số nguyên tố, cũng không phải số mũ.
+- $V\otimes_{\mathbb Q}\mathbb C$ là tích tensor trên $\mathbb Q$: các thừa số hữu tỉ có thể chuyển qua dấu $\otimes$. Trong một cơ sở, nó thay các tọa độ hữu tỉ bằng tọa độ phức.
+- $\overline{V^{p,q}}$ là tập các liên hợp phức của các vectơ trong $V^{p,q}$.
+- $\mathbb C(1,\tau)$ là tập các bội phức của vectơ $(1,\tau)$.
 
 :::definition Cấu trúc Hodge hữu tỉ thuần
 Bắt đầu với không gian vectơ hữu tỉ hữu hạn chiều $V$. Phức hóa $V_{\mathbb C}=V\otimes_{\mathbb Q}\mathbb C$ cho phép hệ số phức theo cơ sở hữu tỉ. Cấu trúc thuần trọng số $n$ là một phân rã

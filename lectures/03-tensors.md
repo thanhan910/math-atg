@@ -16,6 +16,9 @@ slices
 
 ### See a rule inside the array
 
+:::definition Site
+A **site** is one index slot of an array. An array of order three has three sites, often named $A,B,C$ or numbered $1,2,3$. In later stages each site is also a point in the plane.
+
 Give each site a list of numbers $x_i,y_j,z_k$. Multiply one choice from each list, weight the product by the corresponding entry and add all terms. Only three products survive for our equality array.
 
 $$\sum_{i,j,k} D_{ijk}x_i y_j z_k=x_0y_0z_0+x_1y_1z_1+x_2y_2z_2.$$
@@ -188,6 +191,11 @@ The next lecture uses contraction to read matrix multiplication itself as a sing
 This lecture defines a single three-index tensor that encodes the multiplication of $n\times n$ matrices. It uses [the tensor product](#tensor) to build the tensor and [contraction](#contraction) to read it. The main result says that a way of multiplying matrices with $r$ multiplications is the same thing as writing this tensor as a sum of $r$ simple tensors, so the cost of matrix multiplication becomes a question about [tensor rank](#flatten).
 
 ### Matrix units and the definition
+
+:::note Notation
+- $\mathbb{Q}$ is the set of rational numbers (fractions of integers). $\mathbb{C}$ is the set of complex numbers $a+bi$ with $a,b\in\mathbb{R}$ and $i^2=-1$.
+- A **field** $F$ is a number system in which we can add, subtract, multiply, and divide by anything except zero. The full definition is in [a later lecture](#fields).
+- $x\mapsto f(x)$ names the function that sends the input $x$ to the output $f(x)$.
 
 Fix a field $F$ (for example $\mathbb{Q}$, $\mathbb{R}$ or $\mathbb{C}$) and an integer $n\ge1$. Let $F^{n\times n}$ be the vector space of $n\times n$ matrices. Its dimension is $n^2$.
 

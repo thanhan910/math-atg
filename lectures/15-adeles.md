@@ -9,6 +9,9 @@ A completion $K_v$ contains an isometric dense copy of $K$ and every Cauchy sequ
 
 ### Why restrict the product $\prod_p\mathbb Q_p$?
 
+:::note Notation
+$\prod_p\mathbb Q_p$ is a product of sets, not of numbers. Its elements are the lists $(x_2,x_3,x_5,\ldots)$ with one component $x_p\in\mathbb Q_p$ for each prime $p$.
+
 :::definition Rational adele
 An adele is a tuple $(x_\infty,x_2,x_3,\ldots)$ with one component per place and $x_p\in\mathbb Z_p$ for all but finitely many primes. This restricted product is denoted by $\mathbb A_\mathbb Q$. Its basic open sets specify open conditions at finitely many places including infinity and require integrality elsewhere.
 
@@ -68,6 +71,9 @@ For a nonzero array $T=(t_i)$ of rational coefficients define
 $$F_\infty(T)=\sqrt{\sum_i |t_i|^2},\qquad F_p(T)=\max_i |t_i|_p,$$
 $$h(T)=\ln F_\infty(T)+\sum_p\ln F_p(T).$$
 Only finitely many primes occur in the numerators or denominators of nonzero entries. Elsewhere the maximum is one.
+
+:::note Notation
+$F_p(T)$ and $F_\infty(T)$ are numbers: the size of $T$ measured at the prime $p$ and at infinity. They are unrelated to the finite field $\mathbb F_p$.
 
 ### Why $h(cT)=h(T)$
 

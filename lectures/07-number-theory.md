@@ -385,6 +385,9 @@ The coprimality hypothesis matters. The system $x\equiv0\pmod2$, $x\equiv1\pmod4
 
 ### Z/15 as a product
 
+:::note Notation
+$A\times B$ is the set of pairs $(a,b)$ with $a\in A$ and $b\in B$. For residues, pairs are added and multiplied entry by entry.
+
 The theorem says more than "a solution exists". Reducing modulo $3$ and modulo $5$ defines a map
 
 $$\varphi:\mathbb{Z}/15\mathbb{Z}\to\mathbb{Z}/3\mathbb{Z}\times\mathbb{Z}/5\mathbb{Z},\qquad x\mapsto(x\bmod3,\ x\bmod5).$$
@@ -459,6 +462,9 @@ The list $3,6,2,5,1,4$ contains each of $1,\dots,6$ exactly once.
 
 :::theorem Fermat's little theorem
 Let $p$ be prime and $a$ an integer with $p\nmid a$. Then $a^{p-1}\equiv1\pmod p$. For every integer $a$, $a^p\equiv a\pmod p$.
+
+:::note Notation
+$n!$, read "$n$ factorial", is the product $1\cdot2\cdots n$. So $4!=24$, and $(p-1)!=1\cdot2\cdots(p-1)$. By convention $0!=1$.
 
 :::proof
 By the permutation lemma, $a\cdot1,a\cdot2,\dots,a\cdot(p-1)$ are $1,2,\dots,p-1$ in some order modulo $p$. Multiply all of them: $a^{p-1}\cdot(p-1)!\equiv(p-1)!\pmod p$. Each factor of $(p-1)!$ is coprime to $p$, so $(p-1)!$ is invertible modulo $p$. Cancel it to get $a^{p-1}\equiv1$. Multiplying by $a$ gives $a^p\equiv a$; when $p\mid a$ both sides are $0$ modulo $p$.
@@ -759,6 +765,9 @@ Let $p$ be an odd prime and $p\nmid a$. Reduce each of $a,2a,3a,\dots,\frac{p-1}
 :::example Gauss's lemma for a = 2, p = 7
 The multiples are $2,4,6$. Two of them, $4$ and $6$, exceed $7/2$. So $\mu=2$ and $\left(\frac27\right)=(-1)^2=1$, as found above.
 
+:::note Notation
+$\lfloor x\rfloor$, the **floor** of $x$, is the largest integer that is at most $x$. So $\lfloor7/4\rfloor=1$ and $\lfloor3\rfloor=3$.
+
 Gauss's lemma proves the second supplement. For $a=2$ the multiples $2,4,\dots,p-1$ are already reduced. They number $\frac{p-1}{2}$, and those at most $p/2$ number $\lfloor p/4\rfloor$. So $\mu=\frac{p-1}{2}-\lfloor p/4\rfloor$. Writing $p=8k+r$:
 
 | $p$ | $\frac{p-1}{2}$ | $\lfloor p/4\rfloor$ | $\mu$ | $\left(\frac2p\right)$ |
@@ -846,6 +855,9 @@ For three labels $\log_2 3$ is about 1.585. One fixed-length binary message woul
 ### Small compared with what?
 
 Write $a_n=o(n)$ if $a_n/n\to0$ as $n$ grows. The numerator can grow. For example $\sqrt{n}/n=1/\sqrt{n}$ tends to zero. A loss of $0.01n$ fails the definition because its ratio stays at 0.01.
+
+:::note Notation
+$o(1)$ stands for a term that tends to $0$. $a_n=O(b_n)$ means that $|a_n|\le c\,b_n$ for some constant $c$ and all large enough $n$. So $0.01n$ is $O(n)$ but not $o(n)$.
 
 A positive integer count $m_n$ is **subexponential** here when $\log_2(m_n)/n\to0$. Examples include $n^3$ and $2^{\sqrt n}$. The sequence $2^{0.01n}$ fails even though its initial growth looks slow.
 

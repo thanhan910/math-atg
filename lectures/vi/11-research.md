@@ -106,6 +106,9 @@ Thực hiện gần-gian-lận với $p=3$ và $q=2$. Viết ra ba ma trận, ki
 Đặt $M=9$.
 $Z=\begin{bmatrix}1&1/9\\9&1\end{bmatrix}$ có hạng một (cột thứ nhất bằng 9 lần cột thứ hai), $G=\begin{bmatrix}0&0\\-9&0\end{bmatrix}$ chia hết cho $3^2$, và $L=\begin{bmatrix}0&-1/9\\0&0\end{bmatrix}$. Cộng từng phần tử, tổng bằng $I_2$. Khử mẫu $1/9$ đòi hỏi $3^bZ$ nguyên, nên $b\ge2=q$. Khi đó $\lVert L\rVert_F=1/9$ và $\epsilon=1/(9\sqrt2)$.
 
+:::note Ký hiệu
+$\mathbb{E}X$ là **kỳ vọng** của đại lượng ngẫu nhiên $X$, tức trung bình của nó với trọng số là xác suất. Bài giảng về [hình chiếu Gauss](#gaussian) dùng nó chi tiết hơn.
+
 :::exercise
 Chứng tỏ rằng với ba điểm $x,y,z$ trong $\mathbb{R}^3$, một trung bình Gauss được chuẩn hóa sao cho hai điểm nhận khoảng cách giữa chúng làm trọng số sẽ cho nửa chu vi của tam giác $xyz$.
 Với các số thực $\alpha\le\beta\le\gamma$, độ trải $\gamma-\alpha$ bằng một nửa của $|\alpha-\beta|+|\beta-\gamma|+|\alpha-\gamma|$. Áp dụng điều này cho các hình chiếu $g\cdot x$, $g\cdot y$, $g\cdot z$.

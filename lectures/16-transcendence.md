@@ -4,6 +4,10 @@
 
 The numbers $1,\sqrt2$ are linearly independent over $\mathbb Q$. If a rational linear combination vanishes and the second coefficient is nonzero, then $\sqrt2$ is rational. But a polynomial can vanish at $\sqrt2$ without any contradiction.
 
+:::note Notation
+- $L/K$ says that the field $L$ contains the field $K$. The slash is not a quotient here.
+- $K[X_1,\ldots,X_n]$ is the ring of polynomials in $X_1,\ldots,X_n$ with coefficients in $K$.
+
 :::definition Algebraic independence over a field
 Let $L/K$ be a [field extension](#extensions). A tuple $a_1,\ldots,a_n$ in $L$ is algebraically independent over $K$ if evaluation
 $$K[X_1,\ldots,X_n]\longrightarrow L,\qquad P\mapsto P(a_1,\ldots,a_n)$$

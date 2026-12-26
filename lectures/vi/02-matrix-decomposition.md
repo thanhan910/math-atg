@@ -231,6 +231,9 @@ Chẳng hạn, $(1,1,0)\cdot(1,-1,2)=1-1+0=0$. Nếu $u\perp v$ thì khai triể
 
 ### Bất đẳng thức Cauchy–Schwarz
 
+:::note Ký hiệu
+Hai vạch đơn quanh một số cho giá trị tuyệt đối: $|{-3}|=|3|=3$. Hai vạch kép quanh một vectơ cho độ dài: $\lVert(3,4)\rVert=5$.
+
 :::theorem Cauchy–Schwarz
 Với mọi $u,v\in\mathbb{R}^n$, $|u\cdot v|\le\lVert u\rVert\,\lVert v\rVert$. Đẳng thức xảy ra đúng khi một vectơ là bội vô hướng của vectơ kia.
 
@@ -325,6 +328,9 @@ Một ma trận sai số chứa nhiều số. Để diễn đạt mệnh đề �
 
 ### Từ Pythagoras đến mảng số
 
+:::note Ký hiệu
+$\sum_{i,j}$ cộng trên mọi cặp $(i,j)$, ở đây là trên mọi phần tử của ma trận. $\prod_{j=1}^{s}c_j$ là tích $c_1c_2\cdots c_s$, giống như $\sum$ được dùng cho tổng.
+
 Độ dài Euclid của $(3,4)$ là $\sqrt{3^2+4^2}=5$. **Chuẩn Frobenius** coi mọi phần tử của ma trận như một vectơ dài duy nhất.
 
 $$\Vert L\Vert_F=\sqrt{\sum_{i,j}|L_{ij}|^2}.$$
@@ -391,6 +397,9 @@ Với $\lambda=2$: $A-2I=\begin{bmatrix}2&1\\2&1\end{bmatrix}$. Hàng thứ nh�
 
 :::definition Chéo hóa được
 Ma trận $A$ cỡ $n\times n$ là **chéo hóa được** nếu $A=PDP^{-1}$ với một ma trận khả nghịch $P$ và một ma trận chéo $D$.
+
+:::note Ký hiệu
+$\operatorname{diag}(\lambda_1,\dots,\lambda_n)$ là ma trận $n\times n$ có $\lambda_1,\dots,\lambda_n$ trên đường chéo theo đúng thứ tự đó, và số không ở mọi chỗ khác.
 
 Chéo hóa được tương đương với việc có một cơ sở gồm các vectơ riêng. Nếu $v_1,\dots,v_n$ là một cơ sở gồm các vectơ riêng với $Av_i=\lambda_iv_i$, đặt $P$ có các cột $v_i$ và $D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$. Cột $i$ của $AP$ là $Av_i=\lambda_iv_i$, chính là cột $i$ của $PD$. Vậy $AP=PD$, và $A=PDP^{-1}$ vì các cột của $P$ tạo thành một cơ sở. Ngược lại, $A=PDP^{-1}$ cho $AP=PD$, nên các cột của $P$ là vectơ riêng.
 
@@ -521,6 +530,9 @@ $\lVert A\rVert_F^2=\sigma_1^2+\sigma_2^2+\dots+\sigma_r^2$.
 
 :::proof
 Nhân bên trái với một ma trận trực giao bảo toàn độ dài của mọi cột, do đó bảo toàn chuẩn Frobenius. Phép chuyển vị không làm đổi chuẩn Frobenius, nên nhân bên phải với một ma trận trực giao cũng bảo toàn nó. Do đó $\lVert A\rVert_F=\lVert U^TAV\rVert_F=\lVert\Sigma\rVert_F$, và $\lVert\Sigma\rVert_F^2=\sum_i\sigma_i^2$.
+
+:::note Ký hiệu
+$\max_{\lVert x\rVert=1}f(x)$ là giá trị lớn nhất của $f(x)$ trong số mọi $x$ thỏa mãn điều kiện viết bên dưới, ở đây là mọi vectơ có độ dài $1$.
 
 Giá trị kỳ dị lớn nhất có một ý nghĩa riêng: $\sigma_1=\max_{\lVert x\rVert=1}\lVert Ax\rVert$, hệ số giãn lớn nhất của $A$. Trong ví dụ, $\sigma_1=3\sqrt5\approx6.708$ đạt được tại $x=v_1$.
 

@@ -385,6 +385,9 @@ Giả thiết nguyên tố cùng nhau là cần thiết. Hệ $x\equiv0\pmod2$, 
 
 ### Z/15 như một tích
 
+:::note Ký hiệu
+$A\times B$ là tập các cặp $(a,b)$ với $a\in A$ và $b\in B$. Với các thặng dư, các cặp được cộng và nhân theo từng thành phần.
+
 Định lý nói nhiều hơn "có nghiệm". Rút gọn modulo $3$ và modulo $5$ xác định một ánh xạ
 
 $$\varphi:\mathbb{Z}/15\mathbb{Z}\to\mathbb{Z}/3\mathbb{Z}\times\mathbb{Z}/5\mathbb{Z},\qquad x\mapsto(x\bmod3,\ x\bmod5).$$
@@ -459,6 +462,9 @@ Danh sách $3,6,2,5,1,4$ chứa mỗi số $1,\dots,6$ đúng một lần.
 
 :::theorem Định lý nhỏ Fermat
 Cho $p$ là số nguyên tố và $a$ là số nguyên với $p\nmid a$. Khi đó $a^{p-1}\equiv1\pmod p$. Với mọi số nguyên $a$, $a^p\equiv a\pmod p$.
+
+:::note Ký hiệu
+$n!$, đọc là "$n$ giai thừa", là tích $1\cdot2\cdots n$. Vậy $4!=24$, và $(p-1)!=1\cdot2\cdots(p-1)$. Theo quy ước $0!=1$.
 
 :::proof
 Theo bổ đề hoán vị, $a\cdot1,a\cdot2,\dots,a\cdot(p-1)$ là $1,2,\dots,p-1$ theo một thứ tự nào đó modulo $p$. Nhân tất cả lại: $a^{p-1}\cdot(p-1)!\equiv(p-1)!\pmod p$. Mỗi thừa số của $(p-1)!$ nguyên tố cùng nhau với $p$, nên $(p-1)!$ khả nghịch modulo $p$. Giản ước nó ta được $a^{p-1}\equiv1$. Nhân với $a$ cho $a^p\equiv a$; khi $p\mid a$ cả hai vế đều bằng $0$ modulo $p$.
@@ -759,6 +765,9 @@ Cho $p$ là số nguyên tố lẻ và $p\nmid a$. Rút gọn mỗi số $a,2a,3
 :::example Bổ đề Gauss với a = 2, p = 7
 Các bội là $2,4,6$. Hai trong số đó, $4$ và $6$, lớn hơn $7/2$. Vậy $\mu=2$ và $\left(\frac27\right)=(-1)^2=1$, như đã tìm ở trên.
 
+:::note Ký hiệu
+$\lfloor x\rfloor$, **phần nguyên** của $x$, là số nguyên lớn nhất không vượt quá $x$. Vậy $\lfloor7/4\rfloor=1$ và $\lfloor3\rfloor=3$.
+
 Bổ đề Gauss chứng minh luật bổ sung thứ hai. Với $a=2$, các bội $2,4,\dots,p-1$ đã ở dạng rút gọn. Có $\frac{p-1}{2}$ bội như vậy, và số bội không vượt quá $p/2$ là $\lfloor p/4\rfloor$. Vậy $\mu=\frac{p-1}{2}-\lfloor p/4\rfloor$. Viết $p=8k+r$:
 
 | $p$ | $\frac{p-1}{2}$ | $\lfloor p/4\rfloor$ | $\mu$ | $\left(\frac2p\right)$ |
@@ -846,6 +855,9 @@ Với ba nhãn, $\log_2 3$ xấp xỉ 1.585. Một thông điệp nhị phân đ
 ### Nhỏ so với cái gì?
 
 Viết $a_n=o(n)$ nếu $a_n/n\to0$ khi $n$ tăng. Tử số có thể tăng. Chẳng hạn $\sqrt{n}/n=1/\sqrt{n}$ tiến về không. Một mất mát $0.01n$ không thỏa định nghĩa vì tỉ số của nó luôn bằng 0.01.
+
+:::note Ký hiệu
+$o(1)$ thay cho một số hạng tiến tới $0$. $a_n=O(b_n)$ nghĩa là $|a_n|\le c\,b_n$ với một hằng số $c$ nào đó và mọi $n$ đủ lớn. Vậy $0.01n$ là $O(n)$ nhưng không phải $o(n)$.
 
 Ở đây, một số đếm nguyên dương $m_n$ là **dưới mũ** khi $\log_2(m_n)/n\to0$. Ví dụ gồm $n^3$ và $2^{\sqrt n}$. Dãy $2^{0.01n}$ không thỏa, dù ban đầu nó trông tăng chậm.
 

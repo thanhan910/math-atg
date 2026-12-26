@@ -16,6 +16,9 @@ slices
 
 ### Nhìn thấy một quy tắc bên trong mảng
 
+:::definition Vị trí
+Một **vị trí** (site) là một ô chỉ số của mảng. Mảng bậc ba có ba vị trí, thường được đặt tên $A,B,C$ hoặc đánh số $1,2,3$. Ở các chặng sau, mỗi vị trí còn là một điểm trong mặt phẳng.
+
 Cho mỗi vị trí một danh sách số $x_i,y_j,z_k$. Nhân một lựa chọn từ mỗi danh sách, lấy tích đó nhân với phần tử tương ứng làm trọng số rồi cộng mọi số hạng. Với mảng bằng nhau của ta, chỉ có ba tích còn lại.
 
 $$\sum_{i,j,k} D_{ijk}x_i y_j z_k=x_0y_0z_0+x_1y_1z_1+x_2y_2z_2.$$
@@ -188,6 +191,11 @@ Bài tiếp theo dùng phép co để đọc chính phép nhân ma trận như m
 Bài này định nghĩa một tensor ba chỉ số duy nhất mã hóa phép nhân các ma trận $n\times n$. Bài dùng [tích tensor](#tensor) để xây dựng tensor này và [phép co](#contraction) để đọc nó. Kết quả chính nói rằng một cách nhân ma trận với $r$ phép nhân chính là việc viết tensor này thành tổng của $r$ tensor đơn, nên chi phí của phép nhân ma trận trở thành một câu hỏi về [hạng tensor](#flatten).
 
 ### Ma trận đơn vị cơ bản và định nghĩa
+
+:::note Ký hiệu
+- $\mathbb{Q}$ là tập các số hữu tỉ (phân số của hai số nguyên). $\mathbb{C}$ là tập các số phức $a+bi$ với $a,b\in\mathbb{R}$ và $i^2=-1$.
+- Một **trường** $F$ là một hệ thống số trong đó ta có thể cộng, trừ, nhân, và chia cho mọi phần tử khác không. Định nghĩa đầy đủ nằm trong [một bài giảng sau](#fields).
+- $x\mapsto f(x)$ là hàm gửi đầu vào $x$ tới đầu ra $f(x)$.
 
 Cố định một trường $F$ (chẳng hạn $\mathbb{Q}$, $\mathbb{R}$ hoặc $\mathbb{C}$) và một số nguyên $n\ge1$. Gọi $F^{n\times n}$ là không gian vectơ các ma trận $n\times n$. Số chiều của nó là $n^2$.
 

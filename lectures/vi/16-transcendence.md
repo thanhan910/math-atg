@@ -4,6 +4,10 @@
 
 Hai số $1,\sqrt2$ độc lập tuyến tính trên $\mathbb Q$. Nếu một tổ hợp tuyến tính hữu tỉ bằng không và hệ số thứ hai khác không thì $\sqrt2$ là số hữu tỉ. Tuy nhiên, một đa thức có thể triệt tiêu tại $\sqrt2$ mà không gây mâu thuẫn.
 
+:::note Ký hiệu
+- $L/K$ nói rằng trường $L$ chứa trường $K$. Dấu gạch chéo ở đây không phải là phép lấy thương.
+- $K[X_1,\ldots,X_n]$ là vành các đa thức theo $X_1,\ldots,X_n$ có hệ số trong $K$.
+
 :::definition Độc lập đại số trên một trường
 Cho [mở rộng trường](#extensions) $L/K$. Bộ $a_1,\ldots,a_n$ trong $L$ độc lập đại số trên $K$ nếu phép thế
 $$K[X_1,\ldots,X_n]\longrightarrow L,\qquad P\mapsto P(a_1,\ldots,a_n)$$

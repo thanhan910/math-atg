@@ -231,6 +231,9 @@ For example, $(1,1,0)\cdot(1,-1,2)=1-1+0=0$. If $u\perp v$, then expanding gives
 
 ### The Cauchy–Schwarz inequality
 
+:::note Notation
+Single bars around a number give its absolute value: $|{-3}|=|3|=3$. Double bars around a vector give its length: $\lVert(3,4)\rVert=5$.
+
 :::theorem Cauchy–Schwarz
 For all $u,v\in\mathbb{R}^n$, $|u\cdot v|\le\lVert u\rVert\,\lVert v\rVert$. Equality holds exactly when one vector is a scalar multiple of the other.
 
@@ -325,6 +328,9 @@ An error matrix contains many numbers. To express the statement “this whole er
 
 ### From Pythagoras to arrays
 
+:::note Notation
+$\sum_{i,j}$ adds over every pair $(i,j)$, here over all entries of the matrix. $\prod_{j=1}^{s}c_j$ is the product $c_1c_2\cdots c_s$, just as $\sum$ is used for a sum.
+
 The Euclidean length of $(3,4)$ is $\sqrt{3^2+4^2}=5$. The **Frobenius norm** treats all entries of a matrix as one long vector.
 
 $$\Vert L\Vert_F=\sqrt{\sum_{i,j}|L_{ij}|^2}.$$
@@ -391,6 +397,9 @@ For $\lambda=2$: $A-2I=\begin{bmatrix}2&1\\2&1\end{bmatrix}$. The first row says
 
 :::definition Diagonalizable
 An $n\times n$ matrix $A$ is **diagonalizable** if $A=PDP^{-1}$ for an invertible matrix $P$ and a diagonal matrix $D$.
+
+:::note Notation
+$\operatorname{diag}(\lambda_1,\dots,\lambda_n)$ is the $n\times n$ matrix with $\lambda_1,\dots,\lambda_n$ on the diagonal, in that order, and zeros elsewhere.
 
 Diagonalizability is the same as having a basis of eigenvectors. If $v_1,\dots,v_n$ is a basis of eigenvectors with $Av_i=\lambda_iv_i$, let $P$ have columns $v_i$ and $D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$. Column $i$ of $AP$ is $Av_i=\lambda_iv_i$, which is column $i$ of $PD$. So $AP=PD$, and $A=PDP^{-1}$ because the columns of $P$ form a basis. Conversely, $A=PDP^{-1}$ gives $AP=PD$, so the columns of $P$ are eigenvectors.
 
@@ -521,6 +530,9 @@ $\lVert A\rVert_F^2=\sigma_1^2+\sigma_2^2+\dots+\sigma_r^2$.
 
 :::proof
 Multiplying by an orthogonal matrix on the left preserves the length of every column, hence the Frobenius norm. Transposition does not change the Frobenius norm, so multiplying by an orthogonal matrix on the right preserves it too. Therefore $\lVert A\rVert_F=\lVert U^TAV\rVert_F=\lVert\Sigma\rVert_F$, and $\lVert\Sigma\rVert_F^2=\sum_i\sigma_i^2$.
+
+:::note Notation
+$\max_{\lVert x\rVert=1}f(x)$ is the largest value of $f(x)$ among all $x$ that satisfy the condition written underneath, here all vectors of length $1$.
 
 The largest singular value has a separate meaning: $\sigma_1=\max_{\lVert x\rVert=1}\lVert Ax\rVert$, the largest stretch factor of $A$. In the example, $\sigma_1=3\sqrt5\approx6.708$ is reached at $x=v_1$.
 

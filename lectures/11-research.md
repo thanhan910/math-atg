@@ -106,6 +106,9 @@ Carry out the $p=3$ almost cheat with $q=2$. Write out the three matrices, check
 Set $M=9$.
 $Z=\begin{bmatrix}1&1/9\\9&1\end{bmatrix}$ has rank one (its first column is 9 times its second), $G=\begin{bmatrix}0&0\\-9&0\end{bmatrix}$ is divisible by $3^2$, and $L=\begin{bmatrix}0&-1/9\\0&0\end{bmatrix}$. Entry by entry the sum is $I_2$. Clearing $1/9$ requires $3^bZ$ integral, so $b\ge2=q$. Then $\lVert L\rVert_F=1/9$ and $\epsilon=1/(9\sqrt2)$.
 
+:::note Notation
+$\mathbb{E}X$ is the **expected value** of a random quantity $X$, its average weighted by probability. The lecture on [Gaussian projections](#gaussian) uses it in detail.
+
 :::exercise
 Show that for three points $x,y,z$ in $\mathbb{R}^3$, a Gaussian average normalized so that two points get their distance as weight gives half the perimeter of the triangle $xyz$.
 For real numbers $\alpha\le\beta\le\gamma$, the range $\gamma-\alpha$ equals half of $|\alpha-\beta|+|\beta-\gamma|+|\alpha-\gamma|$. Apply this to the projections $g\cdot x$, $g\cdot y$, $g\cdot z$.

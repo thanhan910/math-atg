@@ -374,6 +374,12 @@ Bài giảng này chứng minh công cụ cận dưới cơ bản cho mạng ten
 
 ### Mạng và lát cắt
 
+:::note Ký hiệu
+- $(i_v)_{v\in V}$ là một họ: mỗi phần tử $v$ của $V$ có một chỉ số $i_v$.
+- $\prod_{v\in V}$ nhân các thừa số, mỗi $v$ trong $V$ cho một thừa số.
+- $e\ni v$ nói rằng cạnh $e$ có $v$ là một đầu mút. Đó là $v\in e$ đọc từ phải sang trái.
+- $V\setminus S$ là tập các phần tử của $V$ không thuộc $S$.
+
 :::definition Mạng tensor
 Một **mạng tensor** gồm một đồ thị hữu hạn với tập đỉnh $V$ (các vị trí) và tập cạnh $E$ (các liên kết), một chiều liên kết $r_e$ cho mỗi cạnh $e$, và tại mỗi vị trí $v$ một mảng $N^{(v)}$. Mảng tại $v$ có một chỉ số mở $i_v$ (chân vật lý của nó) và một chỉ số liên kết $a_e$ cho mỗi cạnh $e$ tại $v$. Mạng biểu diễn tensor
 $T_{(i_v)_{v\in V}}=\sum_{(a_e)_{e\in E}}\;\prod_{v\in V}N^{(v)}_{i_v,\,(a_e)_{e\ni v}},$

@@ -20,6 +20,9 @@ Với ví dụ của ta, bộ ba cơ sở toàn số không cộng với bộ ba
 
 ### Vị trí nào ghi nhớ nhãn?
 
+:::note Ký hiệu
+"$A$ với $BC$" chỉ phép trải phẳng có các hàng đánh chỉ số bởi vị trí $A$ và các cột đánh chỉ số bởi các cặp từ hai vị trí $B$ và $C$. Nó được viết là $T_{(A\mid BC)}$, hoặc $T_{(1\mid23)}$ khi các vị trí được đánh số. Vạch đứng ngăn các vị trí hàng với các vị trí cột.
+
 Xét $T=e_0\otimes(e_0\otimes e_0+e_1\otimes e_1)$. Vị trí A cố định. Các vị trí B và C trùng nhau trên một bit thay đổi. Qua lát cắt A với BC, chỉ một hàng có thể khác không. Qua lát cắt B với AC, hai hàng chọn hai cột khác nhau.
 
 :::check
@@ -40,6 +43,12 @@ Lát cắt B có hạng hai, buộc phải có ít nhất hai số hạng đơn.
 ### Ký hiệu và ví dụ đầu tiên
 
 Trong suốt bài, $e_0,e_1$ là cơ sở chuẩn của $F^2$ với $F$ là một trường, và $T$ là một tensor trong $F^2\otimes F^2\otimes F^2$ với các hệ số $T_{ijk}$. Ký hiệu $\operatorname{rank}_F T$ là số $r$ nhỏ nhất sao cho $T=\sum_{t=1}^r x_t\otimes y_t\otimes z_t$ với $x_t,y_t,z_t\in F^2$.
+
+:::note Ký hiệu
+- $z[k]$ là tọa độ thứ $k$ của vectơ $z$. Ta đếm từ $0$, nên $z=(z[0],z[1])$.
+- $e_1e_0e_0$ là cách viết gọn của $e_1\otimes e_0\otimes e_0$.
+- $E_{ab}$ là ma trận $2\times2$ có số $1$ ở hàng $a$, cột $b$ và số $0$ ở những chỗ khác. Hàng và cột cũng đếm từ $0$, nên $E_{00}$ có số $1$ ở góc trên bên trái.
+- $i$ là chỉ số khi viết ở dưới. Trong một số như $1+i$, nó là đơn vị ảo với $i^2=-1$.
 
 :::definition Lát
 Các **lát** (slices) của $T$ theo chỉ số thứ ba là các ma trận $2\times2$ $T_0$ và $T_1$ với các phần tử $(T_0)_{ij}=T_{ij0}$ và $(T_1)_{ij}=T_{ij1}$. Ở đây $i$ là chỉ số hàng và $j$ là chỉ số cột.
@@ -140,6 +149,11 @@ Làm việc trên $\mathbb{R}$ với cơ sở chuẩn $e_0,e_1$ của $\mathbb{R
 
 $$W=e_1\otimes e_0\otimes e_0+e_0\otimes e_1\otimes e_0+e_0\otimes e_0\otimes e_1.$$
 
+:::note Ký hiệu
+- $Y:=\dots$ nghĩa là $Y$ được định nghĩa bằng biểu thức ở vế phải.
+- $t\to0$ nghĩa là $t$ tiến gần $0$ tùy ý. Với tensor, $X_t\to X$ nghĩa là mỗi hệ số của $X_t$ tiến gần tùy ý tới hệ số tương ứng của $X$.
+- Chỉ số trên đặt trong ngoặc là một nhãn, không phải lũy thừa. $T^{(1)},T^{(2)},\dots$ là một dãy tensor, và $W^{(4)}$ là phiên bản của $W$ trên bốn vị trí.
+
 Cho $t$ là một số thực khác không và $a=e_0+t\,e_1$. Khai triển $a^{\otimes3}$ bằng cách phân phối tích tensor qua tổng ở mỗi vị trí trong ba vị trí. Mỗi vị trí đóng góp hoặc $e_0$ hoặc $t\,e_1$, và số mũ của $t$ đếm số vị trí đã chọn $e_1$:
 
 $$\begin{aligned}(e_0+te_1)^{\otimes3}=\;&e_0\otimes e_0\otimes e_0\\&+t\,(e_1\otimes e_0\otimes e_0+e_0\otimes e_1\otimes e_0+e_0\otimes e_0\otimes e_1)\\&+t^2(e_1\otimes e_1\otimes e_0+e_1\otimes e_0\otimes e_1+e_0\otimes e_1\otimes e_1)\\&+t^3\,e_1\otimes e_1\otimes e_1.\end{aligned}$$
@@ -219,6 +233,10 @@ Bài giảng tiếp theo quay lại các phân tích chính xác và dùng một
 ## Thuật toán Strassen như một cận hạng | strassen | Strassen's algorithm as a rank bound | Established
 
 [Tensor nhân ma trận](#mmtensor) đã chỉ ra rằng một thuật toán song tuyến tính với $r$ phép nhân cũng chính là một phân tích $\langle n,n,n\rangle$ thành $r$ tensor đơn. Thuật toán ngây thơ cần 8 tích cho ma trận $2\times2$. Bài giảng này trình bày thuật toán năm 1969 của Strassen, chỉ dùng 7 tích. Bài đọc thuật toán này như cận $\operatorname{rank}\langle2,2,2\rangle\le7$ và suy ra thời gian chạy $O(n^{\log_2 7})$ bằng đệ quy.
+
+:::note Ký hiệu
+- $\log_2x$ là số mũ biến $2$ thành $x$: $2^{\log_2x}=x$. Vậy $\log_28=3$ và $\log_27\approx2.807$.
+- $f(n)=O(g(n))$ nghĩa là $|f(n)|\le c\,g(n)$ với một hằng số $c$ nào đó và mọi $n$ đủ lớn. Ký hiệu này chặn tốc độ tăng và bỏ qua các hằng số nhân: $5n^3+n=O(n^3)$.
 
 ### Bảy tích
 
@@ -429,6 +447,11 @@ Trải phẳng $D_{Q(T)}\le T\le D_{R(T)}$. Ánh xạ cục bộ không làm tă
 Lát cắt tách vị trí thứ nhất có hạng một, và giữ lại tọa độ có mọi chỉ số bằng không cho ta $D_1$. Lát cắt tách vị trí thứ hai có hạng hai, và tổng trên gồm hai tensor đơn. Vậy $Q(T)=1$ và $R(T)=2$.
 
 ### Xử lý nhiều bản sao cùng lúc
+
+:::note Ký hiệu
+- $T^{\otimes k}$ là tích tensor của $k$ bản sao của $T$, gom theo vị trí: vị trí $1$ giữ chỉ số thứ nhất của mọi bản sao, vị trí $2$ giữ chỉ số thứ hai, và cứ thế. Nó có số vị trí bằng $T$ nhưng số chiều lớn hơn.
+- $\lim_{k\to\infty}a_k$ là số mà $a_k$ tiến tới khi $k$ tăng không giới hạn.
+- **Cận trên đúng** (supremum) của một tập số, ký hiệu $\sup$, là số nhỏ nhất lớn hơn hoặc bằng mọi phần tử. Nó không nhất thiết thuộc tập đó: cận trên đúng của $1-1/k$ với $k\ge1$ là $1$.
 
 Với $T$ khác không, đặt $a_k=\log_2 Q(T^{\otimes k})$. Gom các bản sao tại mỗi vị trí trước khi áp dụng ánh xạ cục bộ. Khi thực hiện hai phép trích xuất độc lập, kích thước đầu ra nhân với nhau vì việc đánh chỉ số bằng cặp biến $D_u\otimes D_v$ thành $D_{uv}$. Do đó $a_{k+l}\ge a_k+a_l$.
 
