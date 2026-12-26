@@ -37,7 +37,12 @@ test('render every route, check every answer, recover from unknown route',()=>{
   for(const l of lessons()){
     context.location.hash='#'+l.id
     events.hashchange()
-    assert.ok(node('main').innerHTML.includes('<h1>'+l.title.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</h1>'),l.id)
+    const title=node('main').innerHTML.match(/<h1>(.*?)<\/h1>/)[1]
+    if(l.title.includes('$')){
+      assert.match(title,/<math /,l.id)
+      assert.doesNotMatch(title,/\$|unsupported/,l.id)
+      assert.doesNotMatch(context.document.title,/\$|\\mathbb/,l.id)
+    } else assert.equal(title,l.title.replaceAll('&','&amp;').replaceAll('<','&lt;'),l.id)
     const answer=node('main').innerHTML.match(/data-answer="([^"]+)"/)[1].replaceAll('&quot;','"').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&')
     for (const accepted of answer.split('|')) assert.equal(submit(accepted,answer).className,'correct',l.id+' '+accepted)
     assert.equal(submit('wrong',answer).className,'retry')
@@ -81,4 +86,20 @@ test('study guide cites matching text and handles missing content',async()=>{
   field.value='ma tran'
   field.oninput()
   assert.match(node('#matches').innerHTML,/href="#matrix"/)
+})
+
+test('roadmap routes and dependency graph target existing stages and lectures',()=>{
+  const {context}=start()
+  const {nodes,edges,stages}=vm.runInContext('topicMap',context)
+  const parts=lessons()
+  const known=new Set(nodes.map(n=>n[1]))
+  assert.equal(known.size,nodes.length)
+  for(const [stage,,id] of nodes) assert.equal(parseInt(parts.find(l=>l.id===id)?.part),stage,id)
+  for(const [x,y] of edges) assert.ok(known.has(x)&&known.has(y),x+' → '+y)
+  assert.equal(new Set(stages.flat()).size,18)
+  for(const lang of ['en','vi']){
+    const map=vm.runInContext("state.lang='"+lang+"';appearance();roadmap()",context)
+    assert.equal(map.match(/<progress /g).length,18)
+    for(const [,id] of map.matchAll(/href="#([^"]+)"/g))assert.ok(parts.some(l=>l.id===id),id)
+  }
 })

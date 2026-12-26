@@ -12,7 +12,7 @@ function renderer(withLibs) {
   if (withLibs) for (const lib of ['katex/dist/katex.min.js','markdown-it/dist/markdown-it.min.js'])
     vm.runInContext(readFileSync(root+'node_modules/'+lib,'utf8'), context)
   return vm.runInContext(read('src/render.js')+'\n'+read('src/labs.js')+
-    '\n;({render, math, flow, prose, twoOrder, weight, labs, mountLab, egcd, inverseMod, padicDigits, henselLifts, lowRank, picture, wireOutputs, projectedTriangle})', context)
+    '\n;({render, math, flow, prose, twoOrder, weight, labs, mountLab, egcd, inverseMod, padicDigits, henselLifts, lowRank, picture, wireOutputs, projectedTriangle, rectangleWidth, binaryEntropy, localGap})', context)
 }
 const api = renderer(enhanced)
 const portable = renderer(false)
@@ -20,8 +20,8 @@ const portable = renderer(false)
 test('all lectures are addressable, internally linked and complete',()=>{
   const ids = new Set(course.map(l=>l.id))
   assert.equal(ids.size,course.length)
-  assert.ok(course.length>=60, 'expected at least 60 lectures, got '+course.length)
-  assert.equal(new Set(course.map(l=>l.part)).size,11)
+  assert.ok(course.length>=100, 'expected at least 100 lectures, got '+course.length)
+  assert.equal(new Set(course.map(l=>l.part)).size,18)
   for (const l of course) assert.ok(l.goal, 'stage goal for '+l.part)
   const experiments = new Set()
   let diagrams=0
@@ -188,4 +188,55 @@ test('projected triangle widths match the edge formula and the normalized mean',
     unit+=Math.abs(a-b)
   }
   assert.ok(Math.abs(widths/unit-1.5)<1e-12)
+})
+
+test('section headings typeset inline math and retain the original study-guide target',()=>{
+  for(const engine of [api,portable]){
+    const html=engine.render('### Roots in $\\mathbb{Q}_3$ and $x^2=2$ <tag>')
+    assert.match(html,/data-section="Roots in \$\\mathbb\{Q\}_3\$ and \$x\^2=2\$ &lt;tag&gt;"/)
+    assert.doesNotMatch(html,/<tag>|unsupported/)
+    assert.equal((html.match(/<math\b/g)||[]).length,2)
+    assert.doesNotMatch(html.split('">Roots in ').at(-1),/\$/)
+  }
+})
+
+test('all section formulas render with both engines in both languages',()=>{
+  for(const l of course) for(const source of [l.body,l.tr.vi.body]){
+    for(const line of source.split('\n').filter(x=>x.startsWith('### ') && x.includes('$'))){
+      for(const engine of [api,portable]){
+        const html=engine.render(line)
+        assert.match(html,/<math\b/,line)
+        assert.doesNotMatch(html,/unsupported|katex-error/,line)
+      }
+    }
+  }
+})
+
+test('advanced lectures keep matching formulas, links and lab order',()=>{
+  // A translator can put the linked noun before its formula.
+  const extract=s=>({
+    math:s.match(/\$\$[\s\S]+?\$\$|\$[^$\n]+\$/g),
+    links:s.match(/\]\([^)]+\)/g),
+    labs:s.match(/\x60{3}lab\n\w+/g)
+  })
+  for(const l of course.filter(l=>parseInt(l.part)>=12)){
+    assert.deepEqual(extract(l.body),extract(l.tr.vi.body),l.id)
+    for(const body of [l.body,l.tr.vi.body])assert.doesNotMatch(portable.render(body),/class="unsupported"/,l.id)
+  }
+})
+
+test('advanced experiments have the expected normalization and limits',()=>{
+  const {rectangleWidth,binaryEntropy,localGap}=api
+  assert.equal(rectangleWidth(0),3)
+  assert.equal(rectangleWidth(90),4)
+  assert.ok(Math.abs(rectangleWidth(Math.atan2(4,3)*180/Math.PI)-5)<1e-12)
+  assert.equal(binaryEntropy(0),0)
+  assert.equal(binaryEntropy(1),0)
+  assert.equal(binaryEntropy(0.5),1)
+  assert.equal(binaryEntropy(0.25),binaryEntropy(0.75))
+  assert.ok(Math.abs(localGap(2,1,1)-Math.log(4/3))<1e-12)
+  for(const p of [2,3,5,7])for(let m=1;m<12;m++){
+    assert.ok(localGap(p,m,1)<localGap(p,m+1,1))
+    assert.ok(localGap(p,m,1)<Math.LN2)
+  }
 })

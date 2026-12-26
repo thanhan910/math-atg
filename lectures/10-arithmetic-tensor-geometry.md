@@ -10,6 +10,12 @@ Can three sites share five bits for less than ten units of wire? [Yes, using thr
 - **Build the triangle.** Review [matrix multiplication](#mmtensor), [subrank](#subrank) and [wires](#wires). Explore [projected width](#geometry), then test the [three local maps](#triangle-rate).
 - **Read the preprint.** Compare [cuts](#cuts) with [spectral points](#spectral). For the number-field applications, revisit [places](#places) and [heights](#heights), then use the [reading checklist](#reading).
 
+### Advanced routes
+
+- **Geometry and complexity.** [Gaussian projections](#gaussian) → [Strassen duality](#duality) → [quantum functionals](#quantum) → [matrix multiplication](#omega).
+- **Arithmetic and periods.** [Adeles](#adeles) → [tensor heights](#tensor-height) → [local comparison](#adelic-gap) → [periods](#periods) and [Hodge structures](#hodge).
+- **Read a claim.** Start with [algebraic independence](#alg-independence) for [Schanuel](#schanuel), [prime factorization](#primes) for [abc](#abc), or [rational points](#mordell) for [BSD](#bsd).
+
 ### The target: shared labels at sites in the plane
 
 :::definition Sites, shared labels and the target tensor

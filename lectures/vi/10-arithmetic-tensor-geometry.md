@@ -10,6 +10,12 @@ Ba vị trí có thể chia sẻ năm bit với chi phí dây dưới mười đ
 - **Dựng mô hình tam giác.** Ôn [tensor nhân ma trận](#mmtensor), [hạng dưới](#subrank) và [dây nối](#wires). Khảo sát [độ rộng hình chiếu](#geometry), rồi thử [ba ánh xạ cục bộ](#triangle-rate).
 - **Đọc bản thảo.** So sánh [lát cắt](#cuts) với [điểm phổ](#spectral). Để tìm hiểu ứng dụng trên trường số, xem lại [chỗ](#places) và [độ cao](#heights), rồi dùng [bảng hướng dẫn đọc](#reading).
 
+### Lộ trình nâng cao
+
+- **Hình học và độ phức tạp.** [Hình chiếu Gauss](#gaussian) → [đối ngẫu Strassen](#duality) → [phiếm hàm lượng tử](#quantum) → [nhân ma trận](#omega).
+- **Số học và chu kỳ.** [Ađen](#adeles) → [độ cao tensor](#tensor-height) → [so sánh địa phương](#adelic-gap) → [chu kỳ](#periods) và [cấu trúc Hodge](#hodge).
+- **Đọc một khẳng định.** Bắt đầu từ [độc lập đại số](#alg-independence) cho [Schanuel](#schanuel), [phân tích thừa số nguyên tố](#primes) cho [abc](#abc), hoặc [điểm hữu tỉ](#mordell) cho [BSD](#bsd).
+
 ### Mục tiêu: các chỉ số chung tại các vị trí trong mặt phẳng
 
 :::definition Vị trí, chỉ số chung và tensor mục tiêu

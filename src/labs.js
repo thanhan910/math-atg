@@ -116,7 +116,49 @@ function projectedTriangle(degrees) {
   const t=degrees*Math.PI/180
   return [0,Math.cos(t),Math.cos(t-Math.PI/3)]
 }
+// Average width of a 3 x 4 rectangle, binary entropy and a two-site comparison.
+const rectangleWidth = angle => {
+  const t=angle*Math.PI/180
+  return 3*Math.abs(Math.cos(t))+4*Math.abs(Math.sin(t))
+}
+const binaryEntropy = p => p===0||p===1 ? 0 : -p*Math.log2(p)-(1-p)*Math.log2(1-p)
+const localGap = (p,m,scale) => Math.LN2-Math.log1p(p**(-m*scale))
+
+// Domain endpoints, the selected input and its rounded value are also given in text.
+function graphLab(label,f,x,lo,hi,top,unit='') {
+  const X=v=>22+278*(v-lo)/(hi-lo), Y=v=>143-116*v/top
+  const points=Array.from({length:181},(_,i)=>{
+    const v=lo+(hi-lo)*i/180
+    return X(v)+','+Y(f(v))
+  }).join(' ')
+  const dotX=X(x), dotY=Y(f(x))
+  return '<svg viewBox="0 0 320 174" role="img" aria-label="'+esc(label)+'">'+
+    '<path d="M22 27H300 M22 85H300" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="3 4"/>'+
+    '<path d="M22 22V143H300" stroke="currentColor" opacity=".4" fill="none"/>'+
+    '<polyline points="'+points+'" fill="none" stroke="var(--blue)" stroke-width="2"/>'+
+    '<path d="M'+dotX+' 143V'+dotY+'" stroke="var(--orange)" stroke-dasharray="4 3"/>'+
+    '<circle cx="'+dotX+'" cy="'+dotY+'" r="4" fill="var(--orange)"/>'+
+    '<g fill="currentColor" font-size="12"><text x="22" y="164">'+lo+unit+'</text>'+
+    '<text x="300" y="164" text-anchor="end">'+hi+unit+'</text>'+
+    '<text x="'+(dotX>230?dotX-7:dotX+7)+'" text-anchor="'+(dotX>230?'end':'start')+'" y="'+(dotY-9)+'">'+f(x).toFixed(3)+'</text></g></svg>'
+}
 const labs = {
+  width: ['Width of a rectangle',[['Angle (degrees)',0,180,53]],a=>{
+    const value=rectangleWidth(a).toFixed(3)
+    const message=uiLang==='vi'?'Độ rộng = '+value+' · Trung bình ≈ 4.456 · Sau chuẩn hóa = 7':
+      'Width = '+value+' · Mean ≈ 4.456 · Normalized mean = 7'
+    return [graphLab(message,rectangleWidth,a,0,180,5,'°'),message]
+  }],
+  entropy: ['Entropy of a binary label',[['Probability p',0,1,0.25,0.01]],p=>{
+    const bits=binaryEntropy(p)
+    const message='H = '+bits.toFixed(3)+(uiLang==='vi'?' bit · 2ᴴ = ':' bits · 2ᴴ = ')+(2**bits).toFixed(3)
+    return [graphLab(message,binaryEntropy,p,0,1,1),message]
+  }],
+  gap: ['Local comparison gap',[['Prime (index: 2, 3, 5, 7)',1,4,1],['Valuation m',1,12,2],['Scale λ',0.1,2,1,0.1]],(index,m,scale)=>{
+    const p=[2,3,5,7][index-1], gap=v=>localGap(p,v,scale)
+    const message='p = '+p+(uiLang==='vi'?' · Hạng modulo p = 1':' · Rank modulo p = 1')+' · Γᵥ = '+gap(m).toFixed(4)+' · ln 2 ≈ 0.6931'
+    return [graphLab(message,gap,m,1,12,Math.LN2),message]
+  }],
   wiretest: ['Test a triple modulo 9', [['i',0,8,7],['j',0,8,2],['k',0,8,6]],(i,j,k)=>{
     const out=wireOutputs(i,j,k)
     const cells=out.map((pair,s)=>'<div>'+['A','B','C'][s]+' ('+[[i,j],[j,k],[k,i]][s]+')<b>'+(pair?'('+pair+')':'0')+'</b></div>')

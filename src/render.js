@@ -2,6 +2,8 @@
 // Interface language. Lecture text comes from lectures/ (English) and lectures/vi/ (Vietnamese).
 let uiLang = 'en'
 const uiText = {vi:{
+  'Width of a rectangle':'Độ rộng hình chữ nhật', 'Entropy of a binary label':'Entropy của chỉ số nhị phân',
+  'Local comparison gap':'Độ hụt địa phương', 'Probability p':'Xác suất p', 'Valuation m':'Định giá m', 'Scale λ':'Hệ số λ',
   'Test a triple modulo 9':'Kiểm tra bộ ba theo modulo 9', 'Project the unit triangle':'Chiếu tam giác đều cạnh một', 'Angle (degrees)':'Góc (độ)',
   'Search lectures':'Tìm bài giảng', 'Course map':'Lộ trình khóa học', 'Saved lectures':'Bài đã lưu', 'Lectures':'Bài giảng',
   'Arithmetic tensor geometry':'Hình học tensor số học', 'completed':'đã hoàn thành', 'of':'trên', 'Lecture':'Bài',
@@ -18,7 +20,9 @@ const uiText = {vi:{
   'Search titles and text…':'Tìm theo tiêu đề và nội dung…', 'Notes':'Ghi chú', 'Write a question or your own proof…':'Ghi câu hỏi hoặc chứng minh của bạn…',
   'Saved automatically in this browser.':'Tự động lưu trong trình duyệt này.', 'Theme':'Giao diện', 'System':'Theo hệ thống', 'Light':'Sáng', 'Dark':'Tối', 'Text size':'Cỡ chữ', 'Language':'Ngôn ngữ',
   'Stage':'Chặng', 'Stages':'Các chặng', 'Topic map':'Bản đồ chủ đề', 'Arrows point from a topic to the topics that use it. Select a box to open its first lecture.':'Mũi tên đi từ một chủ đề đến các chủ đề dùng nó. Chọn một ô để mở bài đầu tiên của nó.', 'Show how individual topics depend on each other':'Xem từng chủ đề phụ thuộc vào nhau như thế nào', 'What it builds':'Nội dung xây dựng', 'Progress':'Tiến độ', 'lectures':'bài', 'Labels':'Nhãn',
-  'Read the stages in order. Each stage supplies the definitions the next one uses.':'Hãy đọc các chặng theo thứ tự. Mỗi chặng cung cấp các định nghĩa mà chặng sau sử dụng.',
+  'Core course · 1–11':'Phần cốt lõi · 1–11', 'Geometry and complexity · 12–14':'Hình học và độ phức tạp · 12–14',
+  'Arithmetic and periods · 15–17':'Số học và chu kỳ · 15–17', 'Applications · 18':'Ứng dụng · 18',
+  'Choose a route':'Chọn lộ trình', 'Start with the core or jump to an advanced topic. Your progress is shared across routes.':'Học từ phần cốt lõi hoặc chọn chủ đề nâng cao. Tiến độ được dùng chung giữa các lộ trình.',
   'Established':'Kiến thức chuẩn', 'Elementary proof':'Chứng minh sơ cấp', 'Model definitions':'Định nghĩa của mô hình', 'Preprint claim':'Khẳng định trong bản thảo', 'Research':'Nghiên cứu',
   'Worked examples':'Ví dụ chi tiết', 'Worked model':'Mô hình minh họa', 'Foundations & motivation':'Nền tảng và động cơ', 'Guided synthesis':'Tổng hợp có hướng dẫn',
   'Preprint definitions':'Định nghĩa trong bản thảo', 'Preprint claim · Dec 11, 2026':'Khẳng định trong bản thảo · 11/12/2026',
@@ -44,15 +48,17 @@ const uiText = {vi:{
 const tr = s => (uiLang === 'vi' && uiText.vi[s]) || s
 const esc = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const symbols = {
+  int:'∫', bigoplus:'⨁', cong:'≅', longrightarrow:'⟶', ell:'ℓ',
   times:'×', cdot:'·', otimes:'⊗', oplus:'⊕', ne:'≠', neq:'≠', le:'≤', ge:'≥',
   in:'∈', notin:'∉', equiv:'≡', to:'→', mapsto:'↦', Rightarrow:'⇒', infinity:'∞', infty:'∞',
   sum:'∑', prod:'∏', mid:'∣', pm:'±', ldots:'…', cdots:'⋯', approx:'≈', perp:'⊥',
   subset:'⊂', cap:'∩', cup:'∪', Vert:'‖', lVert:'‖', rVert:'‖', prime:'′'
 }
-const greek = {epsilon:'ε', delta:'δ', alpha:'α', beta:'β', Delta:'Δ', lambda:'λ', phi:'φ', sigma:'σ', pi:'π', eta:'η'}
+const greek = {theta:'θ',rho:'ρ',omega:'ω',Gamma:'Γ',Lambda:'Λ',Sigma:'Σ',tau:'τ',varphi:'φ',epsilon:'ε', delta:'δ', alpha:'α', beta:'β', Delta:'Δ', lambda:'λ', phi:'φ', sigma:'σ', pi:'π', eta:'η'}
 function mathRow(tex) {
   let pos = 0
-  const tokens = tex.match(/\\begin\{[bp]matrix\}[\s\S]*?\\end\{[bp]matrix\}|\\(?:text|mathbb|operatorname|mathrm)\{[^}]*\}|\\[a-zA-Z]+|\\.|[0-9]+(?:\.[0-9]+)?|[^\s]/gu) || []
+  tex = tex.replace(/\\(mathbb|mathcal|mathrm)\s*([A-Za-z])(?![a-zA-Z])/g,'\\$1{$2}')
+  const tokens = tex.match(/\\begin\{[bp]matrix\}[\s\S]*?\\end\{[bp]matrix\}|\\(?:text|mathbb|mathcal|operatorname|mathrm)\{[^}]*\}|\\[a-zA-Z]+|\\.|[0-9]+(?:\.[0-9]+)?|[^\s]/gu) || []
   function atom() {
     const t = tokens[pos++]
     if (!t) throw Error('Missing argument in ' + tex)
@@ -69,9 +75,13 @@ function mathRow(tex) {
       const key = t.slice(1)
       const group = key.match(/^(\w+)\{(.*)\}$/)
       if (group) {
-        const v = group[1] === 'mathbb' ? ({Q:'ℚ',Z:'ℤ',R:'ℝ',C:'ℂ',F:'𝔽',N:'ℕ'}[group[2]] || group[2]) : group[2]
+        if(group[1]==='mathcal') return '<mi mathvariant="script">'+esc(group[2])+'</mi>'
+        const v = group[1] === 'mathbb' ? ({Q:'ℚ',Z:'ℤ',R:'ℝ',C:'ℂ',F:'𝔽',N:'ℕ',E:'𝔼',A:'𝔸'}[group[2]] || group[2]) : group[2]
         return '<mtext>'+esc(v)+'</mtext>'
       }
+      if (['bar','overline','widetilde'].includes(key))
+        return '<mover accent="true">'+atom()+'<mo>'+(key==='widetilde'?'~':'¯')+'</mo></mover>'
+      if (key==='qquad') return '<mspace width="2em"/>'
       if (key in greek) return '<mi>'+greek[key]+'</mi>'
       if (key in symbols) return '<mo>'+symbols[key]+'</mo>'
       if (['quad',',',';',' '].includes(key)) return '<mspace width="'+(key==='quad'?'1em':'0.25em')+'"/>'
@@ -197,10 +207,17 @@ function highlight(code, lang) {
 }
 
 const calloutNames = {definition:'Definition', theorem:'Theorem', proof:'Proof', example:'Example', note:'Note', warning:'Caution', claim:'Preprint claim · not verified here', lemma:'Lemma', remark:'Remark'}
+// Titles also appear inside links and buttons. Allow inline math, never nested links.
+function titleHTML(source) {
+  return source.split(/(\$[^$\n]+\$)/g).map((part,i)=>i%2?math(part.slice(1,-1)):esc(part)).join('')
+}
 function block(raw) {
   const text = raw.trim()
   if (text.startsWith('#### ')) return '<h3>'+prose(text.slice(5),true)+'</h3>'
-  if (text.startsWith('### ')) return '<h2>'+esc(text.slice(4))+'</h2>'
+  if (text.startsWith('### ')) {
+    const title = text.slice(4).trim()
+    return '<h2 data-section="'+esc(title)+'">'+titleHTML(title)+'</h2>'
+  }
   if (/^:::(check|exercise)\s*\n/.test(text)) {
     const [kind,q,hint,solution,answer] = text.split('\n')
     return '<section class="practice"><h3>'+tr(kind.startsWith(':::check')?'Quick check':'Exercise')+'</h3>'+prose(q)+

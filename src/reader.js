@@ -45,11 +45,13 @@ function appearance() {
   all('[data-title-en]').forEach(el=>{el.title=tr(el.dataset.titleEn);if(el.hasAttribute('aria-label'))el.setAttribute('aria-label',el.title)})
 }
 const small=matchMedia('(max-width: 850px)')
+// Browser titles and plain-text dialogs have no math rendering surface.
+const plainTitle = title=>title.replace(/\\mathbb\{([FQZ])\}_p/g,(_,k)=>({F:'𝔽',Q:'ℚ',Z:'ℤ'}[k]+'ₚ')).replaceAll('$','')
 function sidebar() {
   const opened=all('nav details[open]').map(d=>d.dataset.part)
   const parts=[...new Set(course.map(l=>l.part))]
   $('nav').innerHTML=parts.map((part,i)=>'<details data-part="'+i+'" '+(current.part===part||opened.includes(String(i))?'open':'')+'><summary title="'+esc(L(course.find(l=>l.part===part)).goal)+'">'+esc(L(course.find(l=>l.part===part)).part)+'</summary>'+
-    course.map((l,n)=>l.part===part?'<a href="#'+l.id+'" '+(l===current?'aria-current="page"':'')+'><span>'+number(n)+'</span><i>'+esc(L(l).title)+'</i>'+(state.done.includes(l.id)?'<b>✓</b>':'')+'</a>':'').join('')+'</details>').join('')
+    course.map((l,n)=>l.part===part?'<a href="#'+l.id+'" '+(l===current?'aria-current="page"':'')+'><span>'+number(n)+'</span><i>'+titleHTML(L(l).title)+'</i>'+(state.done.includes(l.id)?'<b>✓</b>':'')+'</a>':'').join('')+'</details>').join('')
   $('#progress').textContent=state.done.length+' '+tr('of')+' '+course.length+' '+tr('completed')
   $('#bar').max=course.length
   $('#bar').value=state.done.length
@@ -76,18 +78,18 @@ function openLecture() {
   state.last=current.id
   save()
   const c=L(current)
-  document.title=c.title+' · '+tr('Lectures')
+  document.title=plainTitle(c.title)+' · '+tr('Lectures')
   $('#crumb').innerHTML='<span>'+esc(c.part)+'</span> <i> / </i> '+tr('Lecture')+' '+number(idx)
   const next=course[idx+1],prev=course[idx-1]
   $('main').lang=c.shown
-  $('main').innerHTML='<div class="stagebar"><span>'+esc(c.part)+'</span><span class="badge '+levelClass(current.level)+'" title="'+esc(tr(levelNote(current.level)))+'">'+esc(tr(current.level))+'</span></div><h1>'+esc(c.title)+'</h1>'+
+  $('main').innerHTML='<div class="stagebar"><span>'+esc(c.part)+'</span><span class="badge '+levelClass(current.level)+'" title="'+esc(tr(levelNote(current.level)))+'">'+esc(tr(current.level))+'</span></div><h1>'+titleHTML(c.title)+'</h1>'+
     (c.shown!==state.lang?'<p class="fallback">'+tr('This lecture is not translated yet. Showing the English version.')+'</p>':'')+
     render(c.body)+'<footer><button data-action="done"></button><div>'+
     (prev?'<a href="#'+prev.id+'">'+tr('← Previous')+'</a>':'<span></span>')+
-    (next?'<a href="#'+next.id+'">'+esc(L(next).title)+' →</a>':'<a href="#'+course[0].id+'">'+tr('Back to the beginning ↑')+'</a>')+'</div></footer>'
+    (next?'<a href="#'+next.id+'">'+titleHTML(L(next).title)+' →</a>':'<a href="#'+course[0].id+'">'+tr('Back to the beginning ↑')+'</a>')+'</div></footer>'
   all('.lab').forEach(mountLab)
   if(window.mermaid) mermaid.run({nodes:all('.mermaid')}).catch(()=>notify('Check diagram syntax'))
-  $('#margin').innerHTML='<strong>'+tr('On this page')+'</strong>'+all('main h2').map((h,i)=>'<button data-heading="'+i+'">'+esc(h.textContent)+'</button>').join('')
+  $('#margin').innerHTML='<strong>'+tr('On this page')+'</strong>'+all('main h2').map((h,i)=>'<button data-heading="'+i+'">'+h.innerHTML+'</button>').join('')
   refresh()
   scrollTo(0,state.positions[current.id]||0)
   updatePosition()
@@ -139,10 +141,22 @@ const topicMap={
     [10,'X4','spectral','Spectral points and sums','Điểm phổ và tổng'],
     [10,'X5','triangle-rate','Exact triangle construction','Phép dựng trên tam giác'],
     [11,'Y1','capstone','Audit, open questions, reading','Kiểm định, câu hỏi mở, đọc bản thảo'],
+    [12,'C1','support','Support functions, Gaussian cuts','Hàm tựa, lát cắt Gauss'],
+    [13,'D4','semiring','Semirings, duality','Nửa vành, đối ngẫu'],
+    [14,'E1','entropy','Entropy and reduced states','Entropy và trạng thái rút gọn'],
+    [14,'E2','quantum','Quantum functionals','Phiếm hàm lượng tử'],
+    [15,'V1','adeles','Completions, adeles, heights','Đầy đủ hóa, ađen, độ cao'],
+    [15,'V2','adelic-gap','Local comparison','So sánh địa phương'],
+    [16,'F1','alg-independence','Independence, transcendence degree','Độc lập, bậc siêu việt'],
+    [17,'H1','periods','Periods and Hodge filtrations','Chu kỳ và lọc Hodge'],
+    [18,'Z1','omega','Matrix multiplication exponent','Số mũ nhân ma trận'],
+    [18,'Z2','schanuel','Schanuel','Schanuel'],
+    [18,'Z3','abc','abc','abc'],
+    [18,'Z4','bsd','BSD','BSD'],
   ],
   // Stage overview: the tensor branch (2-5) and the arithmetic branch (6-9) meet in stage 10.
-  stages:[[1,2],[2,3],[3,4],[4,5],[1,6],[6,7],[7,8],[8,9],[5,10],[9,10],[10,11]],
-  edges:'LA1-LA2 LA2-LA3 LA3-D1 D1-D2 D2-D3 D1-T1 T1-T2 T1-R1 LA3-R1 R1-R2 T2-R2 T1-N1 R1-N1 N1-N2 LA3-A1 A1-A2 A2-A3 A2-A4 LA3-A4 A2-NT2 NT1-NT2 NT2-NT3 A3-NT3 NT1-P1 P1-P2 NT2-P2 P2-P3 A4-P3 A3-G1 G1-G2 NT3-G2 P2-G2 G1-G3 G2-G3 A3-G4 P1-G4 N1-X1 P1-X1 G4-X1 X1-X2 D2-X2 LA3-X2 P3-X2 X2-XC N2-XC XC-X3 X3-X4 R2-R3 R3-X4 R3-X5 T2-X5 X3-X5 X4-Y1 X5-Y1'.split(' ').map(e=>e.split('-'))
+  stages:[[1,2],[2,3],[3,4],[4,5],[1,6],[6,7],[7,8],[8,9],[5,10],[9,10],[10,11],[10,12],[10,13],[12,14],[13,14],[9,15],[6,16],[15,17],[16,17],[11,18],[13,18],[17,18]],
+  edges:'LA1-LA2 LA2-LA3 LA3-D1 D1-D2 D2-D3 D1-T1 T1-T2 T1-R1 LA3-R1 R1-R2 T2-R2 T1-N1 R1-N1 N1-N2 LA3-A1 A1-A2 A2-A3 A2-A4 LA3-A4 A2-NT2 NT1-NT2 NT2-NT3 A3-NT3 NT1-P1 P1-P2 NT2-P2 P2-P3 A4-P3 A3-G1 G1-G2 NT3-G2 P2-G2 G1-G3 G2-G3 A3-G4 P1-G4 N1-X1 P1-X1 G4-X1 X1-X2 D2-X2 LA3-X2 P3-X2 X2-XC N2-XC XC-X3 X3-X4 R2-R3 R3-X4 R3-X5 T2-X5 X3-X5 X4-Y1 X5-Y1 X3-C1 X4-D4 R3-D4 D3-E1 E1-E2 D4-E2 C1-E2 G4-V1 V1-V2 X4-V2 A3-F1 V2-H1 F1-H1 D4-Z1 X5-Z1 F1-Z2 H1-Z2 G4-Z3 G3-Z4 Y1-Z1'.split(' ').map(e=>e.split('-'))
 }
 const topicLabel=n=>state.lang==='vi'?n[4]:n[3]
 const stageStarts=()=>[...new Set(course.map(l=>l.part))].map(part=>course.find(l=>l.part===part))
@@ -184,7 +198,10 @@ function drawMaps(){
 }
 function roadmap(){
   const parts=[...new Set(course.map(l=>l.part))]
-  return '<p>'+tr('Read the stages in order. Each stage supplies the definitions the next one uses.')+'</p>'+(window.mermaid?'<h3>'+tr('Topic map')+'</h3><p><small>'+tr('Arrows point from a topic to the topics that use it. Select a box to open its first lecture.')+'</small></p><div class="topicmap" id="stagemap"></div><details id="alltopics"><summary>'+tr('Show how individual topics depend on each other')+'</summary><div class="topicmap" id="topicmap"></div></details><h3>'+tr('Stages')+'</h3>':'')+'<div class="table"><table class="roadmap"><thead><tr><th></th><th>'+tr('Stage')+'</th><th>'+tr('What it builds')+'</th><th>'+tr('Progress')+'</th></tr></thead><tbody>'+
+  const routes=[['matrix','Core course · 1–11'],['support','Geometry and complexity · 12–14'],
+    ['adeles','Arithmetic and periods · 15–17'],['omega','Applications · 18']]
+  return '<h3>'+tr('Choose a route')+'</h3><p>'+tr('Start with the core or jump to an advanced topic. Your progress is shared across routes.')+'</p>'+
+    '<div class="routes">'+routes.map(([id,title])=>'<a href="#'+id+'">'+tr(title)+'</a>').join('')+'</div>'+(window.mermaid?'<h3>'+tr('Topic map')+'</h3><p><small>'+tr('Arrows point from a topic to the topics that use it. Select a box to open its first lecture.')+'</small></p><div class="topicmap" id="stagemap"></div><details id="alltopics"><summary>'+tr('Show how individual topics depend on each other')+'</summary><div class="topicmap" id="topicmap"></div></details><h3>'+tr('Stages')+'</h3>':'')+'<div class="table"><table class="roadmap"><thead><tr><th></th><th>'+tr('Stage')+'</th><th>'+tr('What it builds')+'</th><th>'+tr('Progress')+'</th></tr></thead><tbody>'+
     parts.map(part=>{
       const ls=course.filter(l=>l.part===part), done=ls.filter(l=>state.done.includes(l.id)).length
       const first=L(ls[0]), [n,...name]=first.part.split('. ')
@@ -211,7 +228,7 @@ function modal(title,html,wide=false) {
   $('dialog').showModal()
 }
 function list(items){
-  return items.map(l=>'<a class="match" href="#'+l.id+'"><small>'+esc(L(l).part)+' · '+number(course.indexOf(l))+'</small>'+esc(L(l).title)+'</a>').join('')||'<p>'+tr('No lectures found.')+'</p>'
+  return items.map(l=>'<a class="match" href="#'+l.id+'"><small>'+esc(L(l).part)+' · '+number(course.indexOf(l))+'</small>'+titleHTML(L(l).title)+'</a>').join('')||'<p>'+tr('No lectures found.')+'</p>'
 }
 function normal(s) {
   return s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d').replace(/[^a-z0-9]+/g,' ').trim()
@@ -223,7 +240,7 @@ function terms(query) {
 function search(q) {
   const words=terms(q)
   const result=course.map(l=>{
-    const title=normal(l.title+' '+(l.tr?.vi.title||l.vi))
+    const title=normal((l.title+' '+(l.tr?.vi.title||l.vi)).replace(/\\mathbb\{(\w)\}/g,'$1'))
     const body=normal(l.body+' '+(l.tr?.vi.body||''))
     const score=words.reduce((n,w)=>n+(title.includes(w)?4:body.includes(w)?1:0),0)
     return {l,score}
@@ -253,7 +270,7 @@ function study(query){
   for(const l of course) {
     let heading=''
     for(const s of L(l).body.split('\n\n')) {
-      if(s.startsWith('### ')) {heading=s.slice(4); continue}
+      if(s.startsWith('### ')) {heading=s.slice(4).trim(); continue}
       if(!/^[\p{L}*>]/u.test(s)) continue
       const text=normal(s).split(' ')
       const score=words.filter(w=>text.includes(w)||text.includes(w+'s')).length
@@ -263,7 +280,7 @@ function study(query){
   }
   candidates.sort((a,b)=>b.score-a.score)
   const hits=candidates.filter((x,i)=>candidates.findIndex(y=>y.l===x.l)===i).slice(0,3)
-  respond(hits.map(({s,l,heading})=>'<a class="citation" href="#'+l.id+'" data-section="'+esc(heading)+'">'+number(course.indexOf(l))+' · '+esc(L(l).title)+'</a>'+prose(s)).join('')||'<p>'+tr('No matching passage. Try “rank”, “tensor” or “wire”.')+'</p>')
+  respond(hits.map(({s,l,heading})=>'<a class="citation" href="#'+l.id+'" data-section="'+esc(heading)+'">'+number(course.indexOf(l))+' · '+titleHTML(L(l).title)+'</a>'+prose(s)).join('')||'<p>'+tr('No matching passage. Try “rank”, “tensor” or “wire”.')+'</p>')
 }
 function jump(h) { h?.scrollIntoView({block:'start'}) }
 document.addEventListener('click',async e=>{
@@ -276,7 +293,7 @@ document.addEventListener('click',async e=>{
     else record()
     const section=anchor.dataset.section
     if(section!==undefined) {
-      const go=()=>section?jump(all('main h2').find(h=>h.textContent===section)):scrollTo(0,0)
+      const go=()=>section?jump(all('main h2').find(h=>h.dataset.section===section)):scrollTo(0,0)
       if(anchor.hash==='#'+current.id) go()
       else window.addEventListener('hashchange',go,{once:true})
     }
@@ -304,7 +321,7 @@ document.addEventListener('click',async e=>{
   if(action==='map') {modal('Course map',roadmap(),true);drawMaps()}
   if(action==='saved') modal('Saved lectures',list(course.filter(l=>state.saved.includes(l.id))))
   if(action==='note') {
-    modal(tr('Notes')+' · '+L(current).title,'<textarea rows="10" aria-label="'+tr('Notes')+'" placeholder="'+tr('Write a question or your own proof…')+'"></textarea><small>'+tr('Saved automatically in this browser.')+'</small>')
+    modal(tr('Notes')+' · '+plainTitle(L(current).title),'<textarea rows="10" aria-label="'+tr('Notes')+'" placeholder="'+tr('Write a question or your own proof…')+'"></textarea><small>'+tr('Saved automatically in this browser.')+'</small>')
     const field=$('textarea')
     field.value=state.notes[current.id]||''
     field.oninput=()=>{state.notes[current.id]=field.value;save();sidebar()}

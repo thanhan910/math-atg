@@ -244,7 +244,7 @@ Every solution is $(c_1,c_2,c_3)=t(1,-2,1)$ for a real $t$. Taking $t=1$ gives t
 
 A system of this kind is solved systematically by elimination, which is the subject of [Solving systems by elimination](#elimination). There we will also see that the number of independent columns is the number of pivots.
 
-### How many independent vectors fit in R^n
+### How many independent vectors fit in $\mathbb{R}^n$
 
 In $\mathbb{R}^2$ we found two independent vectors, but never three. This is a general fact.
 

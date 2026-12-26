@@ -350,7 +350,7 @@ Một phần tử của $\mathbb{Z}_2$ có thể là nghiệm của $2x=1$ khôn
 Thử rút gọn phương trình đã cho theo modulo hai.
 Mọi số nguyên 2-adic cho vế trái bằng không theo modulo hai. Vế phải cho một. Trong trường lớn hơn, $1/2$ là nghiệm, với giá trị tuyệt đối 2-adic bằng hai.
 
-## Trường số p-adic Q_p | qp | The field of p-adic numbers Q_p | Established
+## Trường số p-adic $\mathbb{Q}_p$ | qp | The field of p-adic numbers $\mathbb{Q}_p$ | Established
 
 Bài [padics](#padics) đã xây dựng các số nguyên $p$-adic $\mathbb{Z}_p$ từ các thặng dư tương thích và chỉ ra rằng $1/3$ nằm trong $\mathbb{Z}_2$. Bài này mở rộng $\mathbb{Z}_p$ thành một trường $\mathbb{Q}_p$ bằng cách cho phép chia cho $p$, viết mọi phần tử dưới dạng một lũy thừa của $p$ nhân với một phần tử khả nghịch, và mô tả các phần tử bằng khai triển chữ số. Bài dùng sự hội tụ của chuỗi từ [Sự hội tụ theo metric p-adic](#pconverge) và các nghịch đảo modulo $p^n$ từ [bài về định lý thặng dư Trung Hoa](#crt).
 
@@ -376,7 +376,7 @@ Kiểm tra bằng chuỗi cấp số nhân từ [pconverge](#pconverge): $\sum_{
 
 Cộng $1$ vào $\dots4444_5$ thì nhớ mãi mãi và để lại $\dots0000_5=0$, đúng như mong đợi.
 
-### Phần tử khả nghịch của Z_p
+### Phần tử khả nghịch của $\mathbb{Z}_p$
 
 :::definition Phần tử khả nghịch
 Một phần tử $u\in\mathbb{Z}_p$ là **khả nghịch** (unit) nếu tồn tại $w\in\mathbb{Z}_p$ với $uw=1$. Tập các phần tử khả nghịch được ký hiệu là $\mathbb{Z}_p^\times$.
@@ -397,7 +397,7 @@ Mọi $x\in\mathbb{Z}_p$ khác không có thể viết duy nhất dưới dạng
 :::proof
 Nếu $a_0=\dots=a_{v-1}=0$ và $a_v\neq0$ thì $x=p^v(a_v+a_{v+1}p+\dots)$ và biểu thức trong ngoặc có chữ số cuối khác không, nên nó khả nghịch. Tính duy nhất: $p^vu=p^{v'}u'$ với $v<v'$ sẽ cho $u=p^{v'-v}u'$, có chữ số cuối bằng $0$.
 
-### Trường Q_p
+### Trường $\mathbb{Q}_p$
 
 :::definition Số p-adic
 $\mathbb{Q}_p$ là tập các biểu thức $p^{-k}x$ với $k\ge0$ và $x\in\mathbb{Z}_p$, trong đó $p^{-k}x=p^{-l}y$ nghĩa là $p^lx=p^ky$ trong $\mathbb{Z}_p$. Phép cộng và phép nhân theo quy tắc của phân số. Giá trị tuyệt đối được mở rộng bởi $|p^{-k}x|_p=p^{k}|x|_p$.
@@ -422,7 +422,7 @@ $$\frac1{10}=\frac{3}{5}+2+2\cdot5+2\cdot5^2+\dots=\dots222.3_5.$$
 
 Kiểm tra: $\frac35+2\cdot\frac1{1-5}=\frac35-\frac12=\frac1{10}$. Ở đây $v_5(\tfrac1{10})=-1$ và $|\tfrac1{10}|_5=5$.
 
-### Z_p là hình cầu đơn vị đóng
+### $\mathbb{Z}_p$ là hình cầu đơn vị đóng
 
 Kết hợp định lý cấu trúc với $|x|_p=p^{-v_p(x)}$:
 
@@ -492,7 +492,7 @@ Bài tiếp theo, bổ đề Hensel, xây dựng các phần tử của $\mathbb
 
 Bài này chứng minh bổ đề Hensel: một nghiệm của đa thức modulo $p$ không phải nghiệm kép sẽ mở rộng được, từng chữ số $p$-adic một, thành một nghiệm duy nhất trong $\mathbb{Z}_p$. Bài dùng mô tả $\mathbb{Z}_p$ bằng các thặng dư tương thích từ [padics](#padics) và khai triển chữ số của [qp](#qp). Để áp dụng, ta xây dựng $\sqrt2$ trong $\mathbb{Z}_7$, hoàn tất lập luận về tính không đầy đủ của [pconverge](#pconverge), và $\sqrt{-1}$ trong $\mathbb{Z}_5$.
 
-### Bài toán: từ mod p đến mod p^n
+### Bài toán: từ mod $p$ đến mod $p^n$
 
 Cho $f(x)=c_dx^d+\dots+c_1x+c_0$ là một đa thức hệ số nguyên, và $f'(x)=dc_dx^{d-1}+\dots+c_1$ là đạo hàm hình thức của nó.
 
@@ -535,7 +535,7 @@ flowchart LR
   D --> E["nghiệm mod p^(n+1)"]
 ```
 
-### Ví dụ chi tiết: căn bậc hai của 2 trong Z_7
+### Ví dụ chi tiết: căn bậc hai của 2 trong $\mathbb{Z}_7$
 
 Lấy $f(x)=x^2-2$, $f'(x)=2x$, $p=7$. Vì $3^2=9=7+2$, $a_1=3$ là một nghiệm modulo $7$, và $f'(3)=6\not\equiv0\pmod7$. Nghịch đảo của $6$ modulo $7$ là $6$, vì $36=5\cdot7+1$.
 
@@ -555,7 +555,7 @@ $$\sqrt2=\dots6213_7\in\mathbb{Z}_7.$$
 
 Bắt đầu từ nghiệm kia $a_1=4\equiv-3$ cho $-\sqrt2$. Đây là các số nguyên đã dùng trong [pconverge](#pconverge), nên dãy Cauchy ở đó tồn tại với mọi $n$.
 
-### Ví dụ chi tiết: căn bậc hai của −1 trong Z_5
+### Ví dụ chi tiết: căn bậc hai của −1 trong $\mathbb{Z}_5$
 
 Lấy $f(x)=x^2+1$, $p=5$. Vì $2^2+1=5$, $a_1=2$ là một nghiệm modulo $5$, và $f'(2)=4\not\equiv0$. Nghịch đảo của $4$ modulo $5$ là $4$.
 
@@ -722,11 +722,11 @@ Nếu $|2|<1$ thì $|\cdot|$ là phi Archimedes theo tiêu chuẩn số nguyên,
 
 Bài tiếp theo làm việc trên các phần làm đầy đủ $\mathbb{Z}_p$ và hỏi khi nào một ma trận với các phần tử là số nguyên $p$-adic là khả nghịch.
 
-## Ma trận trên Z_p và tính chia hết của định thức | padicmatrix | Matrices over Z_p and divisibility of determinants | Established
+## Ma trận trên $\mathbb{Z}_p$ và tính chia hết của định thức | padicmatrix | Matrices over $\mathbb{Z}_p$ and divisibility of determinants | Established
 
 Bài này quay lại với ma trận, giờ với các phần tử trong $\mathbb{Z}$ hoặc trong các số nguyên $p$-adic $\mathbb{Z}_p$ từ [qp](#qp). Bài chứng minh rằng một ma trận trên $\mathbb{Z}_p$ khả nghịch khi và chỉ khi định thức của nó khả nghịch, khi và chỉ khi rút gọn modulo $p$ của nó khả nghịch. Sau đó bài dùng dạng chuẩn Smith để đo, theo từng số nguyên tố, một ma trận nguyên cách xa tính khả nghịch bao nhiêu. Định thức và định thức con lấy từ [Định thức và định thức con](#minors).
 
-### Ma trận trên Z_p và rút gọn modulo p
+### Ma trận trên $\mathbb{Z}_p$ và rút gọn modulo $p$
 
 :::definition Ma trận trên một vành
 Với một vành giao hoán $R$ (chẳng hạn $\mathbb{Z}$, $\mathbb{Z}_p$, $\mathbb{Q}_p$ hoặc $\mathbb{F}_p=\mathbb{Z}/p\mathbb{Z}$), $M_n(R)$ là tập các ma trận $n\times n$ với phần tử trong $R$. Một ma trận $A\in M_n(R)$ là **khả nghịch trên $R$** nếu tồn tại $B\in M_n(R)$ với $AB=BA=I_n$.
@@ -747,7 +747,7 @@ $$A=\begin{bmatrix}1&2\\3&4\end{bmatrix},\qquad\det A=1\cdot4-2\cdot3=-2.$$
 
 Modulo $3$: $\bar A=\begin{bmatrix}1&2\\0&1\end{bmatrix}$ và $\det\bar A=1$. Cũng vậy $-2\equiv1\pmod3$. Modulo $2$: $\bar A=\begin{bmatrix}1&0\\1&0\end{bmatrix}$ và $\det\bar A=0$. Cũng vậy $-2\equiv0\pmod2$.
 
-### Khi nào một ma trận trên Z_p khả nghịch?
+### Khi nào một ma trận trên $\mathbb{Z}_p$ khả nghịch?
 
 Với ma trận $2\times2$, **ma trận phụ hợp** (adjugate) là
 

@@ -244,7 +244,7 @@ Mọi nghiệm đều có dạng $(c_1,c_2,c_3)=t(1,-2,1)$ với $t$ thực. L�
 
 Một hệ như thế được giải một cách có hệ thống bằng phép khử, là chủ đề của [Giải hệ phương trình bằng phép khử](#elimination). Ở đó ta cũng sẽ thấy rằng số cột độc lập bằng số phần tử trụ.
 
-### Có bao nhiêu vectơ độc lập trong R^n
+### Có bao nhiêu vectơ độc lập trong $\mathbb{R}^n$
 
 Trong $\mathbb{R}^2$ ta đã tìm được hai vectơ độc lập, nhưng không bao giờ được ba. Đây là một sự kiện tổng quát.
 

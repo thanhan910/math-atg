@@ -122,7 +122,7 @@ Bài tiếp theo biến các câu hỏi này thành một kế hoạch đọc ch
 
 ## Cách đọc bản thảo | reading | How to read the manuscript | Research
 
-Bài cuối cùng này là một kế hoạch đọc bản thảo *Arithmetic tensor geometry* (Hình học tensor số học) ([thư mục nguồn](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026), [paper.pdf](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf)). Bài đưa ra một phương pháp ghi chép, một danh sách đối chiếu gắn mỗi thành phần của bài báo với bài giảng chuẩn bị cho nó, một quy trình kiểm tra một khẳng định bằng trường hợp nhỏ và mã, và một danh sách giáo trình. Bài tiếp nối các [câu hỏi mở](#open) và lời khuyên ở cuối [bài tổng kết](#capstone).
+Bài này là một kế hoạch đọc bản thảo *Arithmetic tensor geometry* (Hình học tensor số học) ([thư mục nguồn](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026), [paper.pdf](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf)). Bài đưa ra một phương pháp ghi chép, một danh sách đối chiếu gắn mỗi thành phần của bài báo với bài giảng chuẩn bị cho nó, một quy trình kiểm tra một khẳng định bằng trường hợp nhỏ và mã, và một danh sách giáo trình. Bài tiếp nối các [câu hỏi mở](#open) và lời khuyên ở cuối [bài tổng kết](#capstone).
 
 ### Biết mình đang đọc gì
 
@@ -256,5 +256,6 @@ Thay định nghĩa của `T` bằng `T = {k: 0 for k in product(range(d), repea
 - Phân biệt quy tắc sơ cấp cho tổng với phép dựng và tính ổn định của các hệ trên mặt phẳng.
 - Kiểm tra các khẳng định trên những trường hợp nhỏ nhất không tầm thường bằng số học chính xác trước khi tin hay mở rộng chúng.
 - Chương trình kiểm chứng đồng nhất thức gần-gian-lận và rằng mọi lát cắt của tensor bằng nhau ba vị trí đều có hạng $d$.
+### Chọn một nhánh nâng cao
 
-Đây là bài giảng cuối cùng; những gì nó dùng từ tất cả các bài khác chính là danh sách đối chiếu ở trên.
+Với hình học và độ phức tạp, bắt đầu từ [hàm tựa](#support) và [nửa vành tensor](#semiring). Với số học, bắt đầu từ [ađen](#adeles) và [bậc siêu việt](#trdeg). Phần [ứng dụng](#omega) vận dụng lại phương pháp ba cột cho bốn bản thảo riêng biệt.

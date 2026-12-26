@@ -122,7 +122,7 @@ The next lecture turns these questions into a plan for reading the preprint itse
 
 ## How to read the manuscript | reading | Cách đọc bản thảo | Research
 
-This last lecture is a reading plan for the preprint *Arithmetic tensor geometry* ([source folder](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026), [paper.pdf](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf)). It gives a note-taking method, a checklist that maps each ingredient of the paper to the lecture that prepares it, a procedure for testing a claim with small cases and code, and a list of textbooks. It continues the [open questions](#open) and the advice at the end of the [capstone](#capstone).
+This lecture is a reading plan for the preprint *Arithmetic tensor geometry* ([source folder](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026), [paper.pdf](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf)). It gives a note-taking method, a checklist that maps each ingredient of the paper to the lecture that prepares it, a procedure for testing a claim with small cases and code, and a list of textbooks. It continues the [open questions](#open) and the advice at the end of the [capstone](#capstone).
 
 ### Know what you are reading
 
@@ -256,5 +256,6 @@ Replace the definition of `T` by `T = {k: 0 for k in product(range(d), repeat=3)
 - Distinguish the elementary sum rule from the construction and stability of the planar systems.
 - Test claims on the smallest nontrivial cases with exact arithmetic before trusting or extending them.
 - The program verifies the almost-cheat identity and that every cut of the three-site equality tensor has rank $d$.
+### Choose an advanced branch
 
-This is the last lecture; what it uses from all the others is the checklist above.
+For geometry and complexity, begin with [support functions](#support) and [tensor semirings](#semiring). For arithmetic, start with [adeles](#adeles) and [transcendence degree](#trdeg). The [applications](#omega) revisit the three-column method on four separate manuscripts.

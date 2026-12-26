@@ -882,10 +882,10 @@ Cùng phương pháp áp dụng cho $y^2=x^3+17$ cho $\#E(\mathbb{F}_5)=6$ (bài
 
 ### Hạng là khó
 
-Phần xoắn tính được bằng các kiểm tra hữu hạn ở trên. Chưa có thuật toán nào được biết là tính được, một cách có chứng minh, hạng của mọi đường cong elliptic trên $\mathbb{Q}$. Trong thực hành, hạng được tìm bằng cách kết hợp việc tìm kiếm điểm với một cận trên từ một phương pháp gọi là phép giáng (descent), và hai cận này không phải lúc nào cũng gặp nhau.
+Có thể tính nhóm con xoắn hữu hạn như trên. Tìm các điểm độc lập cho cận dưới của hạng trên $\mathbb{Q}$. Phép giáng có thể cho cận trên. Hai cận này có thể chưa trùng nhau trong một phép tính cụ thể.
 
 :::note Giả thuyết Birch–Swinnerton-Dyer
-Gắn với $E$ có một hàm giải tích $L(E,s)$ được xây dựng từ các số đếm $\#E(\mathbb{F}_p)$ với mọi số nguyên tố $p$. Giả thuyết Birch–Swinnerton-Dyer phát biểu rằng hạng $r$ bằng cấp triệt tiêu của $L(E,s)$ tại $s=1$. Đây là một bài toán mở và là một trong các Bài toán Thiên niên kỷ của Viện Toán học Clay.
+Giả thuyết về hạng dự đoán $r$ bằng cấp triệt tiêu của $L(E,s)$ tại $s=1$. Xem [BSD và hai khái niệm hạng](#bsd) để tính số điểm, đọc phát biểu cụ thể trong bản thảo tháng 12 và phân biệt với công thức hệ số đầu.
 
 Độ cao giải thích vì sao các điểm có cấp vô hạn khó tìm. Với $P=(-2,3)$ trên $y^2=x^3+17$, các tọa độ $x$ của $P$, $2P$, $4P$ là
 
@@ -915,7 +915,7 @@ $7803=9\cdot867$, nên $(4,-9)$ vượt qua phép thử Nagell–Lutz, điều n
 - Nagell–Lutz: các điểm xoắn có tọa độ nguyên với $y=0$ hoặc $y\mid D$; trên $y^2=x^3+1$ điều này tìm ra $T\cong\mathbb{Z}/6\mathbb{Z}$ sinh bởi $(2,3)$.
 - Mazur: chỉ có 15 nhóm xoắn xuất hiện trên $\mathbb{Q}$.
 - Phép rút gọn modulo một số nguyên tố lẻ tốt là đơn ánh trên phần xoắn, nên $\#T$ chia hết mỗi $\#E(\mathbb{F}_p)$; với $y^2=x^3+17$ điều này chỉ ra $T$ là tầm thường.
-- Hạng là khó; giả thuyết Birch–Swinnerton-Dyer liên hệ nó với một hàm $L$ và vẫn còn mở.
+- Giả thuyết BSD về hạng liên hệ hạng của phần tự do với cấp triệt tiêu của hàm $L$.
 
 Bài giảng tiếp theo chuyển từ đường cong elliptic sang trường số; sự tăng trưởng của các tọa độ của $nP$ sẽ trở lại trong [heights](#heights).
 

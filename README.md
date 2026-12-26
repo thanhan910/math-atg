@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry · lecture reader
 
-A chat-style reader for a slow, complete course that starts at "what is a matrix?" and ends at the arithmetic tensor geometry (ATG) preprint and open questions around it. The interface follows the layout of ChatGPT and Claude desktop: a compact sidebar, a centred reading column, a composer at the bottom, a charcoal theme by default, and 14 px body text.
+A chat-style reader for a slow, complete course that starts at "what is a matrix?" and continues through the arithmetic tensor geometry (ATG) preprint to four applications. The interface follows the layout of ChatGPT and Claude desktop: a compact sidebar, a centred reading column, a composer at the bottom, a charcoal theme by default, and 14 px body text.
 
 Lectures render Markdown (lists, tables, links), LaTeX via KaTeX, highlighted code with a copy button, Mermaid diagrams, coloured definition/theorem/claim callouts, quick checks with answer checking, and interactive labs.
 
@@ -18,7 +18,7 @@ For live editing run `npm start` and open http://127.0.0.1:4173. The server rere
 
 Without `node_modules`, the build falls back to a portable renderer (native MathML and simple SVG flowcharts) that handles most of the course.
 
-## The eleven stages
+## The 18 stages and 100 lectures
 
 | Stage | Topic | What it builds |
 | --- | --- | --- |
@@ -33,6 +33,15 @@ Without `node_modules`, the build falls back to a portable renderer (native Math
 | 9 | Arithmetic geometry | Projective space, varieties, points over finite fields, elliptic curves and number fields |
 | 10 | Arithmetic tensor geometry | Two errors, fixed-cut rank, mean width, spectral points and triangle constructions |
 | 11 | Research | Testing claims, open questions and reading the manuscript |
+| 12 | Convex geometry | Support functions, Gaussian projections and cut integrals |
+| 13 | Asymptotic spectrum | Semirings, Strassen duality and asymptotic rank |
+| 14 | Entropy and quantum functionals | Reduced matrices and limitations of single-site weights |
+| 15 | Adeles and comparison | Completions, tensor heights and local comparison gaps |
+| 16 | Algebraic independence | Polynomial relations and transcendence bases |
+| 17 | Periods and Hodge structures | Integrating along cycles, filtrations and tensor products |
+| 18 | Reading applications | Matrix multiplication, Schanuel, abc and the rank part of BSD |
+
+The first 11 stages form the core. Follow stages 12–14 for geometry and complexity or 15–17 for arithmetic and periods. Stage 18 separates worked deductions from the claims in four manuscripts. Each lecture includes a check and a worked exercise.
 
 Open **Course map** in the sidebar for a diagram of how the stages and topics depend on each other, and the same table with your progress. The arrows live in `topicMap` in `src/reader.js`.
 
@@ -62,7 +71,7 @@ Ctrl+K searches all lectures. The **EN / VI** switch in the top bar changes the 
 
 ## Authoring
 
-Each stage is one file in `lectures/`. The first line is `# N. Stage title | goal`. Each lecture starts with `## Title | id | Vietnamese title | Level`. Separate blocks with blank lines.
+Each stage is one file in `lectures/`. The first line is `# N. Stage title | goal`. Each lecture starts with `## Title | id | Vietnamese title | Level`. Separate blocks with blank lines. Use inline $...$ math in section headings. The page outline reuses the rendered heading, while study-guide jumps match its original source.
 
 The Vietnamese edition lives in `lectures/vi/`, one file per stage with the same file name. Its headers read `# N. Tên chặng | mục tiêu` and `## Vietnamese title | id | English title | Level`, with the id and level unchanged. Each Vietnamese lecture must mirror its English one: the same math, callouts, checks, exercises, labs and diagrams in the same order. Check answers keep the English answer and may add Vietnamese alternatives after `|`. `npm test` fails when a lecture has no translation or the two versions drift apart. A lecture without a translation is shown in English with a notice.
 

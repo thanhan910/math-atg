@@ -10,10 +10,19 @@ async function smokeTest() {
     history.replaceState(null,'','#'+l.id)
     openLecture()
     const want=lang==='vi'&&l.tr?.vi?l.tr.vi.title:l.title
-    verify($('h1').textContent===want,'Title '+lang+' '+l.id)
+    verify(want.includes('$') ? $('h1 math') && !$('h1').textContent.includes('$') :
+      $('h1').textContent===want,'Title '+lang+' '+l.id)
     verify(document.documentElement.lang===lang,'Page language '+l.id)
     verify(!$('main .unsupported, main .katex-error'),'Math '+l.id)
     verify($('main .katex, main math')?.getBoundingClientRect().height>0,'Math layout '+l.id)
+    const headings=all('main h2'), buttons=all('#margin button')
+    verify(headings.length===buttons.length,'Section list '+l.id)
+    headings.forEach((h,i)=>{
+      if(!h.dataset.section.includes('$'))return
+      for(const node of [h,buttons[i]]) {
+        verify(node.querySelector('math,.katex') && !node.textContent.includes('$'),'Heading math '+l.id)
+      }
+    })
     const form=$('.check')
     form.querySelector('input').value=form.dataset.answer.split('|')[0]
     form.requestSubmit()
@@ -56,7 +65,7 @@ async function smokeTest() {
   for(const lang of ['en','vi']) {
   state.lang=lang;appearance();openLecture()
   $('[data-action="map"]').click()
-  verify(all('.roadmap tbody tr').length===11,'Course map')
+  verify(all('.roadmap tbody tr').length===stageStarts().length,'Course map')
   for(const id of topicMap.nodes.map(n=>n[2])) verify(course.some(l=>l.id===id),'Topic link '+id)
   if(window.mermaid){
     const drawn=async(box,count)=>{
@@ -68,7 +77,7 @@ async function smokeTest() {
       const scale=svg.getBoundingClientRect().width/svg.viewBox.baseVal.width
       verify(scale*parseFloat(getComputedStyle($(box+' .nodeLabel')).fontSize)>=12,'Map text size '+box)
     }
-    await drawn('#stagemap',11)
+    await drawn('#stagemap',stageStarts().length)
     $('#alltopics').open=true
     await drawn('#topicmap',topicMap.nodes.length)
   }

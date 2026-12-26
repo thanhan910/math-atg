@@ -394,7 +394,7 @@ Phần tử khả nghịch: $1,3,7,9$, vì $1\cdot1=1$, $3\cdot7=21\equiv1$, $9\
 
 Bài tiếp theo hỏi khi nào mọi phần tử khác không của một vành đều khả nghịch, và chỉ ra rằng $\mathbb{Z}/n\mathbb{Z}$ có tính chất này đúng khi $n$ là số nguyên tố.
 
-## Trường và các trường hữu hạn F_p | fields | Fields and the finite fields F_p | Established
+## Trường và các trường hữu hạn $\mathbb{F}_p$ | fields | Fields and the finite fields $\mathbb{F}_p$ | Established
 
 Một trường là một vành trong đó có thể chia cho mọi phần tử khác không. Bài này chứng minh rằng $\mathbb{Z}/n\mathbb{Z}$ là một trường đúng khi $n$ là số nguyên tố, dùng định lý Lagrange từ bài [Nhóm cyclic, cấp và định lý Lagrange](#cyclic) và ước của không từ bài [Vành, iđêan và vành thương](#rings). Sau đó bài chỉ ra rằng đại số tuyến tính của chặng 1 đúng trên mọi trường, và hạng của một ma trận nguyên có thể thay đổi khi đổi trường.
 
@@ -907,7 +907,7 @@ Mọi nhóm abel sinh bởi hữu hạn phần tử đều đẳng cấu với $
 
 Ta phát biểu điều này không chứng minh; xem Dummit–Foote, Mục 12.1. Ý tưởng: nếu $M$ sinh bởi $m$ phần tử thì $M\cong\mathbb{Z}^m/N$ với một môđun con $N$, và $N$ sinh bởi hữu hạn vectơ, là các cột của một ma trận nguyên. Các điểm hữu tỉ của một đường cong elliptic tạo thành một nhóm như vậy, theo định lý trong [Mordell](#mordell).
 
-### Hạng modulo p
+### Hạng modulo $p$
 
 Cùng một ma trận nguyên có một hạng trên $\mathbb{Q}$ và một hạng trên mỗi $\mathbb{F}_p$ từ [trường](#fields), thu được bằng cách rút gọn mọi phần tử modulo $p$. Các nhân tử bất biến cho tất cả các hạng đó.
 

@@ -350,7 +350,7 @@ Can an element of $\mathbb{Z}_2$ solve $2x=1$? Is there a solution in $\mathbb{Q
 Try reducing the proposed equation modulo two.
 Every 2-adic integer gives zero on the left modulo two. The right side gives one. In the larger field $1/2$ works, with 2-adic absolute value two.
 
-## The field of p-adic numbers Q_p | qp | Trường số p-adic Q_p | Established
+## The field of p-adic numbers $\mathbb{Q}_p$ | qp | Trường số p-adic $\mathbb{Q}_p$ | Established
 
 The [padics](#padics) lecture built the $p$-adic integers $\mathbb{Z}_p$ from compatible residues and showed that $1/3$ lies in $\mathbb{Z}_2$. This lecture enlarges $\mathbb{Z}_p$ to a field $\mathbb{Q}_p$ by allowing division by $p$, writes every element as a power of $p$ times a unit, and describes elements by digit expansions. It uses the convergence of series from [Convergence in the p-adic metric](#pconverge) and the inverses modulo $p^n$ from [the Chinese remainder lecture](#crt).
 
@@ -376,7 +376,7 @@ Check with the geometric series from [pconverge](#pconverge): $\sum_{n\ge0}4\cdo
 
 Adding $1$ to $\dots4444_5$ carries forever and leaves $\dots0000_5=0$, as it should.
 
-### Units of Z_p
+### Units of $\mathbb{Z}_p$
 
 :::definition Unit
 An element $u\in\mathbb{Z}_p$ is a **unit** if there is $w\in\mathbb{Z}_p$ with $uw=1$. The set of units is written $\mathbb{Z}_p^\times$.
@@ -397,7 +397,7 @@ Every nonzero $x\in\mathbb{Z}_p$ can be written uniquely as $x=p^vu$ with an int
 :::proof
 If $a_0=\dots=a_{v-1}=0$ and $a_v\neq0$, then $x=p^v(a_v+a_{v+1}p+\dots)$ and the bracket has nonzero last digit, so it is a unit. Uniqueness: $p^vu=p^{v'}u'$ with $v<v'$ would give $u=p^{v'-v}u'$, whose last digit is $0$.
 
-### The field Q_p
+### The field $\mathbb{Q}_p$
 
 :::definition The p-adic numbers
 $\mathbb{Q}_p$ is the set of expressions $p^{-k}x$ with $k\ge0$ and $x\in\mathbb{Z}_p$, where $p^{-k}x=p^{-l}y$ means $p^lx=p^ky$ in $\mathbb{Z}_p$. Addition and multiplication follow the rules for fractions. The absolute value extends by $|p^{-k}x|_p=p^{k}|x|_p$.
@@ -422,7 +422,7 @@ $$\frac1{10}=\frac{3}{5}+2+2\cdot5+2\cdot5^2+\dots=\dots222.3_5.$$
 
 Check: $\frac35+2\cdot\frac1{1-5}=\frac35-\frac12=\frac1{10}$. Here $v_5(\tfrac1{10})=-1$ and $|\tfrac1{10}|_5=5$.
 
-### Z_p as the closed unit ball
+### $\mathbb{Z}_p$ as the closed unit ball
 
 Combining the structure theorem with $|x|_p=p^{-v_p(x)}$:
 
@@ -492,7 +492,7 @@ The next lecture, Hensel's lemma, constructs elements of $\mathbb{Z}_p$ as roots
 
 This lecture proves Hensel's lemma: a root of a polynomial modulo $p$ that is not a double root extends, one $p$-adic digit at a time, to a unique root in $\mathbb{Z}_p$. It uses the description of $\mathbb{Z}_p$ by compatible residues from [padics](#padics) and the digit expansions of [qp](#qp). As an application we construct $\sqrt2$ in $\mathbb{Z}_7$, which completes the incompleteness argument of [pconverge](#pconverge), and $\sqrt{-1}$ in $\mathbb{Z}_5$.
 
-### The problem: from mod p to mod p^n
+### The problem: from mod $p$ to mod $p^n$
 
 Let $f(x)=c_dx^d+\dots+c_1x+c_0$ be a polynomial with integer coefficients, and let $f'(x)=dc_dx^{d-1}+\dots+c_1$ be its formal derivative.
 
@@ -535,7 +535,7 @@ flowchart LR
   D --> E["root mod p^(n+1)"]
 ```
 
-### Worked example: the square root of 2 in Z_7
+### Worked example: the square root of 2 in $\mathbb{Z}_7$
 
 Take $f(x)=x^2-2$, $f'(x)=2x$, $p=7$. Since $3^2=9=7+2$, $a_1=3$ is a root modulo $7$, and $f'(3)=6\not\equiv0\pmod7$. The inverse of $6$ modulo $7$ is $6$, because $36=5\cdot7+1$.
 
@@ -555,7 +555,7 @@ $$\sqrt2=\dots6213_7\in\mathbb{Z}_7.$$
 
 Starting from the other root $a_1=4\equiv-3$ gives $-\sqrt2$. These are the integers used in [pconverge](#pconverge), so the Cauchy sequence there exists for every $n$.
 
-### Worked example: the square root of −1 in Z_5
+### Worked example: the square root of −1 in $\mathbb{Z}_5$
 
 Take $f(x)=x^2+1$, $p=5$. Since $2^2+1=5$, $a_1=2$ is a root modulo $5$, and $f'(2)=4\not\equiv0$. The inverse of $4$ modulo $5$ is $4$.
 
@@ -722,11 +722,11 @@ If $|2|<1$ then $|\cdot|$ is non-archimedean by the integer test, since an archi
 
 The next lecture works over the completions $\mathbb{Z}_p$ and asks when a matrix with $p$-adic integer entries is invertible.
 
-## Matrices over Z_p and divisibility of determinants | padicmatrix | Ma trận trên Z_p và tính chia hết của định thức | Established
+## Matrices over $\mathbb{Z}_p$ and divisibility of determinants | padicmatrix | Ma trận trên $\mathbb{Z}_p$ và tính chia hết của định thức | Established
 
 This lecture returns to matrices, now with entries in $\mathbb{Z}$ or in the $p$-adic integers $\mathbb{Z}_p$ from [qp](#qp). It proves that a matrix over $\mathbb{Z}_p$ is invertible exactly when its determinant is a unit, exactly when its reduction modulo $p$ is invertible. It then uses the Smith normal form to measure, prime by prime, how far an integer matrix is from being invertible. The determinant and minors come from [Determinants and minors](#minors).
 
-### Matrices over Z_p and reduction modulo p
+### Matrices over $\mathbb{Z}_p$ and reduction modulo $p$
 
 :::definition Matrices over a ring
 For a commutative ring $R$ (such as $\mathbb{Z}$, $\mathbb{Z}_p$, $\mathbb{Q}_p$ or $\mathbb{F}_p=\mathbb{Z}/p\mathbb{Z}$), $M_n(R)$ is the set of $n\times n$ matrices with entries in $R$. A matrix $A\in M_n(R)$ is **invertible over $R$** if there is $B\in M_n(R)$ with $AB=BA=I_n$.
@@ -747,7 +747,7 @@ $$A=\begin{bmatrix}1&2\\3&4\end{bmatrix},\qquad\det A=1\cdot4-2\cdot3=-2.$$
 
 Modulo $3$: $\bar A=\begin{bmatrix}1&2\\0&1\end{bmatrix}$ and $\det\bar A=1$. Also $-2\equiv1\pmod3$. Modulo $2$: $\bar A=\begin{bmatrix}1&0\\1&0\end{bmatrix}$ and $\det\bar A=0$. Also $-2\equiv0\pmod2$.
 
-### When is a matrix over Z_p invertible?
+### When is a matrix over $\mathbb{Z}_p$ invertible?
 
 For a $2\times2$ matrix, the **adjugate** is
 
