@@ -1166,7 +1166,7 @@ The next lecture multiplies the absolute values over all places to define height
 
 ## Heights and the product formula | heights | Độ cao và công thức tích | Established
 
-The **height** of a rational number measures how much information is needed to write it down. This lecture defines the naive height, shows that only finitely many rationals have bounded height, and rewrites the height as a product over all [places](#places). The same product over places, the [product formula](#absvalue), explains the basic mechanism of many arithmetic proofs, including the [two-site proof](#lower) of stage 9.
+The **height** of a rational number measures how much information is needed to write it down. This lecture defines the naive height, shows that only finitely many rationals have bounded height, and rewrites the height as a product over all [places](#places). The same product over places, the [product formula](#absvalue), explains the basic mechanism of many arithmetic proofs, including the [two-site proof](#lower) of stage 10.
 
 ### The naive height
 

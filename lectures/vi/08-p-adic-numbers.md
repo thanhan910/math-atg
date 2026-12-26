@@ -855,4 +855,4 @@ Rút gọn modulo $4$ tương thích với tổng và tích, và $A\equiv I_n$ t
 - Một ma trận đồng dư với $I_n$ modulo $2$ có định thức lẻ, do đó có hạng đầy đủ.
 - Dạng chuẩn Smith $UAV=\operatorname{diag}(d_1,\dots,d_n)$ với $d_1\mid\dots\mid d_n$; các số mũ $v_p(d_i)$ đo mức độ suy biến của $A$ tại $p$ và có tổng bằng $v_p(\det A)$.
 
-Giai đoạn 8 bắt đầu với các phương trình trên $\mathbb{Z}$ và $\mathbb{Q}$, và dùng rút gọn modulo $p$ cùng tính giải được $p$-adic từ giai đoạn này làm các phép kiểm tra địa phương.
+Giai đoạn 9 bắt đầu với các phương trình trên $\mathbb{Z}$ và $\mathbb{Q}$, và dùng rút gọn modulo $p$ cùng tính giải được $p$-adic từ giai đoạn này làm các phép kiểm tra địa phương.

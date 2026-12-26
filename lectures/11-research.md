@@ -32,7 +32,7 @@ The gap is two per copy, or $2n$ in total.
 :::exercise
 Build a valid exact construction for the same triangle and compare its cost with 18. Then explain the effect of allowing $8^n$ summands.
 Use the two shorter sides and the equality test at their common vertex.
-The two wires carry three bits each, giving $3(3+4)=21$ per copy. This gives an upper bound and leaves a gap of three. With $8^n$ terms the basis expansion uses no wires, but $\log_2(8^n)/n=3$ violates the theorem's hypothesis.
+Two wires cost $3(3+4)=21$ per copy. The [three-wire method](#triangle-rate) shares $3n$ bits with $3n/2+o(n)$ bits on each edge. Its total cost is $(3+4+5)(3n/2+o(n))=18n+o(n)$. With $8^n$ terms the basis expansion uses no wires, but $\log_2(8^n)/n=3$ violates the count condition.
 
 ### How to continue reading
 
@@ -42,19 +42,14 @@ Read the [December 11 edition](https://github.com/openai/math/tree/main/preprint
 
 ## Open questions and extensions | open | Câu hỏi mở và hướng mở rộng | Research
 
-This lecture collects questions to investigate after the [capstone](#capstone). Each section states one question, records what the course has actually established about it, and suggests a first step. None of the questions below is a result, and we do not claim that any of them is open in the research literature; that would have to be checked against the [preprint](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026) and the papers it cites. One section contains a verification you can carry out completely: the two-site proof works with any prime $p$ in place of 2.
+These are investigations for the reader. Check the literature before calling any of them an open research problem. We work out the two-site extension to any prime $p$ below.
 
-### Question 1: the gap for the unit equilateral triangle
+### Question 1 · How much do five bits cost?
 
-The [cuts lecture](#cuts) records two facts for $n$ bits shared at the vertices of a unit equilateral triangle.
+For a single exact term the [triangle lesson](#triangle-rate) gives a limiting rate of $3/2$. At five bits the three cut inequalities require cost at least $7.5$, and the nine-valued construction costs about $9.51$. How close can you bring these two finite bounds?
 
-- **Established in the course.** The exact construction with [two wires](#wires) costs $2n$.
-- **Preprint claim.** The [planar theorem](#planar) reports a lower bound of $3n/2-o(n)$ in the approximation model.
-
-:::note This is a question, not a result
-What is the smallest achievable cost per copy, $\lim C_n/n$ (if the limit exists), in the model with subexponentially many terms and both errors? The two facts above say only that it lies between $3/2$ (if the preprint is correct) and $2$. Whether constructions with many terms, approximate terms, or a cleverer routing can go below $2$ is not decided by anything in this course.
-
-A first step is to search small cases: for $n=1,2$ and exact decompositions ($G=L=0$), try to write the equality tensor as a short sum of locally processed wire products whose largest cost is below $2n$, and record the best cost found.
+:::note A finite experiment
+Search for smaller wire dimensions $u,v,w$ satisfying $uv,uw,vw\ge32$ and $uvw<729$. A candidate such as $(6,6,6)$ passes these necessary tests. To prove feasibility, exhibit three local maps and check every output coefficient.
 
 ### Question 2: other primes in place of 2
 
@@ -118,7 +113,7 @@ For any vector $g$, the range of the three projections equals $\tfrac12(|g\cdot(
 
 ### Summary
 
-- For the unit triangle, the course has an exact cost $2n$ and the preprint reports $3n/2-o(n)$; the best rate is a question to investigate.
+- The exact single-term triangle rate is $3/2$. The general lower bound for sums with errors is reported in the preprint.
 - The two-site proof works verbatim for any prime $p$, with $\log_p$ in place of $\log_2$; this is verified above.
 - Higher-dimensional sites, other error norms and border-type approximations are questions, not results.
 - Exact computations with fractions are a practical way to test small cases.
@@ -135,9 +130,9 @@ This last lecture is a reading plan for the preprint *Arithmetic tensor geometry
 The PDF's title page reads "Arithmetic tensor geometry", lists the author as OpenAI, and is dated December 9, 2026; the folder name says December 11, 2026. It is a preprint: it has not been peer reviewed. The introduction's outline divides the paper into Section 2 (a rank bound for a single flattening), Part I (spectral functionals that add correctly over sums), Part II (the comparison with both errors, Sections 6–8), Part III (a construction by induction on dimension, Sections 9–15) and Part IV (field traces and applications, Sections 16–17), followed by appendices.
 
 :::claim What the paper says it proves
-The abstract states a lower bound $nw(Y)-o(n)$ on the largest cost of a summand, the triangle bound $3n/2-o(n)$, and applications to simultaneous approximation at archimedean places and at places above a fixed prime. The course has checked none of this beyond the two-site case.
+The abstract states a lower bound $nw(Y)-o(n)$ on the largest cost of a summand, the triangle bound $3n/2-o(n)$, and applications to simultaneous approximation at archimedean places and at places above a fixed prime.
 
-Expect the paper to rely on earlier work. Its Theorem 1.1 builds on cited results about the asymptotic spectrum of tensors, which this course does not cover. A statement that depends on a citation is a statement you take on trust until you read the cited paper.
+Use the [Wikipedia overview](https://en.wikipedia.org/wiki/Arithmetic_tensor_geometry) to locate vocabulary and related work. For a claim about an application, identify the specific manuscript, version, theorem and hypotheses. A result about shared labels alone does not settle those applications.
 
 ### Three-column notes
 
@@ -148,8 +143,8 @@ A worked row for Section 2 of the paper:
 
 | Definitions | Statements you can prove | Statements taken on trust |
 |---|---|---|
-| Cut, flattening, rank $r$ of a product of shared indices across a cut | Theorem 2.1 for $Y=I_d$: this is [loss](#loss), [lower](#lower), [compare](#compare) | Theorem 2.1 for general $Y$, until you check the block-selection step |
-| Gaussian cut integral of $\log_2$ rank | For three points, the range of three projections is half the sum of pairwise differences ([open](#open), exercise 2) | The identification with half the perimeter for every convex polygon, until you check it |
+| Cut, flattening, rank $r$ of a product of shared indices across a cut | Theorem 2.1 via [block selection](#onecut) | Theorem 1.1 for compatible planar systems |
+| Normalized mean width | The [projection argument](#geometry) for convex polygons | Existence of spectral systems realizing this geometry |
 
 Move a statement from the third column to the second only when you have written a proof yourself.
 
@@ -163,12 +158,12 @@ Move a statement from the third column to the second only when you have written 
 | Local maps (tensor restriction) | [wires](#wires), [restriction](#restriction) |
 | Shared indices, wires, weighted wire length, half-perimeter weight | [wires](#wires), [geometry](#geometry) |
 | Dyadic denominators and errors divisible by $2^q$ | [valuation](#valuation), [padics](#padics), [errors](#errors) |
-| Rank bound with two errors (Theorem 2.1) | [loss](#loss), [lower](#lower), [compare](#compare) |
-| Why cut ranks do not add over terms | [cuts](#cuts) |
+| Rank bound with two errors (Theorem 2.1) | [loss](#loss), [lower](#lower), [compare](#compare), [fixed cut](#onecut) |
+| Why different cuts can have different dominant terms | [cuts](#cuts) |
 | The reported planar bound (Corollary 1.2) | [planar](#planar) |
 | Field traces, embeddings, places | [trace](#trace), [places](#places), [heights](#heights) |
 | Border-type limits versus bounded denominators | [border](#border), [errors](#errors) |
-| Spectral functionals (Part I) and Parts II–III | beyond this course |
+| Spectral points and the sum rule | [spectral points](#spectral). The full construction and stability proof remain beyond this course. |
 
 ### Verify a claim: small cases and code
 
@@ -248,7 +243,7 @@ The three rows are nonzero with disjoint supports, so the rank is 3.
 :::exercise
 Place the statement "for the unit equilateral triangle, $n$ shared bits need cost at least $3n/2-o(n)$ in some summand" in your three-column notes, and give the course lectures relevant to it.
 Ask whether the course proves it or reports it.
-It goes in the third column (taken on trust): it is Corollary 1.2 of the preprint applied to the triangle, and the course does not prove the planar case. Relevant lectures: [geometry](#geometry) for the weight $3n/2$, [planar](#planar) for the statement, [cuts](#cuts) for why flattening ranks do not prove it, and [wires](#wires) for the matching upper bound $2n$.
+The general two-error claim belongs in the third column. See [geometry](#geometry) for the weight $3n/2$ and [spectral points](#spectral) for the deduction from Theorem 1.1. The [single-term exact result](#triangle-rate) belongs in the second column.
 
 :::exercise
 The paper's introduction describes a tensor on three sites, $U=\sum_{j=2}^{d}(e_1\otimes e_j\otimes e_j+e_j\otimes e_1\otimes e_j+e_j\otimes e_j\otimes e_1)$, and states that it has rank $d$ across every cut. Adapt the program to check this for $d=3$ and $d=4$ (indices $0,\dots,d-1$ in code).
@@ -258,7 +253,7 @@ Replace the definition of `T` by `T = {k: 0 for k in product(range(d), repeat=3)
 ### Summary
 
 - The preprint is unreviewed; read it with three columns: definitions, statements you can prove, statements taken on trust.
-- Each ingredient of the paper maps to a course lecture, except the spectral functionals and Parts II–III, which go beyond the course.
+- Distinguish the elementary sum rule from the construction and stability of the planar systems.
 - Test claims on the smallest nontrivial cases with exact arithmetic before trusting or extending them.
 - The program verifies the almost-cheat identity and that every cut of the three-site equality tensor has rank $d$.
 

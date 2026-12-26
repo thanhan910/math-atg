@@ -1,17 +1,23 @@
-# 10. Arithmetic tensor geometry | The ATG model, an elementary two-site proof and the planar statement
+# 10. Arithmetic tensor geometry | Two errors, cut ranks, the planar bound and an exact triangle construction
 
 ## What arithmetic tensor geometry asks | atgintro | Hình học tensor số học đặt ra câu hỏi gì | Model definitions
 
-This lecture is a map of stage 10. It states the model studied in the preprint *Arithmetic tensor geometry* ([source folder](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026)), names each ingredient, and says which earlier lecture prepared it. It also sorts every statement in the stage into three kinds: proved in this course, definitions taken from the preprint, and preprint claims not verified here. The arithmetic mechanism is the one from the [heights lecture](#heights): a nonzero integer divisible by $2^q$ has absolute value at least $2^q$.
+Can three sites share five bits for less than ten units of wire? [Yes, using three nine-valued wires](#triangle-rate). Now allow a sum of many networks and two very different errors. How far can the cost fall? This is the question studied in the [ATG manuscript](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026).
+
+### Choose a route
+
+- **Follow the proof.** Review [minors](#minors), [Frobenius norm](#norms), [divisibility](#residues) and [limits](#growth). Start with [one identity](#errors), then extend it to [a fixed cut](#onecut).
+- **Build the triangle.** Review [matrix multiplication](#mmtensor), [subrank](#subrank) and [wires](#wires). Explore [projected width](#geometry), then test the [three local maps](#triangle-rate).
+- **Read the preprint.** Compare [cuts](#cuts) with [spectral points](#spectral). For the number-field applications, revisit [places](#places) and [heights](#heights), then use the [reading checklist](#reading).
 
 ### The target: shared labels at sites in the plane
 
 :::definition Sites, shared labels and the target tensor
-Fix a finite set $S$ of points (**sites**) in the plane. A **shared label** of size $d$ on a subset $I\subseteq S$ is the tensor $D_I(d)=\sum_{j=1}^d\bigotimes_{x\in I}e_j$: every site in $I$ carries the same index $j$. When $|I|=2$ it is a **wire**, and its coefficient array is the identity matrix $I_d$ ([wires lecture](#wires)). The **target** $Y$ is a tensor product of independent shared labels, grouped by site.
+Fix a finite set $S$ of points (**sites**) in the plane. A **shared label** of size $d$ on a nonempty subset $I\subseteq S$ is the tensor $D_I(d)=\sum_{j=1}^d\bigotimes_{x\in I}e_j$: every site in $I$ carries the same index $j$. When $|I|=2$ it is a **wire**, and its coefficient array is the identity matrix $I_d$ ([wires lecture](#wires)). The **target** $Y$ is a tensor product of independent shared labels, grouped by site.
 
 For two sites a unit apart, a single label of size $d$ is the identity matrix $I_d$. For three sites, a single label is the three-site equality tensor, whose entry at $(a,b,c)$ is 1 when $a=b=c$ and 0 otherwise.
 
-### The approximation: $Y = Z + G + L$
+### The three parts of an approximation
 
 The model asks how cheaply $Y^{\otimes n}$ ($n$ independent copies, [tensor product](#tensor)) can be approximated. An approximation is a decomposition
 
@@ -43,23 +49,23 @@ For a wire the half-perimeter of the segment is its length, so a wire's weight e
 :::claim Main theorem of the preprint
 The preprint's abstract states that under the conditions above, some wire product in $Z_n$ costs at least $nw(Y)-o(n)$; for $n$ bits shared at the vertices of a unit equilateral triangle this gives at least $3n/2-o(n)$. The abstract also states that the bound is applied to simultaneous approximation at archimedean places and at places above a fixed prime ([paper.pdf](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf), abstract and Corollary 1.2). This course does not verify these statements.
 
-:::claim Single-cut rank bound in the preprint
-Section 2 of the paper states a rank bound for one flattening (Theorem 2.1) with the same structure as the course's three-step proof: a minor that is divisible by a power of 2 is bounded below, and the same minor is bounded above using the Frobenius norm. The course proves the two-site case directly in [loss](#loss), [lower](#lower) and [compare](#compare).
+:::note What we can prove here
+The [fixed-cut proof](#onecut) derives Theorem 2.1 by selecting an identity block. The [triangle lesson](#triangle-rate) proves the optimal asymptotic rate for a single exact term. The [spectral points lesson](#spectral) derives the general rate bound conditional on Theorem 1.1.
 
 | Proved in this course | Definitions from the preprint | Preprint claims not verified here |
 |---|---|---|
 | Two-site rank bound: [loss](#loss), [lower](#lower), [compare](#compare) | Hull weight $\tfrac12\operatorname{perimeter}\cdot\log_2 d$ ([geometry](#geometry)) | Planar lower bound $nw(Y)-o(n)$ ([planar](#planar)) |
-| The rank-one "almost cheat" and its denominator cost ([errors](#errors)) | Cost of a term: sum of length times $\log_2$ size; $C_n$ is the maximum over terms | The triangle bound $3n/2-o(n)$ |
-| Cut ranks do not add over terms ([cuts](#cuts)) | The three asymptotic conditions on $b_n/q_n$, $L_n$, $m_n$ | Applications to approximation at several places |
+| The rank-one "almost cheat" and its denominator cost ([errors](#errors)) | Cost of a term: sum of length times $\log_2$ size; $C_n$ is the maximum over terms | The triangle bound $3n/2-o(n)$ for sums with errors |
+| Different terms can dominate different cuts ([example](#cuts)) | The three asymptotic conditions on $b_n/q_n$, $L_n$, $m_n$ | Applications to approximation at several places |
 
 ```mermaid
 flowchart LR
 S1["Stages 1-2: rank, minors, norms"] --> P["Two-site proof"]
 S3["Stages 3-4: tensors, flattening"] --> M["ATG model"]
 S5["Stage 5: wires, local maps"] --> M
-S6["Stage 6: divisibility"] --> P
-S7["Stage 7: 2-adic size"] --> P
-S8["Stage 8: places, heights"] --> M
+S7["Stage 7: divisibility"] --> P
+S8["Stage 8: 2-adic size"] --> P
+S9["Stage 9: places, heights"] --> M
 P --> M
 M --> C["Reported planar theorem"]
 ```
@@ -85,7 +91,7 @@ A term whose wires have sizes $r_1,\dots,r_k$ costs $\sum\log_2r_i$, and its ran
 - The target $Y$ is a product of shared labels at sites in the plane; we study $n$ copies $Y^{\otimes n}$.
 - An approximation $Y^{\otimes n}=Z_n+G_n+L_n$ has a cheap part, an error divisible by $2^{q_n}$, and an error small in Frobenius norm.
 - Cost is geometric: length times $\log_2$ size per wire, maximized over terms; weight uses half the perimeter of a convex hull.
-- The two-site case is proved in this course; the planar theorem and its applications are preprint claims.
+- We prove the fixed-cut theorem and a single-term triangle result. The general planar lower bound remains a preprint claim.
 
 The next lecture starts the two-site proof with the decomposition $I=Z+G+L$ for a single matrix.
 
@@ -245,6 +251,52 @@ Suppose $Z$ is a sum of $m$ matrices each of rank at most $r$. Deduce a lower bo
 The image of the sum lies in the sum of the images.
 We have $R\le mr$, so $r\ge R/m$. When $d=2^n$ in the limit above, $\log_2 r\ge n+o(1)-\log_2 m$. If $\log_2 m=o(n)$, this forces at least $n-o(n)$ bits in the largest rank budget.
 
+## From one identity to any fixed cut | onecut | Từ ma trận đơn vị đến một lát cắt bất kỳ | Elementary proof
+
+The [matrix proof](#compare) starts with an identity. A flattening can be rectangular, with repeated rows and whole columns of zeros. Where is the identity hiding? We prove the fixed-cut estimate in [Section 2, Theorem 2.1](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=6) using the same three steps.
+
+### Six copies of a two by two matrix
+
+Cut four sites as $AB\mid CD$. Share a binary label inside $AB$, a three-valued label inside $CD$, and a binary label across $BC$. Discard rows where the two copies of the left internal label disagree, and do the same for columns on the right. These entries of the target are all zero. Order the remaining rows and columns by internal label first, crossing label second.
+
+$$\begin{bmatrix}I_2&I_2&I_2\\I_2&I_2&I_2\end{bmatrix}=\begin{bmatrix}1&0&1&0&1&0\\0&1&0&1&0&1\\1&0&1&0&1&0\\0&1&0&1&0&1\end{bmatrix}.$$
+
+There are twelve ones but only two distinct nonzero rows. A block diagonal matrix with six identities would have rank twelve. Here the same two rows repeat.
+
+### Select a block by averaging
+
+:::definition Crossing and internal labels
+A label **crosses** when it appears on both sides. Let $r$ be the product of the sizes of all crossing labels. Let $u,v$ count assignments of the internal labels on the left and right. An empty product equals one.
+
+After the same deletions and permutations the target is $J_{u,v}\otimes I_r$, where $J_{u,v}$ is all ones. Indeed, each internal assignment leaves exactly the condition that the two crossing tuples agree. Its rank is $r$ and $\Vert Y\Vert_F^2=uvr$.
+
+:::theorem Rank with two errors on a fixed cut
+Let $Y$ be a product of shared labels, $Y=Z+G+L$, with $2^b Z$ integral and $G$ entrywise divisible by $2^q$, for integers $b\ge0,q\ge1$. Suppose $\Vert L\Vert_F\le\epsilon\Vert Y\Vert_F$ with $0\le\epsilon<1$. For the rank $R$ of the flattening of $Z$ across this cut,
+$$R\ge (1-\epsilon^2)r\,\frac{q-\log_2(1+\epsilon/\sqrt{1-\epsilon^2})}{q+b}.$$
+
+:::proof
+Apply the same selections to every tensor. The $uv$ blocks have disjoint entries. Their squared errors sum to at most $\epsilon^2uvr$, even if some error lies in discarded rows. At least one block satisfies $\Vert L_0\Vert_F^2\le\epsilon^2 r$. Its equation is $I_r=Z_0+G_0+L_0$. Selecting entries preserves both arithmetic conditions.
+
+By [Step 1](#loss), $s=\operatorname{rank}(I_r-L_0)\ge(1-\epsilon^2)r$. The [minor argument](#lower) and [comparison](#compare) give
+
+$$R\ge\operatorname{rank} Z_0\ge s\,\frac{q-\log_2(1+\epsilon\sqrt{r/s})}{q+b}.$$
+
+Use $\sqrt{r/s}\le1/\sqrt{1-\epsilon^2}$ inside the logarithm. If the resulting numerator is positive, replace the outside $s$ by its lower bound. Otherwise the theorem follows from $R\ge0$.
+
+:::note What the proof leaves undecided
+The bound applies to the **sum** $Z$. A different summand may supply most of the rank on each cut. See [why one cut falls short](#cuts). Also, $R$ can exceed $r$ on a rectangular flattening, so the estimate alone gives no upper bound on $R/r$.
+
+:::check
+For the six blocks above, suppose $\Vert L\Vert_F^2=3$. What upper bound on the smallest squared block error follows from averaging?
+Divide by the number of blocks.
+At least one block has squared error at most $3/6=0.5$.
+0.5|1/2
+
+:::exercise
+Add an independent five-valued label shared by $A,B,D$. Find the new rank and squared norm of the target.
+Count the label once even though it appears at two sites on the left.
+It crosses the cut, giving $r=2\cdot5=10$. The internal counts remain $2,3$, so the squared norm is $6\cdot10=60$.
+
 ## A price for a shared label | geometry | Trọng số của một chỉ số chung | Preprint definitions
 
 We can now combine three ideas. A tensor records which labels agree. Arithmetic specifies which errors are allowed. Geometry assigns a weight to the sites that share each label.
@@ -271,6 +323,20 @@ triangle
 ```
 
 At height zero the third site adds no weight. At $h=\sqrt3/2$ both sloping sides are one. The weight is then $3b/2$. The lab starts with a rounded approximation to this height.
+
+### Why half the perimeter?
+
+Project the vertices onto a line. The **width** in that direction is the largest projected coordinate minus the smallest. The blue segment shows the projection as the triangle rotates. Try angles of $0$ and $30$ degrees.
+
+```lab
+projection
+```
+
+Sort the projected coordinates as $a\le b\le c$. The three projected edge lengths sum to $(b-a)+(c-b)+(c-a)=2(c-a)$. Thus in **every** direction, the width is half the sum of the projected edge lengths.
+
+Average over a uniformly chosen direction. Let $c_0$ be the average projected length of a unit segment. By rotation symmetry and scaling, an edge of length $\ell$ contributes $c_0\ell$ on average. Divide the mean width by $c_0$ so that a unit wire has value one. This **normalized mean width** is exactly half the perimeter. For a convex polygon the two boundary paths from the minimum to the maximum each project monotonically across the interval, giving the same calculation.
+
+For the unit equilateral triangle compare the weight $3/2$, the three segments to its centre of total length $\sqrt3$, and two sides of total length $2$. The centre requires an extra site. A weight alone supplies no local maps. See the [exact construction](#triangle-rate) for what three sites can achieve.
 
 ### Which costs add?
 
@@ -344,7 +410,7 @@ The sum of log ranks is now $2\log_2(d+1)$. The gap above $\log_2 d$ grows witho
 
 ### Return to the triangle
 
-For an exact unit equilateral triangle sharing $n$ bits, the [construction with two wires](#wires) costs $2n$. The [reported lower bound](#planar) is $3n/2-o(n)$ for the specified approximation model. These two statements alone leave a gap. They do not establish that either endpoint is the exact optimal rate.
+The [two-wire construction](#wires) costs $2n$. Can three smaller wires improve it? The [triangle construction](#triangle-rate) achieves $3n/2+o(n)$ exactly. The harder direction is ruling out cheaper sums with two errors. The next lesson studies the sum rule needed for that argument.
 
 :::check
 When $d=7$, what is the sum of the two log ranks after taking the direct sum?
@@ -356,3 +422,126 @@ We obtain $2\log_2(8)=6$.
 Why is the restriction on the number of summands important? Expand the $n$-bit equality tensor in basis triples.
 Each basis triple is a product of three local vectors.
 There are $2^n$ possible bit strings. Sum one matching basis triple for each. Each triple can be prepared without wires, but the number of terms is exponential. Removing the count restriction would allow zero cost per summand.
+
+## Spectral points and the cost of a sum | spectral | Điểm phổ và chi phí của một tổng | Established
+
+The [two-gap example](#cuts) exposed a problem with adding log ranks. Which rules would let us estimate a sum of many terms while paying for the most expensive term only once?
+
+### Three operations to distinguish
+
+Fix the sites and work over the complex numbers. In $T+U$ the coordinates coincide and entries can cancel. In $T\oplus U$ each site has separate coordinate blocks for the two tensors, and mixed blocks are zero. In $T\otimes U$ each site holds a pair of indices.
+
+:::definition Spectral point
+A **spectral point** assigns a nonnegative real value $\varphi(T)$ to each tensor on these sites. It sends zero to zero and a unit simple tensor to one. It obeys
+$$S\le T\ \Rightarrow\ \varphi(S)\le\varphi(T),$$
+$$\varphi(T\oplus U)=\varphi(T)+\varphi(U),$$
+$$\varphi(T\otimes U)=\varphi(T)\varphi(U).$$
+The first inequality uses [restriction](#restriction). The collection of such points is the asymptotic spectrum for this tensor preorder.
+
+:::example A fixed flattening rank
+Choose one nontrivial cut. Local maps cannot raise its rank. A direct sum gives a block diagonal matrix after deleting zero rows and columns. A tensor product gives a Kronecker product up to permutations. Reducing the two matrices to identity blocks with zeros elsewhere shows that their ranks multiply. Thus this rank obeys all three rules.
+
+### How to pay for many terms
+
+Every nonzero tensor restricts to a unit tensor of size one by selecting and rescaling a nonzero entry. Hence $\varphi(T)\ge1$ for $T\ne0$. Put $H(T)=\log_2\varphi(T)$ and $H(0)=-\infty$.
+
+:::theorem Ordinary sum bound
+For $m\ge1$ tensors of matching format,
+$$H(T_1+\cdots+T_m)\le\max_i H(T_i)+\log_2 m.$$
+
+:::proof
+Start with the direct sum. At each site apply the linear map $(v_1,\ldots,v_m)\mapsto v_1+\cdots+v_m$. Only the matching blocks contributed, so the output is the ordinary sum. Monotonicity gives $\varphi(\sum_i T_i)\le\sum_i\varphi(T_i)\le m\max_i\varphi(T_i)$. Take logarithms when the output is nonzero. For zero output the bound is automatic.
+
+### What is still missing
+
+For $m=n^2$ the extra cost is $2\log_2 n=o(n)$. But one cut assigns zero log rank to a wire staying on the same side, even if its length is positive. The rules alone do not give the geometric weight.
+
+:::claim Beyond the sum bound
+The [preprint](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=3) uses systems compatible across placements, normalized on binary wires, and a stability estimate for the two errors. The sum bound proves neither the existence of those systems nor that stability estimate.
+
+### From a finite inequality to a rate
+
+Here is the precise link to [Corollary 1.2](#planar). Write $\Delta(S)$ for half the hull perimeter of all sites and $\operatorname{diam}(S)$ for the largest distance between two sites. For at least two distinct sites the manuscript scales the logarithm above by $\Delta(S)$. Its $\mathcal P$ is the pointwise supremum of these scaled values over compatible normalized systems on the plane. They agree on products of shared labels, so $\mathcal P(Y)=w(Y)$.
+
+:::claim Input from Theorem 1.1, equation (1.1)
+In the [two-error model](#atgintro), let $D_Y$ count all entries of one copy, including zeros. Set $\epsilon_n=\Vert L_n\Vert_F/\Vert Y\Vert_F^n$ and $\delta_n=\log_2(1+3\epsilon_n)+b_n/(b_n+q_n)$. For $\delta_n<1$, applying the reported inequality to $n$ copies gives
+$$(1-\delta_n)(nw(Y)-\mathcal P(Z_n))\le \delta_n\,\operatorname{diam}(S)\,n\log_2 D_Y+\Delta(S)\log_2 3.$$
+
+Now the deduction is elementary. Each term has scaled value at most its wire cost by restriction. Apply the sum bound to each system **before** taking the supremum. This yields $\mathcal P(Z_n)\le C_n+\Delta(S)\log_2 m_n$. No single system needs to maximize every term.
+
+$$\frac{C_n}{n}\ge w(Y)-\frac{\delta_n\operatorname{diam}(S)\log_2 D_Y+\Delta(S)(\log_2 3)/n}{1-\delta_n}-\Delta(S)\frac{\log_2 m_n}{n}.$$
+
+The first loss tends to zero since $\delta_n\to0$ and the sites and target are fixed. The second vanishes by subexponential growth. This explains exactly where the three limits enter.
+
+:::check
+Eight terms each have $H(T_i)\le12$. What upper bound does the sum rule give?
+Use the logarithm of the count.
+$12+\log_2 8=15$.
+15
+
+:::exercise
+Show that $Q(T)\le\varphi(T)\le R(T)$ using [subrank](#subrank).
+Write a diagonal as a direct sum of units.
+Since $\varphi(D_r)=r$, apply monotonicity to $D_{Q(T)}\le T\le D_{R(T)}$.
+
+## Sharing five bits with three nine-valued wires | triangle-rate | Chia sẻ năm bit bằng ba dây chín giá trị | Elementary proof
+
+Two wires can share five bits at the vertices of a unit equilateral triangle for cost $10$. Three smaller wires can do it for $3\log_2 9\approx9.51$. We will construct the local maps and then prove that the cost per bit can approach $3/2$ with **one exact term**.
+
+### Three local tests
+
+Give the three wires independent labels $i,j,k$ modulo $N$. The sites see $(i,j),(j,k),(k,i)$ respectively. This is the [matrix multiplication tensor](#mmtensor). Extracting a common label is a [subrank](#subrank) problem.
+
+Choose a set $D$ of residues such that $a+b=2c$ modulo $N$ with $a,b,c\in D$ forces $a=b=c$. Also require doubling to be injective on $D$. Each site sends a failing basis vector to zero and a passing vector to the basis vector indexed by its output pair. Extend linearly.
+
+| Site | Keep if | Output |
+|---|---|---|
+| $A$ | $a=j-i\in D$ | $(i,a)$ |
+| $B$ | $b=k-j\in D$ | $(j-b,b)$ |
+| $C$ | $k-i=2c$ for some $c\in D$ | $(i,c)$ |
+
+Every surviving triple satisfies $a+b=k-i=2c$, so all outputs agree. Conversely each $(i,a)$ occurs exactly once, from $(i,i+a,i+2a)$. The result is precisely $D_{ABC}(N|D|)$.
+
+### Try the nine-valued wires
+
+Use $N=9$ and $D=\{0,1,3,4\}$. The doubled values are $0,2,6,8$. Sums of distinct elements are $1,3,4,5,7$, disjoint from that list. Try $(7,2,6)$, then change just the last wire to $5$.
+
+```lab
+wiretest
+```
+
+We obtain $9\cdot4=36$ diagonal labels. Keep the same $32$ at all three sites and relabel them by five-bit strings. This uses zero errors, $m=1$, $b=0$ and any $q\ge1$.
+
+### Approach the limiting rate
+
+:::theorem One exact term on the unit triangle
+For $n$ shared bits the least cost of a single exact wire product followed by local maps on these three sites is $3n/2+o(n)$.
+
+:::proof Lower bound
+Write $x,y,z$ for the total log sizes on the three edges. The three [cut bounds](#cutbound) give $x+y,y+z,z+x\ge n$ because every target flattening has rank $2^n$. Adding gives $2(x+y+z)\ge3n$. This argument uses the same term on all three cuts.
+
+For the upper bound we need large sets $D$. The following equal-radius construction is a version of Behrend's method. Take a positive integer $t$, put $h=2^t$ and $N=(2h)^t$. Write numbers with $t$ digits in base $2h$, allowing only digits $0,\ldots,h-1$.
+
+1. Group the $h^t$ digit vectors by the sum of their squared digits. Take a largest group as $D$. There are at most $1+t(h-1)^2\le th^2$ groups, so $|D|\ge h^t/(th^2)$.
+2. Adding two such numbers causes no carries and never reaches $N$. Thus doubling is injective, and $a+b=2c$ modulo $N$ holds digit by digit. The digit vector of $c$ is the midpoint of those of $a,b$.
+3. A midpoint of two distinct vectors on one sphere lies strictly inside it, since $\Vert(u+v)/2\Vert^2=(\Vert u\Vert^2+\Vert v\Vert^2)/2-\Vert u-v\Vert^2/4$. Hence $a=b=c$.
+
+The three local tests now give
+
+$$\log_2(N|D|)\ge2t^2-t-\log_2 t\ge2t^2-2t.$$
+
+Choose the smallest $t$ with $2t^2-2t\ge n$ and keep exactly $2^n$ labels. Since $2(t-1)(t-2)<n\le2t(t-1)$, we have $n/t^2\to2$. The cost is $3\log_2 N=3(t^2+t)$, so dividing by $n$ gives the promised limit.
+
+:::note Scope and further reading
+This exact construction is admissible in the larger model. The lower bound for **sums with two errors** still relies on the [reported planar result](#planar). For the classical asymptotic subrank theorem see Strassen's result in [Wigderson and Zuiddam, Theorem 4.22](https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_2025.pdf#page=58).
+
+:::check
+How many of the $9^3$ triples survive before truncation?
+Choose the starting index and step.
+$9\cdot4=36$.
+36
+
+:::exercise
+Why would including $2$ in the nine-valued example's set break the construction?
+Try $a=0,b=2,c=1$.
+The triple $(0,0,2)$ passes all tests but produces the distinct pairs $(0,0),(7,2),(0,1)$. This introduces an off-diagonal entry.

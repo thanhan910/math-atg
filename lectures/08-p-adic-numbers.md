@@ -855,4 +855,4 @@ Reduction modulo $4$ respects sums and products, and $A\equiv I_n$ entrywise mod
 - A matrix congruent to $I_n$ modulo $2$ has odd determinant, hence full rank.
 - Smith normal form $UAV=\operatorname{diag}(d_1,\dots,d_n)$ with $d_1\mid\dots\mid d_n$; the exponents $v_p(d_i)$ measure how singular $A$ is at $p$ and add up to $v_p(\det A)$.
 
-Stage 8 begins with equations over $\mathbb{Z}$ and $\mathbb{Q}$, and uses reduction modulo $p$ and $p$-adic solvability from this stage as local tests.
+Stage 9 begins with equations over $\mathbb{Z}$ and $\mathbb{Q}$, and uses reduction modulo $p$ and $p$-adic solvability from this stage as local tests.

@@ -413,7 +413,7 @@ where $[\,\cdot\,]$ is 1 if the condition holds and 0 otherwise. This is the tri
 
 ### One network, not a sum of networks
 
-The proof used the structure of a single network: one graph, one sum over bond labels. If a tensor is written as a sum $T=T^{(1)}+T^{(2)}$ of two networks, each satisfying the cut bound with product $P$, then subadditivity of matrix rank gives only $\operatorname{rank}T_{(S\mid\bar S)}\le2P$. With many terms the bound degrades further. Lower bounds for sums of networks, and for approximations as in [border rank](#border), need more than this lecture's argument. [Why one cut falls short](#cuts) returns to this point in stage 9.
+The proof used the structure of a single network: one graph, one sum over bond labels. If a tensor is written as a sum $T=T^{(1)}+T^{(2)}$ of two networks, each satisfying the cut bound with product $P$, then subadditivity of matrix rank gives only $\operatorname{rank}T_{(S\mid\bar S)}\le2P$. With many terms the bound degrades further. Lower bounds for sums of networks, and for approximations as in [border rank](#border), need more than this lecture's argument. [Why one cut falls short](#cuts) returns to this point in stage 10.
 
 :::check
 A triangle network has bonds $AB$, $BC$, $CA$ of dimensions 2, 3 and 5. What is the cut bound for the cut $\{A\}\mid\{B,C\}$?

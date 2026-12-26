@@ -413,7 +413,7 @@ trong đó $[\,\cdot\,]$ bằng 1 nếu điều kiện đúng và bằng 0 nếu
 
 ### Một mạng, không phải tổng các mạng
 
-Chứng minh đã dùng cấu trúc của một mạng duy nhất: một đồ thị, một tổng theo các nhãn liên kết. Nếu một tensor được viết thành tổng $T=T^{(1)}+T^{(2)}$ của hai mạng, mỗi mạng thỏa cận theo lát cắt với tích $P$, thì tính dưới cộng tính của hạng ma trận chỉ cho $\operatorname{rank}T_{(S\mid\bar S)}\le2P$. Với nhiều số hạng, cận còn yếu đi nữa. Các cận dưới cho tổng các mạng, và cho các xấp xỉ như trong [hạng biên](#border), cần nhiều hơn lập luận của bài giảng này. [Vì sao một lát cắt là không đủ](#cuts) quay lại điểm này trong giai đoạn 9.
+Chứng minh đã dùng cấu trúc của một mạng duy nhất: một đồ thị, một tổng theo các nhãn liên kết. Nếu một tensor được viết thành tổng $T=T^{(1)}+T^{(2)}$ của hai mạng, mỗi mạng thỏa cận theo lát cắt với tích $P$, thì tính dưới cộng tính của hạng ma trận chỉ cho $\operatorname{rank}T_{(S\mid\bar S)}\le2P$. Với nhiều số hạng, cận còn yếu đi nữa. Các cận dưới cho tổng các mạng, và cho các xấp xỉ như trong [hạng biên](#border), cần nhiều hơn lập luận của bài giảng này. [Vì sao một lát cắt là không đủ](#cuts) quay lại điểm này trong giai đoạn 10.
 
 :::check
 Một mạng tam giác có các liên kết $AB$, $BC$, $CA$ có chiều 2, 3 và 5. Cận theo lát cắt cho lát cắt $\{A\}\mid\{B,C\}$ là bao nhiêu?

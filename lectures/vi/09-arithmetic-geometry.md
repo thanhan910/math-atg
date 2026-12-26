@@ -1166,7 +1166,7 @@ Bài giảng tiếp theo nhân các giá trị tuyệt đối trên mọi chỗ 
 
 ## Độ cao và công thức tích | heights | Heights and the product formula | Established
 
-**Độ cao** (height) của một số hữu tỉ đo lượng thông tin cần thiết để viết nó ra. Bài giảng này định nghĩa độ cao ngây thơ, chỉ ra rằng chỉ có hữu hạn số hữu tỉ có độ cao bị chặn, và viết lại độ cao thành một tích trên mọi [chỗ](#places). Cùng tích trên các chỗ đó, [công thức tích](#absvalue), giải thích cơ chế cơ bản của nhiều chứng minh số học, trong đó có [chứng minh hai vị trí](#lower) của giai đoạn 9.
+**Độ cao** (height) của một số hữu tỉ đo lượng thông tin cần thiết để viết nó ra. Bài giảng này định nghĩa độ cao ngây thơ, chỉ ra rằng chỉ có hữu hạn số hữu tỉ có độ cao bị chặn, và viết lại độ cao thành một tích trên mọi [chỗ](#places). Cùng tích trên các chỗ đó, [công thức tích](#absvalue), giải thích cơ chế cơ bản của nhiều chứng minh số học, trong đó có [chứng minh hai vị trí](#lower) của giai đoạn 10.
 
 ### Độ cao ngây thơ
 

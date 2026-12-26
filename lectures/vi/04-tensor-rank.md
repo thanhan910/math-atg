@@ -1,4 +1,4 @@
-# 4. Hạng tensor | Đo độ phức tạp của tensor: hạng, hạng biên, phép hạn chế
+# 4. Hạng tensor | Đo độ phức tạp của tensor: hạng, hạng biên, phép hạn chế và hạng dưới
 
 ## Trải phẳng và hạng tensor | flatten | Flattening and tensor rank | Established
 
@@ -406,4 +406,45 @@ $T_{(1\mid23)}$ có một hàng khác không duy nhất $(1,0,0,1)$, nên hạng
 - Phép hạn chế không bao giờ làm tăng bất kỳ hạng trải phẳng nào, vì $T_{(1\mid23)}=A\,T'_{(1\mid23)}(B\otimes C)^T$.
 - $\operatorname{rank}T\le r$ khi và chỉ khi $T$ là một phép hạn chế của tensor đơn vị $\langle r\rangle$.
 
-Giai đoạn tiếp theo vẽ các tensor thành sơ đồ, trong đó các phép hạn chế trở thành các ánh xạ cục bộ được áp dụng tại các nút.
+## Hạng dưới và chiều của ánh xạ cục bộ | subrank | Subrank and the direction of a local map | Established
+
+Cho tensor $T$. Sau khi mỗi vị trí áp dụng một ánh xạ tuyến tính riêng, ba vị trí có thể cùng nhận một chỉ số với bao nhiêu giá trị? Ký hiệu [phép hạn chế](#restriction) cho biết chiều của phép biến đổi. Ta viết $S\le T$ khi các ánh xạ cục bộ biến $T$ thành $S$.
+
+:::definition Hạng và hạng dưới
+Cố định một trường và đặt $D_r=\langle r\rangle=\sum_{i=1}^r e_i\otimes e_i\otimes e_i$. Với $T$ khác không, ta định nghĩa
+$$R(T)=\min\{r:T\le D_r\},\qquad Q(T)=\max\{r:D_r\le T\}.$$
+Hạng là kích thước nhỏ nhất của tensor đường chéo đầu vào đủ để tạo ra tensor đã cho. **Hạng dưới** (subrank) là kích thước lớn nhất của tensor đường chéo có thể thu được ở đầu ra. Với tensor không, cả hai đều bằng không.
+
+### Một tensor có hai đáp số khác nhau
+
+Xét $T=e_0\otimes(e_0\otimes e_0+e_1\otimes e_1)$. Vị trí thứ hai và thứ ba có chung một bit. Vị trí thứ nhất luôn mang cùng một vectơ.
+
+:::theorem Cận từ một lát cắt bất kỳ
+Với mọi lát cắt không tầm thường $C$ và ma trận trải phẳng $T_C$, ta có
+$$Q(T)\le\operatorname{rank}(T_C)\le R(T).$$
+
+:::proof
+Trải phẳng $D_{Q(T)}\le T\le D_{R(T)}$. Ánh xạ cục bộ không làm tăng hạng ma trận và mỗi $D_r$ có đúng $r$ hàng độc lập sau khi bỏ các hàng không.
+
+Lát cắt tách vị trí thứ nhất có hạng một, và giữ lại tọa độ có mọi chỉ số bằng không cho ta $D_1$. Lát cắt tách vị trí thứ hai có hạng hai, và tổng trên gồm hai tensor đơn. Vậy $Q(T)=1$ và $R(T)=2$.
+
+### Xử lý nhiều bản sao cùng lúc
+
+Với $T$ khác không, đặt $a_k=\log_2 Q(T^{\otimes k})$. Gom các bản sao tại mỗi vị trí trước khi áp dụng ánh xạ cục bộ. Khi thực hiện hai phép trích xuất độc lập, kích thước đầu ra nhân với nhau vì việc đánh chỉ số bằng cặp biến $D_u\otimes D_v$ thành $D_{uv}$. Do đó $a_{k+l}\ge a_k+a_l$.
+
+:::definition Hạng dưới tiệm cận
+$$\widetilde Q(T)=\lim_{k\to\infty}Q(T^{\otimes k})^{1/k}.$$
+Logarit cơ số hai của đại lượng này cho số bit chung trên mỗi bản sao khi số bản sao tiến ra vô hạn.
+
+Vì sao giới hạn tồn tại? Đặt $a_0=0$. Cố định $h\ge1$ và viết $k=mh+r$ với $0\le r<h$. Ta có thể bỏ $r$ bản sao cuối bằng cách chọn một hệ số khác không rồi chuẩn hóa, nên $a_k\ge ma_h$. Khi $k$ tăng, $mh/k\to1$. Vì thế giới hạn dưới của $a_k/k$ ít nhất bằng $a_h/h$ với mọi $h$. Giới hạn trên không vượt quá cận trên đúng của các tỉ số này. Cận đó hữu hạn vì một vị trí có số chiều $d$ cho nhiều nhất $d^k$ hàng độc lập. Hai giới hạn bằng nhau.
+
+:::check
+Nếu $D_5\le T$ và $D_3\le U$, hai bộ ánh xạ đã cho đảm bảo kích thước đầu ra bao nhiêu trên $T\otimes U$?
+Đánh chỉ số đầu ra bằng cặp.
+Có $5\cdot3=15$ cặp. Một ánh xạ xử lý đồng thời có thể cho kết quả tốt hơn.
+15
+
+:::exercise
+Với ví dụ trên, hãy tính $Q(T^{\otimes k})$ với mọi $k$ nguyên dương.
+Theo dõi vị trí thứ nhất qua lũy thừa tensor.
+Vectơ duy nhất ở đó là $e_0^{\otimes k}$, nên lát cắt thứ nhất vẫn có hạng một. Chọn một phần tử khác không cho thấy dấu bằng xảy ra. Trong [phép dựng trên tam giác](#triangle-rate), cả ba vị trí đều thay đổi.

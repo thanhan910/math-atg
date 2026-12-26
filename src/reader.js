@@ -115,6 +115,7 @@ const topicMap={
     [3,'T2','mmtensor','Matrix multiplication tensor','Tensor nhân ma trận'],
     [4,'R1','flatten','Flattening and tensor rank','Trải phẳng và hạng tensor'],
     [4,'R2','border','Border rank, Strassen, restrictions','Hạng biên, Strassen, phép hạn chế'],
+    [4,'R3','subrank','Subrank and tensor powers','Hạng dưới và lũy thừa tensor'],
     [5,'N1','diagrams','Diagrams, bonds, MPS','Sơ đồ, liên kết, MPS'],
     [5,'N2','cutbound','The cut bound','Cận lát cắt'],
     [6,'A1','groups','Groups and Lagrange','Nhóm và định lý Lagrange'],
@@ -133,12 +134,15 @@ const topicMap={
     [9,'G4','trace','Number fields, places, heights','Trường số, chỗ, độ cao'],
     [10,'X1','atgintro','The model, two errors','Mô hình, hai loại sai số'],
     [10,'X2','loss','Two-site proof','Chứng minh hai vị trí'],
+    [10,'XC','onecut','Rank on a fixed cut','Hạng qua một lát cắt'],
     [10,'X3','geometry','Hull weight, planar theorem, cuts','Trọng số bao, định lý phẳng, lát cắt'],
+    [10,'X4','spectral','Spectral points and sums','Điểm phổ và tổng'],
+    [10,'X5','triangle-rate','Exact triangle construction','Phép dựng trên tam giác'],
     [11,'Y1','capstone','Audit, open questions, reading','Kiểm định, câu hỏi mở, đọc bản thảo'],
   ],
   // Stage overview: the tensor branch (2-5) and the arithmetic branch (6-9) meet in stage 10.
   stages:[[1,2],[2,3],[3,4],[4,5],[1,6],[6,7],[7,8],[8,9],[5,10],[9,10],[10,11]],
-  edges:'LA1-LA2 LA2-LA3 LA3-D1 D1-D2 D2-D3 D1-T1 T1-T2 T1-R1 LA3-R1 R1-R2 T2-R2 T1-N1 R1-N1 N1-N2 LA3-A1 A1-A2 A2-A3 A2-A4 LA3-A4 A2-NT2 NT1-NT2 NT2-NT3 A3-NT3 NT1-P1 P1-P2 NT2-P2 P2-P3 A4-P3 A3-G1 G1-G2 NT3-G2 P2-G2 G1-G3 G2-G3 A3-G4 P1-G4 N1-X1 P1-X1 G4-X1 X1-X2 D2-X2 LA3-X2 P3-X2 X2-X3 N2-X3 X3-Y1'.split(' ').map(e=>e.split('-'))
+  edges:'LA1-LA2 LA2-LA3 LA3-D1 D1-D2 D2-D3 D1-T1 T1-T2 T1-R1 LA3-R1 R1-R2 T2-R2 T1-N1 R1-N1 N1-N2 LA3-A1 A1-A2 A2-A3 A2-A4 LA3-A4 A2-NT2 NT1-NT2 NT2-NT3 A3-NT3 NT1-P1 P1-P2 NT2-P2 P2-P3 A4-P3 A3-G1 G1-G2 NT3-G2 P2-G2 G1-G3 G2-G3 A3-G4 P1-G4 N1-X1 P1-X1 G4-X1 X1-X2 D2-X2 LA3-X2 P3-X2 X2-XC N2-XC XC-X3 X3-X4 R2-R3 R3-X4 R3-X5 T2-X5 X3-X5 X4-Y1 X5-Y1'.split(' ').map(e=>e.split('-'))
 }
 const topicLabel=n=>state.lang==='vi'?n[4]:n[3]
 const stageStarts=()=>[...new Set(course.map(l=>l.part))].map(part=>course.find(l=>l.part===part))

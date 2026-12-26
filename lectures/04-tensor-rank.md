@@ -1,4 +1,4 @@
-# 4. Tensor rank | Measuring tensor complexity: rank, border rank, restrictions
+# 4. Tensor rank | Measuring tensor complexity: rank, border rank, restrictions and subrank
 
 ## Flattening and tensor rank | flatten | Trải phẳng và hạng tensor
 
@@ -406,4 +406,45 @@ $T_{(1\mid23)}$ has a single nonzero row $(1,0,0,1)$, so its rank is 1. $G_{(1\m
 - Restriction never increases any flattening rank, because $T_{(1\mid23)}=A\,T'_{(1\mid23)}(B\otimes C)^T$.
 - $\operatorname{rank}T\le r$ exactly when $T$ is a restriction of the unit tensor $\langle r\rangle$.
 
-The next stage draws tensors as diagrams, where restrictions become local maps applied at the nodes.
+## Subrank and the direction of a local map | subrank | Hạng dưới và chiều của ánh xạ cục bộ | Established
+
+Given a tensor $T$, how many independent choices can three sites share after each site applies its own linear map? The [restriction](#restriction) symbol tells us which way to read this question. Write $S\le T$ when local maps turn $T$ into $S$.
+
+:::definition Rank and subrank
+Fix a field and write $D_r=\langle r\rangle=\sum_{i=1}^r e_i\otimes e_i\otimes e_i$. For nonzero $T$ define
+$$R(T)=\min\{r:T\le D_r\},\qquad Q(T)=\max\{r:D_r\le T\}.$$
+Rank counts the smallest diagonal input that suffices. **Subrank** counts the largest diagonal output we can extract. Set both to zero for the zero tensor.
+
+### A tensor with two different answers
+
+Take $T=e_0\otimes(e_0\otimes e_0+e_1\otimes e_1)$. The second and third sites share a bit. The first site always has the same vector.
+
+:::theorem Bounds from any cut
+For every nontrivial cut $C$, with flattening matrix $T_C$,
+$$Q(T)\le\operatorname{rank}(T_C)\le R(T).$$
+
+:::proof
+Flatten $D_{Q(T)}\le T\le D_{R(T)}$. Local maps cannot raise matrix rank and each $D_r$ has exactly $r$ independent rows after removing zero rows.
+
+The first cut has rank one, and keeping the all-zero coordinate gives $D_1$. The second cut has rank two, and the displayed sum has two simple terms. Hence $Q(T)=1$ and $R(T)=2$.
+
+### Many copies at once
+
+For nonzero $T$, put $a_k=\log_2 Q(T^{\otimes k})$. Regroup all copies at each site before applying the local maps. Independent extractions multiply their output sizes because $D_u\otimes D_v$ becomes $D_{uv}$ by indexing with pairs. Thus $a_{k+l}\ge a_k+a_l$.
+
+:::definition Asymptotic subrank
+$$\widetilde Q(T)=\lim_{k\to\infty}Q(T^{\otimes k})^{1/k}.$$
+Its base-two logarithm measures the limiting number of shared bits per copy.
+
+Why does the limit exist? Set $a_0=0$. Fix $h\ge1$ and write $k=mh+r$ with $0\le r<h$. We can discard the last $r$ copies by selecting a nonzero coefficient and rescaling, so $a_k\ge ma_h$. As $k$ grows, $mh/k\to1$. Thus the lower limit of $a_k/k$ is at least $a_h/h$ for every $h$. The upper limit is at most the supremum of these ratios, finite because a site of dimension $d$ gives at most $d^k$ independent rows. The two limits agree.
+
+:::check
+If $D_5\le T$ and $D_3\le U$, what output size do the two given maps guarantee together on $T\otimes U$?
+Index the output by pairs.
+There are $5\cdot3=15$ pairs. A joint map might do better.
+15
+
+:::exercise
+For the example above, determine $Q(T^{\otimes k})$ for every positive $k$.
+Follow the first site through the tensor power.
+Its only vector is $e_0^{\otimes k}$, so the first cut still has rank one. Selecting one nonzero entry gives equality. Later the [triangle construction](#triangle-rate) uses three varying sites.

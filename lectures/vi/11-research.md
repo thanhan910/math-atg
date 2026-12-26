@@ -32,7 +32,7 @@ Khoảng cách là hai cho mỗi bản sao, hay $2n$ tổng cộng.
 :::exercise
 Xây dựng một cách xây dựng chính xác hợp lệ cho cùng tam giác và so sánh chi phí của nó với 18. Sau đó giải thích tác động của việc cho phép $8^n$ số hạng.
 Dùng hai cạnh ngắn hơn và phép kiểm tra bằng nhau tại đỉnh chung của chúng.
-Hai dây nối mỗi dây mang ba bit, cho $3(3+4)=21$ mỗi bản sao. Điều này cho một chặn trên và để lại khoảng cách bằng ba. Với $8^n$ số hạng, khai triển theo cơ sở không dùng dây nối nào, nhưng $\log_2(8^n)/n=3$ vi phạm giả thiết của định lý.
+Hai dây tốn $3(3+4)=21$ mỗi bản sao. [Phương pháp ba dây](#triangle-rate) chia sẻ $3n$ bit với $3n/2+o(n)$ bit trên mỗi cạnh. Tổng chi phí bằng $(3+4+5)(3n/2+o(n))=18n+o(n)$. Với $8^n$ số hạng, khai triển theo cơ sở không cần dây nhưng $\log_2(8^n)/n=3$ vi phạm điều kiện về số số hạng.
 
 ### Cách tiếp tục đọc
 
@@ -42,19 +42,14 @@ Về đại số tuyến tính, hãy xem lại [khóa Linear Algebra của MIT](
 
 ## Câu hỏi mở và hướng mở rộng | open | Open questions and extensions | Research
 
-Bài này tập hợp các câu hỏi để tìm hiểu sau [bài tổng kết](#capstone). Mỗi mục nêu một câu hỏi, ghi lại những gì khóa học đã thực sự xác lập về nó, và gợi ý một bước đầu tiên. Không câu hỏi nào dưới đây là một kết quả, và chúng tôi không khẳng định rằng bất kỳ câu hỏi nào là câu hỏi mở trong tài liệu nghiên cứu; điều đó cần được kiểm tra đối chiếu với [bản thảo](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026) và các bài báo mà nó trích dẫn. Một mục chứa một phép kiểm chứng bạn có thể thực hiện trọn vẹn: chứng minh hai vị trí đúng với mọi số nguyên tố $p$ thay cho 2.
+Đây là các hướng tìm hiểu cho người đọc. Cần kiểm tra tài liệu trước khi gọi chúng là bài toán mở. Dưới đây ta chứng minh trường hợp hai vị trí với mọi số nguyên tố $p$.
 
-### Câu hỏi 1: khoảng cách đối với tam giác đều đơn vị
+### Câu hỏi 1 · Năm bit có chi phí bao nhiêu?
 
-[Bài về lát cắt](#cuts) ghi lại hai sự kiện cho $n$ bit được chia sẻ tại các đỉnh của một tam giác đều đơn vị.
+Với một số hạng chính xác, [bài về tam giác](#triangle-rate) cho chi phí giới hạn $3/2$. Với năm bit, ba bất đẳng thức lát cắt đòi hỏi chi phí ít nhất $7.5$, còn phép dựng chín giá trị tốn khoảng $9.51$. Có thể thu hẹp khoảng cách giữa hai cận hữu hạn này đến mức nào?
 
-- **Đã xác lập trong khóa học.** Cách xây dựng chính xác với [hai dây nối](#wires) có chi phí $2n$.
-- **Khẳng định của bản thảo.** [Định lý phẳng](#planar) công bố chặn dưới $3n/2-o(n)$ trong mô hình xấp xỉ.
-
-:::note Đây là một câu hỏi, không phải một kết quả
-Chi phí nhỏ nhất đạt được trên mỗi bản sao, $\lim C_n/n$ (nếu giới hạn tồn tại), trong mô hình có số số hạng dưới mũ và cả hai loại sai số là bao nhiêu? Hai sự kiện trên chỉ nói rằng nó nằm giữa $3/2$ (nếu bản thảo đúng) và $2$. Liệu các cách xây dựng với nhiều số hạng, số hạng xấp xỉ, hay một cách định tuyến khéo léo hơn có thể xuống dưới $2$ hay không, không được quyết định bởi bất kỳ điều gì trong khóa học này.
-
-Một bước đầu tiên là tìm kiếm trên các trường hợp nhỏ: với $n=1,2$ và các phân tích chính xác ($G=L=0$), thử viết tensor bằng nhau thành một tổng ngắn các tích dây nối đã xử lý cục bộ mà chi phí lớn nhất nhỏ hơn $2n$, và ghi lại chi phí tốt nhất tìm được.
+:::note Thí nghiệm hữu hạn
+Tìm kích thước dây nhỏ hơn $u,v,w$ thỏa $uv,uw,vw\ge32$ và $uvw<729$. Bộ $(6,6,6)$ vượt qua các điều kiện cần này. Để chứng minh tính khả thi, hãy chỉ ra ba ánh xạ cục bộ và kiểm tra từng hệ số đầu ra.
 
 ### Câu hỏi 2: các số nguyên tố khác thay cho 2
 
@@ -118,7 +113,7 @@ Với mọi vectơ $g$, độ trải của ba hình chiếu bằng $\tfrac12(|g\
 
 ### Tóm tắt
 
-- Với tam giác đơn vị, khóa học có chi phí chính xác $2n$ và bản thảo công bố $3n/2-o(n)$; tốc độ tốt nhất là một câu hỏi cần tìm hiểu.
+- Chi phí tiệm cận trên tam giác với một số hạng chính xác là $3/2$. Cận dưới tổng quát cho các tổng có sai số được nêu trong bản thảo.
 - Chứng minh hai vị trí đúng nguyên văn với mọi số nguyên tố $p$, với $\log_p$ thay cho $\log_2$; điều này đã được kiểm chứng ở trên.
 - Vị trí trong số chiều cao hơn, các chuẩn sai số khác và xấp xỉ kiểu biên là các câu hỏi, không phải kết quả.
 - Tính toán chính xác bằng phân số là một cách thực tế để kiểm tra các trường hợp nhỏ.
@@ -135,9 +130,9 @@ Bài cuối cùng này là một kế hoạch đọc bản thảo *Arithmetic te
 Trang tiêu đề của tệp PDF ghi "Arithmetic tensor geometry", ghi tác giả là OpenAI, và đề ngày 9 tháng 12 năm 2026; tên thư mục ghi ngày 11 tháng 12 năm 2026. Đây là một bản thảo: nó chưa được bình duyệt. Dàn ý trong phần mở đầu chia bài báo thành Mục 2 (một chặn hạng cho một phép trải phẳng), Phần I (các phiếm hàm phổ cộng đúng trên các tổng), Phần II (phép so sánh với cả hai loại sai số, Mục 6–8), Phần III (một cách xây dựng bằng quy nạp theo số chiều, Mục 9–15) và Phần IV (vết của trường và ứng dụng, Mục 16–17), tiếp theo là các phụ lục.
 
 :::claim Điều bài báo nói rằng nó chứng minh
-Phần tóm tắt phát biểu một chặn dưới $nw(Y)-o(n)$ cho chi phí lớn nhất của một số hạng, chặn tam giác $3n/2-o(n)$, và các ứng dụng cho xấp xỉ đồng thời tại các chỗ (place) archimedes và tại các chỗ nằm trên một số nguyên tố cố định. Khóa học chưa kiểm tra điều nào trong số này ngoài trường hợp hai vị trí.
+Phần tóm tắt phát biểu một chặn dưới $nw(Y)-o(n)$ cho chi phí lớn nhất của một số hạng, chặn tam giác $3n/2-o(n)$, và các ứng dụng cho xấp xỉ đồng thời tại các chỗ (place) archimedes và tại các chỗ nằm trên một số nguyên tố cố định.
 
-Hãy lường trước rằng bài báo dựa vào các công trình trước. Định lý 1.1 của nó xây dựng trên các kết quả được trích dẫn về phổ tiệm cận của tensor, mà khóa học này không đề cập. Một phát biểu phụ thuộc vào một trích dẫn là một phát biểu bạn tạm tin cho đến khi đọc bài báo được trích dẫn.
+Dùng [bài tổng quan trên Wikipedia](https://en.wikipedia.org/wiki/Arithmetic_tensor_geometry) để tra thuật ngữ và tìm công trình liên quan. Với mỗi khẳng định về ứng dụng, hãy xác định đúng bản thảo, phiên bản, định lý và giả thiết. Riêng kết quả về chỉ số chung chưa giải quyết các ứng dụng ấy.
 
 ### Ghi chép ba cột
 
@@ -148,8 +143,8 @@ Một hàng mẫu cho Mục 2 của bài báo:
 
 | Định nghĩa | Phát biểu bạn chứng minh được | Phát biểu tạm tin |
 |---|---|---|
-| Lát cắt, trải phẳng, hạng $r$ của một tích các chỉ số chung qua một lát cắt | Định lý 2.1 với $Y=I_d$: đây là [mất mát](#loss), [chặn dưới](#lower), [so sánh](#compare) | Định lý 2.1 với $Y$ tổng quát, cho đến khi bạn kiểm tra bước chọn khối |
-| Tích phân Gauss trên lát cắt của $\log_2$ hạng | Với ba điểm, độ trải của ba hình chiếu bằng nửa tổng các hiệu từng cặp ([câu hỏi mở](#open), bài tập 2) | Sự đồng nhất với nửa chu vi cho mọi đa giác lồi, cho đến khi bạn kiểm tra nó |
+| Lát cắt, trải phẳng, hạng $r$ của một tích các chỉ số chung qua một lát cắt | Định lý 2.1 qua [bước chọn khối](#onecut) | Định lý 1.1 cho các hệ tương thích trên mặt phẳng |
+| Độ rộng trung bình chuẩn hóa | [Lập luận hình chiếu](#geometry) cho đa giác lồi | Sự tồn tại của hệ phổ thực hiện hình học này |
 
 Chỉ chuyển một phát biểu từ cột thứ ba sang cột thứ hai khi bạn đã tự viết ra một chứng minh.
 
@@ -163,12 +158,12 @@ Chỉ chuyển một phát biểu từ cột thứ ba sang cột thứ hai khi b
 | Ánh xạ cục bộ (phép hạn chế tensor) | [dây nối](#wires), [phép hạn chế](#restriction) |
 | Chỉ số chung, dây nối, độ dài dây nối có trọng số, trọng số nửa chu vi | [dây nối](#wires), [hình học](#geometry) |
 | Mẫu số dạng lũy thừa của hai và sai số chia hết cho $2^q$ | [định giá](#valuation), [số p-adic](#padics), [sai số](#errors) |
-| Chặn hạng với hai loại sai số (Định lý 2.1) | [mất mát](#loss), [chặn dưới](#lower), [so sánh](#compare) |
-| Vì sao hạng lát cắt không cộng lại qua các số hạng | [lát cắt](#cuts) |
+| Chặn hạng với hai loại sai số (Định lý 2.1) | [mất mát](#loss), [chặn dưới](#lower), [so sánh](#compare), [lát cắt cố định](#onecut) |
+| Vì sao các lát cắt có thể có số hạng chi phối khác nhau | [lát cắt](#cuts) |
 | Chặn phẳng được công bố (Hệ quả 1.2) | [định lý phẳng](#planar) |
 | Vết của trường, phép nhúng, chỗ | [vết](#trace), [chỗ](#places), [độ cao](#heights) |
 | Giới hạn kiểu biên so với mẫu số bị chặn | [hạng biên](#border), [sai số](#errors) |
-| Phiếm hàm phổ (Phần I) và Phần II–III | ngoài phạm vi khóa học này |
+| Điểm phổ và quy tắc cho tổng | [Điểm phổ](#spectral). Phép dựng đầy đủ và chứng minh tính ổn định nằm ngoài phạm vi khóa học. |
 
 ### Kiểm chứng một khẳng định: trường hợp nhỏ và mã
 
@@ -248,7 +243,7 @@ Ba hàng khác không và có giá rời nhau, nên hạng bằng 3.
 :::exercise
 Đặt phát biểu "với tam giác đều đơn vị, $n$ bit chia sẻ cần chi phí ít nhất $3n/2-o(n)$ ở một số hạng nào đó" vào ghi chép ba cột của bạn, và nêu các bài giảng của khóa học liên quan đến nó.
 Tự hỏi khóa học chứng minh nó hay chỉ thuật lại nó.
-Nó thuộc cột thứ ba (tạm tin): đó là Hệ quả 1.2 của bản thảo áp dụng cho tam giác, và khóa học không chứng minh trường hợp phẳng. Các bài liên quan: [hình học](#geometry) cho trọng số $3n/2$, [định lý phẳng](#planar) cho phát biểu, [lát cắt](#cuts) cho lý do hạng trải phẳng không chứng minh được nó, và [dây nối](#wires) cho chặn trên tương ứng $2n$.
+Khẳng định tổng quát với hai sai số thuộc cột thứ ba. Xem [hình học](#geometry) để tính trọng số $3n/2$ và [điểm phổ](#spectral) để suy ra hệ quả từ Định lý 1.1. [Kết quả chính xác cho một số hạng](#triangle-rate) thuộc cột thứ hai.
 
 :::exercise
 Phần mở đầu của bài báo mô tả một tensor trên ba vị trí, $U=\sum_{j=2}^{d}(e_1\otimes e_j\otimes e_j+e_j\otimes e_1\otimes e_j+e_j\otimes e_j\otimes e_1)$, và phát biểu rằng nó có hạng $d$ qua mọi lát cắt. Hãy sửa chương trình để kiểm tra điều này với $d=3$ và $d=4$ (chỉ số $0,\dots,d-1$ trong mã).
@@ -258,7 +253,7 @@ Thay định nghĩa của `T` bằng `T = {k: 0 for k in product(range(d), repea
 ### Tóm tắt
 
 - Bản thảo chưa được bình duyệt; hãy đọc nó với ba cột: định nghĩa, phát biểu bạn chứng minh được, phát biểu tạm tin.
-- Mỗi thành phần của bài báo tương ứng với một bài giảng của khóa học, trừ các phiếm hàm phổ và Phần II–III, vốn vượt ra ngoài khóa học.
+- Phân biệt quy tắc sơ cấp cho tổng với phép dựng và tính ổn định của các hệ trên mặt phẳng.
 - Kiểm tra các khẳng định trên những trường hợp nhỏ nhất không tầm thường bằng số học chính xác trước khi tin hay mở rộng chúng.
 - Chương trình kiểm chứng đồng nhất thức gần-gian-lận và rằng mọi lát cắt của tensor bằng nhau ba vị trí đều có hạng $d$.
 

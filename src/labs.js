@@ -105,7 +105,40 @@ const heat=(M,label)=>'<div class="figure"><div class="heat" style="--cols:'+M[0
 // Lab messages are assembled from fixed English phrases; in Vietnamese mode each phrase is swapped.
 const labPhrases=[[" (mod 3) and x ≡ "," (mod 3) và x ≡ "],[". Hensel’s lemma for simple roots needs a root that is nonzero mod ",". Bổ đề Hensel cho nghiệm đơn cần một nghiệm khác 0 mod "],[" divides "," chia hết "],[" is not a square modulo "," không phải số chính phương modulo "],[", so there is nothing to lift.",", nên không có gì để nâng."],["The vectors are independent and span the plane. Dots show c·u + d·v for small integers c, d.","Hai vectơ độc lập tuyến tính và sinh ra cả mặt phẳng. Các chấm là c·u + d·v với c, d nguyên nhỏ."],["v is a multiple of u. Every combination lies on one line.","v là bội của u. Mọi tổ hợp nằm trên một đường thẳng."],["v = 0. Every combination is a multiple of u, so the span is a line.","v = 0. Mọi tổ hợp là bội của u, nên không gian sinh là một đường thẳng."],["Singular values: ","Giá trị kỳ dị: "],[". Relative Frobenius error ",". Sai số Frobenius tương đối "],[". Exact: k has reached the rank.",". Chính xác: k đã đạt tới hạng."],["Original A (rank 3)","A ban đầu (hạng 3)"],["rows: x mod 3 · columns: x mod 5","hàng: x mod 3 · cột: x mod 5"],["The unique x in 0…14 with x ≡ ","Số x duy nhất trong 0…14 với x ≡ "],[". Every cell holds a different number, so the map x ↦ (x mod 3, x mod 5) is a bijection.",". Mỗi ô chứa một số khác nhau, nên ánh xạ x ↦ (x mod 3, x mod 5) là song ánh."],["Zero has valuation ∞ and every digit 0.","Số 0 có định giá ∞ và mọi chữ số bằng 0."],[" × (unit). Valuation "," × (khả nghịch). Định giá "],[". Digits are listed right to left, lowest power on the right.",". Các chữ số viết từ phải sang trái, lũy thừa thấp nhất ở bên phải."],["Each row agrees with the previous one modulo the previous modulus. The last column is ","Mỗi hàng khớp với hàng trước theo modulo của hàng trước. Cột cuối luôn bằng "],[" every time.","."],["Row 1 gives ","Hàng 1 cho "],[". Row 2 keeps y.",". Hàng 2 giữ nguyên y."],["   ·   area ","   ·   diện tích "],["   ·   rank ","   ·   hạng "],["   ·   kernel dimension ","   ·   số chiều hạt nhân "],[". The residue is ",". Thặng dư là "],["Ordinary","Thông thường"],["The difference contains exactly ","Hiệu chứa đúng "],[" factors of 2."," thừa số 2."],["Identical points have distance zero in both metrics.","Hai điểm trùng nhau có khoảng cách 0 theo cả hai metric."],["Using 0, 1, 2 as labels, only (","Với nhãn 0, 1, 2, chỉ có ("],[") survives this slice.",") còn lại trong lát cắt này."],["AB alone costs ","Riêng AB tốn "],[". All three weigh ",". Cả ba nặng "],[". Extra weight ",". Trọng số thêm "],["Relative error ","Sai số tương đối "],["Allowed now, but b/q ≥ 1.","Được chấp nhận, nhưng b/q ≥ 1."],["Rejected. The top right needs ","Bị loại. Ô trên bên phải cần "],[" fractional bits."," bit phần thập phân."],["Choose s ≤ d.","Chọn s ≤ d."],["A matrix cannot have more independent columns than columns.","Một ma trận không thể có số cột độc lập nhiều hơn số cột."],["Using ε","Dùng ε"],[" (the minimum possible). Raw bound ≈ "," (nhỏ nhất có thể). Cận thô ≈ "],[". Round up since rank is integral.",". Làm tròn lên vì hạng là số nguyên."],["Select any entry. The highlighted row and column meet at ","Chọn một phần tử bất kỳ. Hàng và cột được tô sáng gặp nhau tại "],["Row <b>","Hàng <b>"],["Column <b>","Cột <b>"],[" approximation",""],["Rank ","Xấp xỉ hạng "],[" is "," là "],[" (base "," (cơ số "],[", so ",", nên "],["modulus","modulo"]]
 const trLab=s=>uiLang==='vi'?labPhrases.reduce((t,[a,b])=>t.split(a).join(b),s):s
+// Basis-vector images for the three local maps, with arithmetic in Z/9Z.
+function wireOutputs(i,j,k) {
+  const mod=x=>(x%9+9)%9
+  const steps=[0,1,3,4]
+  const a=mod(j-i), b=mod(k-j), c=steps.find(d=>2*d===mod(k-i))
+  return [steps.includes(a)?[i,a]:null, steps.includes(b)?[mod(j-b),b]:null, c===undefined?null:[i,c]]
+}
+function projectedTriangle(degrees) {
+  const t=degrees*Math.PI/180
+  return [0,Math.cos(t),Math.cos(t-Math.PI/3)]
+}
 const labs = {
+  wiretest: ['Test a triple modulo 9', [['i',0,8,7],['j',0,8,2],['k',0,8,6]],(i,j,k)=>{
+    const out=wireOutputs(i,j,k)
+    const cells=out.map((pair,s)=>'<div>'+['A','B','C'][s]+' ('+[[i,j],[j,k],[k,i]][s]+')<b>'+(pair?'('+pair+')':'0')+'</b></div>')
+    return ['<div class="compare">'+cells.join('')+'</div>',out.every(Boolean)
+      ? (uiLang==='vi'?'Cả ba vị trí cùng xuất ra ':'All three sites output ')+'('+out[0]+').'
+      : (uiLang==='vi'?'Có vectơ bằng không nên tích tensor bằng không.':'A zero vector makes the tensor product zero.')]
+  }],
+  projection: ['Project the unit triangle', [['Angle (degrees)',0,180,30]],degrees=>{
+    const [a,b,c]=projectedTriangle(degrees)
+    const xs=[a,b,c], lo=Math.min(...xs), hi=Math.max(...xs)
+    const X=x=>160+135*x, t=degrees*Math.PI/180
+    const points=[[a,0],[b,-Math.sin(t)],[c,-Math.sin(t-Math.PI/3)]]
+    const poly=points.map(([x,y])=>X(x)+','+(155+135*y)).join(' ')
+    const legend=xs.map((x,s)=>'ABC'[s]+' = '+x.toFixed(3)).join(' · ')
+    return ['<svg viewBox="0 0 320 308" role="img" aria-label="'+legend+'"><path d="M12 155H308" stroke="currentColor" opacity=".25"/>'+
+      '<polygon points="'+poly+'" fill="var(--tint)" stroke="var(--accent)" stroke-width="2"/>'+
+      points.map(([x,y],s)=>'<path d="M'+X(x)+' '+(155+135*y)+'V155" stroke="currentColor" stroke-dasharray="3 4"/>'+
+        '<text fill="currentColor" text-anchor="middle" x="'+X(x)+'" y="'+(155+135*y+(y>0.001?18:-7))+'">'+'ABC'[s]+'</text>').join('')+
+      '<path d="M'+X(lo)+' 155H'+X(hi)+'" stroke="var(--blue)" stroke-width="5" stroke-linecap="round"/></svg>',
+      legend+(uiLang==='vi'?' · Độ rộng = ':' · Width = ')+(hi-lo).toFixed(3)]
+  }],
+
   span: ['Combine two vectors', [['v first coordinate',-3,3,1],['v second coordinate',-3,3,2]],(a,b)=>{
     const X=x=>160+x*20, Y=y=>110-y*20, det=2*b-a
     let dots=''

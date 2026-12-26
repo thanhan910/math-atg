@@ -12,7 +12,7 @@ function renderer(withLibs) {
   if (withLibs) for (const lib of ['katex/dist/katex.min.js','markdown-it/dist/markdown-it.min.js'])
     vm.runInContext(readFileSync(root+'node_modules/'+lib,'utf8'), context)
   return vm.runInContext(read('src/render.js')+'\n'+read('src/labs.js')+
-    '\n;({render, math, flow, prose, twoOrder, weight, labs, mountLab, egcd, inverseMod, padicDigits, henselLifts, lowRank, picture})', context)
+    '\n;({render, math, flow, prose, twoOrder, weight, labs, mountLab, egcd, inverseMod, padicDigits, henselLifts, lowRank, picture, wireOutputs, projectedTriangle})', context)
 }
 const api = renderer(enhanced)
 const portable = renderer(false)
@@ -155,4 +155,37 @@ test('every lecture has a matching Vietnamese version',()=>{
     const vi = [...html.matchAll(/data-answer="([^"]*)"/g)].map(m=>m[1].split('|'))
     en.forEach((a,i)=>assert.ok(vi[i].includes(a), l.id+' answer '+a))
   }
+})
+
+test('nine-valued wires give each diagonal label once and no mixed labels',()=>{
+  const labels=new Set()
+  for(let i=0;i<9;i++) for(let j=0;j<9;j++) for(let k=0;k<9;k++){
+    const out=api.wireOutputs(i,j,k)
+    if(out.includes(null)) continue
+    const [a,b,c]=out
+    assert.deepEqual(a,b)
+    assert.deepEqual(a,c)
+    assert.equal(a[0],i)
+    assert.equal(a[1],(j-i+9)%9)
+    assert.ok([0,1,3,4].includes(a[1]))
+    assert.equal((i+2*a[1])%9,k)
+    assert.ok(!labels.has(a.join()))
+    labels.add(a.join())
+  }
+  assert.equal(labels.size,36)
+  assert.match(api.labs.wiretest[2](7,2,6)[1],/\(7,4\)/)
+  assert.match(api.labs.wiretest[2](7,2,5)[1],/zero/)
+})
+
+test('projected triangle widths match the edge formula and the normalized mean',()=>{
+  let widths=0, unit=0
+  for(let angle=0;angle<180;angle++){
+    const [a,b,c]=api.projectedTriangle(angle)
+    const width=Math.max(a,b,c)-Math.min(a,b,c)
+    assert.ok(Math.abs(width*2-Math.abs(a-b)-Math.abs(b-c)-Math.abs(c-a))<1e-12)
+    assert.ok(width>=Math.sqrt(3)/2-1e-12 && width<=1+1e-12)
+    widths+=width
+    unit+=Math.abs(a-b)
+  }
+  assert.ok(Math.abs(widths/unit-1.5)<1e-12)
 })

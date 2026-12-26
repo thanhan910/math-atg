@@ -2,6 +2,7 @@
 // Interface language. Lecture text comes from lectures/ (English) and lectures/vi/ (Vietnamese).
 let uiLang = 'en'
 const uiText = {vi:{
+  'Test a triple modulo 9':'Kiểm tra bộ ba theo modulo 9', 'Project the unit triangle':'Chiếu tam giác đều cạnh một', 'Angle (degrees)':'Góc (độ)',
   'Search lectures':'Tìm bài giảng', 'Course map':'Lộ trình khóa học', 'Saved lectures':'Bài đã lưu', 'Lectures':'Bài giảng',
   'Arithmetic tensor geometry':'Hình học tensor số học', 'completed':'đã hoàn thành', 'of':'trên', 'Lecture':'Bài',
   'Toggle sidebar':'Ẩn/hiện thanh bên', 'Save lecture':'Lưu bài', 'Lecture notes':'Ghi chú', 'Reading settings':'Cài đặt đọc',
