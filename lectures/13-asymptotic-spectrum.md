@@ -62,3 +62,42 @@ The rank on $n$ copies is at least $6^n$, giving $6$.
 For $T=e_0\otimes I_3$ on three sites, determine both endpoints.
 Separate each site in turn.
 The first cut has rank $1$ and the second has rank $3$. One entry gives subrank at least one, and three simple terms suffice. Both bounds persist under powers, giving endpoints $1,3$.
+
+## From a limit to an exact decomposition of W powers | interpolation | Từ giới hạn đến phân rã chính xác các lũy thừa của W | Elementary proof
+
+The [W tensor](#cprank) needs three simple terms over the reals. The [border rank calculation](#border) approximates it with two. Can we use that approximation to compute many copies **exactly**?
+
+### A polynomial with a missing value
+
+Write $e_{ijk}=e_i\otimes e_j\otimes e_k$, $W=e_{100}+e_{010}+e_{001}$ and $U=e_{110}+e_{101}+e_{011}$. Expanding the numerator for $t\ne0$ gives
+
+$$P(t)=\frac{(e_0+te_1)^{\otimes3}-e_{000}}{t}=W+tU+t^2e_{111}.$$
+
+The right side defines $P(0)=W$. For each nonzero input the left side gives rank at most two. Recover the constant term by combining evaluations. For instance, $3P(1)-3P(2)+P(3)=W$ because the weights sum to one and cancel both powers of the variable. This uses up to six terms for a single copy.
+
+### One variable for all copies
+
+:::theorem
+Grouping corresponding sites, $2^n\le R(W^{\otimes n})\le(2n+1)2^n$. Consequently $\widetilde R(W)=2$.
+
+:::proof
+Each entry of $A(t)=P(t)^{\otimes n}$ is a polynomial of degree at most $2n$. For each integer $j$ from one to $2n+1$, set
+
+$$L_j(t)=\prod_{1\le k\le 2n+1,\ k\ne j}\frac{t-k}{j-k}.$$
+
+This polynomial is one at $j$ and zero at every other sample. Hence $A(t)=\sum_j L_j(t)A(j)$ entry by entry. The difference has degree at most $2n$ and at least $2n+1$ distinct roots. Setting $t=0$ recovers the desired tensor. Each sample expands into at most $2^n$ simple terms. Absorb its scalar weight into the first site and add the decompositions.
+
+For the lower bound, the first flattening of $W$ has two independent rows. Taking its matrix tensor power gives rank $2^n$. Taking roots in both bounds proves the [asymptotic rank](#duality) assertion since $(2n+1)^{1/n}\to1$.
+
+For the general interpolation method see [Christandl, Jensen and Zuiddam](https://arxiv.org/abs/1705.09379). Here all evaluations are exact. The argument gives no control of the sizes of intermediate coefficients.
+
+:::check
+How many nonzero sample points does this proof use for seven copies?
+Count one more than the degree bound.
+We need $2\cdot7+1=15$ samples.
+15
+
+:::exercise
+Show that the rank of seven copies is strictly below the product of the seven individual ranks. Why is one shared variable useful?
+Compare the interpolation bound with $3^7$.
+The upper bound is $15\cdot128=1920<2187$. Separate interpolation in seven variables would use $3^7$ sample tuples. Setting every variable equal still preserves the constant term because all powers are nonnegative.

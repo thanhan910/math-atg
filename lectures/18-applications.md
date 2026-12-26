@@ -36,7 +36,7 @@ What would it take to show that $\pi+e$ is transcendental? Knowing that each sum
 :::definition Schanuel's conjecture
 If complex numbers $z_1,\ldots,z_n$ are linearly independent over $\mathbb Q$, the proposed inequality is
 $$\operatorname{trdeg}_{\mathbb Q}\mathbb Q(z_1,\ldots,z_n,e^{z_1},\ldots,e^{z_n})\ge n.$$
-Review the distinction between [polynomial independence](#alg-independence) and [transcendence degree](#trdeg).
+Review the distinction between [polynomial independence](#alg-independence) and [transcendence degree](#trdeg). For polynomial functions, the [Jacobian test](#jacobian) gives a useful comparison. Its proof also explains why evaluating a function at one point changes the question.
 
 ### Substitute $1$ and $i\pi$
 

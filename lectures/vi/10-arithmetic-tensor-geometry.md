@@ -13,8 +13,14 @@ Ba vị trí có thể chia sẻ năm bit với chi phí dây dưới mười đ
 ### Lộ trình nâng cao
 
 - **Hình học và độ phức tạp.** [Hình chiếu Gauss](#gaussian) → [đối ngẫu Strassen](#duality) → [phiếm hàm lượng tử](#quantum) → [nhân ma trận](#omega).
-- **Số học và chu kỳ.** [Ađen](#adeles) → [độ cao tensor](#tensor-height) → [so sánh địa phương](#adelic-gap) → [chu kỳ](#periods) và [cấu trúc Hodge](#hodge).
+- **Số học và chu kỳ.** [Ađen](#adeles) → [độ cao tensor](#tensor-height) → [so sánh địa phương](#adelic-gap) → [chu kỳ](#periods) và [cấu trúc Hodge](#hodge) → [tensor hữu tỉ kiểu (1,1)](#rational-hodge).
 - **Đọc một khẳng định.** Bắt đầu từ [độc lập đại số](#alg-independence) cho [Schanuel](#schanuel), [phân tích thừa số nguyên tố](#primes) cho [abc](#abc), hoặc [điểm hữu tỉ](#mordell) cho [BSD](#bsd).
+
+### Ba hướng luyện chứng minh
+
+- **Chi phí dây nối.** Tìm [chi phí chính xác trên đường thẳng](#line-cost), rồi chứng minh [cận trong mặt phẳng khi dùng chung cấu hình dây](#shared-layout). Xác định bước nào cần giả thiết cấu hình chung.
+- **Hạng và hạng dưới.** Khôi phục các lũy thừa của W bằng [nội suy](#interpolation). Dùng [bổ đề đường chéo](#slice-rank) và [xâu nhị phân](#w-entropy) để chứng minh tốc độ tăng theo hàm mũ khi trích đường chéo nhỏ hơn tốc độ tăng của hạng.
+- **Số học địa phương.** Dựng [một số hữu tỉ tại nhiều chỗ](#weak-approximation), đếm [nghiệm theo môđun lũy thừa nguyên tố](#kernel-counts), rồi dùng [định thức con và độ cao](#rank-drop) để chặn các số nguyên tố làm giảm hạng tại một lát cắt.
 
 ### Mục tiêu: các chỉ số chung tại các vị trí trong mặt phẳng
 

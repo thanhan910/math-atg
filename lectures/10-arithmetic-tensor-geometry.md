@@ -13,8 +13,14 @@ Can three sites share five bits for less than ten units of wire? [Yes, using thr
 ### Advanced routes
 
 - **Geometry and complexity.** [Gaussian projections](#gaussian) → [Strassen duality](#duality) → [quantum functionals](#quantum) → [matrix multiplication](#omega).
-- **Arithmetic and periods.** [Adeles](#adeles) → [tensor heights](#tensor-height) → [local comparison](#adelic-gap) → [periods](#periods) and [Hodge structures](#hodge).
+- **Arithmetic and periods.** [Adeles](#adeles) → [tensor heights](#tensor-height) → [local comparison](#adelic-gap) → [periods](#periods) and [Hodge structures](#hodge) → [rational tensors of type (1,1)](#rational-hodge).
 - **Read a claim.** Start with [algebraic independence](#alg-independence) for [Schanuel](#schanuel), [prime factorization](#primes) for [abc](#abc), or [rational points](#mordell) for [BSD](#bsd).
+
+### Three proof sequences
+
+- **Wire cost.** Find the [exact cost on a line](#line-cost), then prove a [planar bound for one shared layout](#shared-layout). Identify where the common layout enters the proof.
+- **Rank versus subrank.** Recover powers of W by [interpolation](#interpolation). Use the [diagonal lemma](#slice-rank) and [binary strings](#w-entropy) to prove that extracting a diagonal has a smaller exponential rate.
+- **Local arithmetic.** Construct [one rational at several places](#weak-approximation), count [kernels modulo prime powers](#kernel-counts), then use [minors and heights](#rank-drop) to bound the primes where a cut loses rank.
 
 ### The target: shared labels at sites in the plane
 

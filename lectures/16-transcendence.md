@@ -53,3 +53,40 @@ The next two already lie in $\mathbb Q(s,t)$ and the final one is algebraic. The
 Why does a claim of transcendence degree at least $n$ for a list of $2n$ numbers fail to specify which numbers are independent?
 Try $n=1$ and reverse the list.
 Both $(1,t)$ and $(t,1)$ generate the same field of transcendence degree one. The transcendental coordinate changes position. This distinction matters for [Schanuel's conjecture](#schanuel).
+
+## A Jacobian test for polynomial independence | jacobian | Kiểm tra tính độc lập của đa thức bằng ma trận Jacobi | Elementary proof
+
+Let $s,t$ be independent indeterminates over $\mathbb Q$. The expressions $f=s+t$ and $g=st$ forget which input came first. Does that symmetry force a polynomial relation between the outputs?
+
+### Formal differentiation
+
+Write $D_s$ for differentiation treating $t$ as constant. On a monomial with $a>0$ set $D_s(s^a t^b)=a s^{a-1}t^b$. Send terms independent of $s$ to zero and extend by linearity. Define $D_t$ analogously. The product rule follows by adding exponents on monomials.
+
+:::definition Jacobian matrix
+Put the derivatives of each output in one row. For the pair above we obtain
+$$J=\begin{bmatrix}D_s f&D_t f\\D_s g&D_t g\end{bmatrix}=\begin{bmatrix}1&1\\t&s\end{bmatrix},\qquad\det J=s-t.$$
+
+:::theorem A sufficient condition over the rationals
+For any two polynomials $f,g$ in $\mathbb Q[s,t]$, a determinant that is nonzero as a polynomial implies [algebraic independence](#alg-independence) over $\mathbb Q$.
+
+:::proof
+Suppose there is a nonzero relation $P(f,g)=0$ of least total degree, with $P$ in variables $X,Y$. Differentiate the identity with respect to each input. Applying the product rule to each monomial $f^i g^j$ gives the chain rule in matrix form.
+
+$$\begin{bmatrix}(D_X P)(f,g)&(D_Y P)(f,g)\end{bmatrix}J=\begin{bmatrix}0&0\end{bmatrix}.$$
+
+Invert $J$ over $\mathbb Q(s,t)$. Both entries in the row vanish. Yet $P$ is nonconstant, so in characteristic zero at least one of its derivatives is a nonzero polynomial. This gives a relation of strictly lower degree, a contradiction.
+
+### Functions versus values
+
+In the example, the determinant vanishes along $s=t$ but is nonzero at $(2,3)$. One nonzero evaluation certifies independence of the **polynomials**. At that point the outputs themselves are $5,6$, both rational. This test cannot establish the independence of particular constants in [Schanuel's conjecture](#schanuel).
+
+:::check
+Evaluate the displayed determinant at $s=7,t=3$.
+Keep the order of the two rows.
+The result is $7-3=4$.
+4
+
+:::exercise
+Over $\mathbb F_p$, prove that $s^p,t$ are algebraically independent even though their Jacobian determinant vanishes.
+Track exponents after substitution.
+Distinct monomials $X^iY^j$ give distinct $s^{pi}t^j$, so no nonzero polynomial vanishes. But $D_s(s^p)=p s^{p-1}=0$ in this field. A zero determinant here is inconclusive.
