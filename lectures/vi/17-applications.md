@@ -22,6 +22,31 @@ Ngược lại, đường chéo trích xuất từ $M^{\otimes k}$ có cỡ tố
 :::claim Một bản thảo riêng về độ phức tạp
 [Bản thảo tháng 11](https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026) nêu $\omega=9/4$ trên mọi trường. Cận dưới cho mạch cần các lập luận vượt quá phép tính chỉ số chung trong mặt phẳng. Khóa học chưa kiểm chứng các lập luận đó.
 
+### Đếm mọi phép toán của phép đệ quy
+
+Các công thức của Strassen dùng $7$ phép nhân và $18$ phép cộng các khối. Đặt $n=2^k$. Ở mức trên cùng, các phép cộng tác động lên những khối cỡ $n/2$, nên tốn $18\cdot4^{k-1}$ phép cộng vô hướng. Tổng số $S(k)$ phép cộng vô hướng thỏa
+
+$$S(k)=7S(k-1)+18\cdot4^{k-1},\qquad S(0)=0,\qquad S(k)=6\cdot7^k-6\cdot4^k.$$
+
+Có thể kiểm tra công thức đóng bằng cách thế vào: $7(6\cdot7^{k-1}-6\cdot4^{k-1})+18\cdot4^{k-1}=6\cdot7^k-24\cdot4^{k-1}$. Tổng chi phí là $7^k+S(k)=7\cdot7^k-6\cdot4^k$.
+
+| Cỡ $n=2^k$ | Số phép nhân, cách thông thường | Số phép nhân, Strassen |
+|---|---|---|
+| $2$ | $8$ | $7$ |
+| $32$ | $32768$ | $16807$ |
+| $1024$ | $1073741824$ | $282475249$ |
+
+Các phép cộng làm thay đổi hằng số chứ không thay đổi số mũ. Vì thế số mũ chỉ phụ thuộc vào hạng của tensor.
+
+### Đọc một khẳng định về $\omega$ như thế nào
+
+- Cận **trên** $\omega\le\beta$ cần các phép dựng: chứng minh rằng các lũy thừa tensor của $\mathrm{MM}_2$ là hạn chế của những đường chéo nhỏ.
+- Cận **dưới** $\omega\ge\beta$ là phát biểu về mọi mạch. Một phép dựng không bao giờ chứng minh được nó.
+- Các cận hiển nhiên là $2\le\omega\le3$. Mọi thuật toán ít nhất phải đọc $n^2$ phần tử.
+- Năm 2024, cận trên đã công bố là [$\omega<2.3714$](https://arxiv.org/abs/2404.16349), và sau đó có thêm những cải thiện nhỏ.
+
+Vì vậy khẳng định $\omega=\frac{9}{4}$ chứa hai kết quả riêng. Nửa trên sẽ cải thiện cận đã công bố từ khoảng $2.371$ xuống $2.25$. Nửa dưới sẽ loại trừ $\omega=2$, điều mà nhiều nhà nghiên cứu từng cho là có thể. Người đọc cẩn thận kiểm tra hai nửa độc lập với nhau.
+
 :::check
 Sau ba mức đệ quy bảy tích, cần bao nhiêu phép nhân vô hướng?
 Mỗi mức nhân số lượng với bảy.
@@ -53,6 +78,28 @@ Nếu $\pi+e$ đại số, sẽ có $P\in\mathbb Q[X]$ khác không sao cho $P(\
 
 :::claim Điều còn phải kiểm tra
 [Bản thảo Schanuel](https://github.com/openai/math/tree/main/preprints/Schanuels-conjecture-December-11-2026) nêu một chứng minh dùng ước lượng chu kỳ. [Phép tính chu kỳ](#periods) cho biểu diễn tích phân. Ước lượng độc lập cần thiết là một dữ kiện riêng.
+
+### Những phép thế khác
+
+Mỗi hàng áp dụng giả thuyết cho một danh sách số. Cột thứ hai là giả thiết phải kiểm tra trước.
+
+| Đầu vào | Vì sao độc lập tuyến tính trên $\mathbb Q$ | Hệ quả |
+|---|---|---|
+| $1$ | khác không | $e$ siêu việt, đã biết |
+| $\ln2$ | khác không | $\ln2$ siêu việt, đã biết |
+| $\ln2,\ln3$ | $2^a3^b=1$ chỉ khi $a=b=0$ | $\ln2,\ln3$ độc lập đại số, chưa nằm trong các định lý đã biết |
+| $1,e$ | $e$ vô tỉ | $e,e^e$ độc lập đại số, chưa nằm trong các định lý đã biết |
+
+Ở hàng thứ ba, các giá trị hàm mũ là $2$ và $3$, đều hữu tỉ. Toàn bộ bậc siêu việt $2$ phải đến từ hai logarit. Ở hàng thứ tư, trường được sinh bởi $1,e,e,e^e$, nên chỉ còn hai ứng viên siêu việt khác nhau.
+
+Giả thiết ở hàng thứ ba dùng [tính duy nhất của phân tích thừa số](#primes). Quan hệ $a\ln2+b\ln3=0$ với các số nguyên $a,b$ cho $2^a3^b=1$, và điều này buộc cả hai số mũ bằng không.
+
+### Các định lý đã chứng minh dừng ở đâu
+
+:::theorem Lindemann và Weierstrass, trích dẫn
+Nếu $z_1,\ldots,z_n$ là các số **đại số** độc lập tuyến tính trên $\mathbb Q$ thì $e^{z_1},\ldots,e^{z_n}$ độc lập đại số trên $\mathbb Q$.
+
+Đây là bất đẳng thức Schanuel trong trường hợp đầu vào đại số. Cặp $1,i\pi$ nằm ngoài định lý vì $i\pi$ siêu việt. Chứng minh của các định lý như vậy theo khuôn mẫu của bài về [số Liouville](#liouville): một bên là số nguyên khác không, bên kia là một đại lượng giải tích rất nhỏ. Giả thuyết đòi hỏi cùng kết luận khi chính các đầu vào không mang thông tin đại số nào.
 
 :::check
 Trong ví dụ này có bao nhiêu giá trị hàm mũ hữu tỉ?
@@ -88,6 +135,34 @@ Giả sử dạng có hằng số đúng cho $\epsilon/2$. Một bộ ba thỏa 
 :::claim Phạm vi nguồn
 [Bản thảo abc](https://github.com/openai/math/tree/main/preprints/The-abc-conjecture-December-11-2026) nêu một cận trên tường minh. Phép chứng minh tương đương vừa rồi chưa cung cấp hằng số như vậy. So sánh [độ cao](#heights) với tích các ước nguyên tố bỏ qua số mũ.
 
+### Một bảng nhỏ các bộ ba
+
+| $a+b=c$ | $\operatorname{rad}(abc)$ | Chất lượng |
+|---|---|---|
+| $5+27=32$ | $30$ | $1.019$ |
+| $1+48=49$ | $42$ | $1.041$ |
+| $1+8=9$ | $6$ | $1.226$ |
+| $1+80=81$ | $30$ | $1.292$ |
+| $2+3^{10}\cdot109=23^5$ | $15042$ | $1.630$ |
+
+Hầu hết các bộ ba có chất lượng dưới $1$. Với $4+5=9$, tích các ước nguyên tố phân biệt là $30$ và chất lượng khoảng $0.65$. Hàng cuối do Reyssat tìm ra và có chất lượng lớn nhất đã biết.
+
+### Không thể thay số mũ $1+\epsilon$ bằng $1$
+
+:::theorem
+Không có hằng số $K$ nào thỏa $c\le K\operatorname{rad}(abc)$ với mọi bộ ba nguyên tố cùng nhau.
+
+:::proof
+Đặt $c=3^{2^k}$, $a=1$ và $b=c-1$ với $k\ge1$. Trước hết ta chứng minh $2^{k+2}$ chia hết $b$. Với $k=1$ ta có $b=8=2^3$. Bước từ $k$ đến $k+1$ dùng
+$$3^{2^{k+1}}-1=\left(3^{2^k}-1\right)\left(3^{2^k}+1\right),$$
+trong đó thừa số thứ hai chẵn và đóng góp thêm một số $2$.
+
+Tích các ước nguyên tố phân biệt chỉ tính số nguyên tố $2$ một lần, nên $\operatorname{rad}(b)\le2\cdot\frac b{2^{k+2}}$. Kết hợp với số nguyên tố $3$ từ $c$, ta được
+$$\operatorname{rad}(abc)\le3\cdot2\cdot\frac b{2^{k+2}}<\frac{3c}{2^{k+1}}.$$
+Do đó $c>\frac{2^{k+1}}3\operatorname{rad}(abc)$, và hệ số này tăng không giới hạn.
+
+Với $k=2$, đây là bộ ba $1+80=81$ trong bảng. Chứng minh chỉ bảo đảm $c/\operatorname{rad}(abc)$ vượt một bội của $\ln c$, nhỏ hơn nhiều so với mọi lũy thừa của $c$. Vì vậy họ này không mâu thuẫn với giả thuyết. Nó cho thấy cần một $\epsilon$ dương, dù nhỏ đến đâu.
+
 :::check
 Tính tích các ước nguyên tố phân biệt cho $5+27=32$.
 Phân tích cả ba số.
@@ -98,6 +173,65 @@ $2\cdot3\cdot5=30$.
 Vì sao bỏ điều kiện nguyên tố cùng nhau làm khẳng định sai?
 Nhân cả hai vế của $1+1=2$ với $2^k$.
 Tích các ước nguyên tố phân biệt luôn là $2$ trong khi $c=2^{k+1}$ tăng vô hạn. Không có hằng số cố định nào thỏa mãn.
+
+## Định lý abc cho đa thức | abc-polynomials | The abc theorem for polynomials | Elementary proof
+
+Với số nguyên, bất đẳng thức abc là một câu hỏi sâu. Với đa thức, cùng phát biểu ấy là một định lý có chứng minh dài một trang. So sánh hai trường hợp cho thấy chính xác công cụ nào còn thiếu với số nguyên.
+
+### Dịch các khái niệm
+
+| Số nguyên | Đa thức hệ số phức |
+|---|---|
+| Số nguyên tố $p$ | Thừa số $t-r$, mỗi nghiệm $r$ một thừa số |
+| Độ lớn $\ln c$ | Bậc của $c$ |
+| $\ln\operatorname{rad}(m)$ | Số nghiệm phân biệt |
+| Ước chung | Nghiệm chung |
+
+:::note Ký hiệu
+$N_0(f)$ là số nghiệm phức **phân biệt** của một đa thức khác không $f$. Với $f=t^3(t-1)$, bậc bằng $4$ và $N_0(f)=2$. Đạo hàm của $f$ là $f'$.
+
+:::theorem Mason và Stothers
+Cho $a,b,c$ là các đa thức hệ số phức, $a+b=c$, không có nghiệm chung và không đồng thời là hằng số. Khi đó
+$$\max(\deg a,\deg b,\deg c)\le N_0(abc)-1.$$
+
+### Công cụ: đạo hàm
+
+Nếu $f$ có một nghiệm bội $m$ thì $f'$ có nghiệm ấy với bội $m-1$. Vì vậy ước chung lớn nhất của $f$ và $f'$ có bậc $\deg f-N_0(f)$. Đạo hàm đo đúng phần mà tích các ước nguyên tố phân biệt bỏ qua.
+
+:::proof
+Xét $D=ab'-a'b$. Thế $b=c-a$ được $D=ac'-a'c$, và tương tự $D=cb'-c'b$. Vậy cả ba đa thức có vai trò như nhau.
+
+Trước hết, $D\ne0$. Nếu $D=0$ thì $ab'=a'b$. Hai đa thức $a$ và $b$ không có nghiệm chung, vì nghiệm như vậy cũng là nghiệm của $c$. Vậy $a$ chia hết $a'$, đa thức có bậc nhỏ hơn, do đó $a'=0$. Tương tự $b'=0$. Khi đó $a,b,c$ đều là hằng số, trường hợp đã bị loại.
+
+Đa thức $D$ chia hết cho các ước chung lớn nhất của $a,a'$, của $b,b'$ và của $c,c'$. Ba ước này không có nghiệm chung nên tích của chúng chia hết $D$:
+
+$$\deg a+\deg b+\deg c-N_0(abc)\le\deg D\le\deg a+\deg b-1.$$
+
+Từ đó $\deg c\le N_0(abc)-1$. Hai biểu thức còn lại của $D$ cho cùng cận đối với $\deg a$ và $\deg b$.
+
+### Thử định lý
+
+Đồng nhất thức $(1-t^2)^2+(2t)^2=(1+t^2)^2$ có bậc $4$. Các nghiệm phân biệt là $1,-1$ từ số hạng thứ nhất, $0$ từ số hạng thứ hai và $i,-i$ từ số hạng thứ ba. Tổng cộng $5$ nghiệm, và $4\le5-1$ đúng với dấu bằng. Trong định lý cho đa thức không có hằng số $K_\epsilon$ và cũng không có $\epsilon$.
+
+### Số nguyên thiếu điều gì
+
+Chứng minh dùng đạo hàm. Một số nguyên như $72=2^3\cdot3^2$ không có đạo hàm nào biến nó thành thứ chia hết cho $2^2\cdot3$ mà vẫn tôn trọng phép cộng. Riêng quy tắc đạo hàm của tích có thể mô phỏng cho số nguyên, nhưng khi đó quy tắc $(a+b)'=a'+b'$ không còn đúng, và chứng minh dùng nó ngay ở dòng đầu. [Giả thuyết abc](#abc) đòi hỏi cùng kết luận mà không có công cụ này.
+
+:::check
+Cho $a=t^3$, $b=1$ và $c=t^3+1$. Đa thức $abc$ có bao nhiêu nghiệm phân biệt?
+Các nghiệm của $c$ là ba số khác nhau.
+Có một nghiệm từ $a$, không có nghiệm từ $b$ và ba nghiệm từ $c$, tổng cộng $4$. Định lý nói $3\le4-1$, lại là dấu bằng.
+4
+
+:::exercise
+Chứng minh $x^n+y^n=z^n$ không có nghiệm là các đa thức không có nghiệm chung, không đồng thời là hằng số, với $n\ge3$.
+Áp dụng định lý cho $a=x^n$, $b=y^n$, $c=z^n$.
+Gọi $d$ là bậc lớn nhất trong $x,y,z$. Khi đó bậc lớn nhất trong $a,b,c$ là $nd$. Số nghiệm phân biệt của $x^ny^nz^n$ không quá $3d$. Định lý cho $nd\le3d-1$, nên $n<3$.
+
+:::exercise
+Trên trường $\mathbb F_p$, bộ ba $t^p+1=(t+1)^p$ có vẻ mâu thuẫn với định lý. Bước nào của chứng minh hỏng?
+Tính các đạo hàm.
+Bậc là $p$ và chỉ có hai nghiệm phân biệt, $0$ và $-1$. Mọi đạo hàm triệt tiêu trong đặc số $p$, nên $D=0$ dù các đa thức không phải hằng số. Bước từ $a'=0$ đến "hằng số" cần đặc số không.
 
 ## BSD và hai khái niệm hạng | bsd | BSD and two meanings of rank | Guided synthesis
 
@@ -125,6 +259,45 @@ Dùng thác triển giải tích của tích Euler gần $s=1$. Nếu $L(E,s)=c_
 
 :::claim Hạng và hệ số đầu
 [Bản thảo tháng 12 về hạng](https://github.com/openai/math/tree/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026) khẳng định $r=m$ trên trường hữu tỉ. Công thức BSD mạnh hơn còn dự đoán giá trị $c_m$ qua các bất biến số học. Chỉ riêng đẳng thức hai hạng chưa cho giá trị số của hệ số ấy. Xem [mô tả của Viện Clay](https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/).
+
+### Thêm số điểm của một đường cong
+
+Với $y^2=x^3-x$, số điểm theo môđun các số nguyên tố nhỏ, tính cả điểm vô cùng, như sau.
+
+| $p$ | $3$ | $5$ | $7$ | $11$ | $13$ | $17$ | $29$ |
+|---|---|---|---|---|---|---|---|
+| Số điểm | $4$ | $8$ | $8$ | $12$ | $8$ | $16$ | $40$ |
+| $a_p$ | $0$ | $-2$ | $0$ | $0$ | $6$ | $2$ | $-10$ |
+
+Với các số nguyên tố $3,7,11$, có số dư $3$ theo môđun $4$, bảng cho $a_p=0$. Điều này đúng với mọi số nguyên tố như vậy và phản ánh đối xứng phụ trội $(x,y)\mapsto(-x,iy)$ trong bài về [ánh xạ của xuyến](#torus-maps).
+
+### Thí nghiệm đứng sau giả thuyết
+
+Nếu một đường cong có nhiều điểm hữu tỉ, chúng cũng nên tạo ra nhiều điểm hơn theo môđun các số nguyên tố. Birch và Swinnerton-Dyer nhân các tỉ số $\frac{N_p}p$, trong đó $N_p$ là số điểm theo môđun $p$ kể cả điểm vô cùng. Dưới đây là cùng phép tính ấy cho hai đường cong.
+
+| Tích trên các số nguyên tố đến | $y^2=x^3-x$ | $y^2=x^3-25x$ |
+|---|---|---|
+| $10$ | $3.66$ | $2.74$ |
+| $100$ | $2.47$ | $10.93$ |
+| $1000$ | $3.36$ | $15.07$ |
+
+Đường cong thứ nhất có hạng $0$. Các điểm hữu tỉ duy nhất của nó là ba điểm có $y=0$ và điểm vô cùng. Đường cong thứ hai có hạng $1$, với điểm $(-4,6)$ có cấp vô hạn, vì $-64+100=36$. Tích thứ nhất dao động quanh một giá trị bị chặn còn tích thứ hai có xu hướng tăng. Giả thuyết ban đầu nói rằng tích này giống như một hằng số nhân với $(\ln X)^r$ khi lấy các số nguyên tố đến $X$.
+
+```python
+def points(A, p):                      # y^2 = x^3 + A x modulo p
+    roots = [0]*p
+    for y in range(p):
+        roots[y*y % p] += 1
+    return 1 + sum(roots[(x**3 + A*x) % p] for x in range(p))
+
+product = 1
+for p in range(2, 101):
+    if all(p % d for d in range(2, p)):
+        product *= points(-25, p) / p
+print(round(product, 2))               # 10.93
+```
+
+Sự tăng trưởng này chậm và không đều, nên một bảng số chỉ là gợi ý chứ không phải chứng minh. Định nghĩa qua $L(E,s)$ thay tích không ổn định ấy bằng cấp triệt tiêu tại $s=1$. Tại các số nguyên tố rút gọn xấu, bảng dùng số nghiệm thông thường của phương trình, điều này chỉ làm thay đổi hằng số.
 
 :::check
 Nếu $L(E,1)=L'(E,1)=0$ nhưng $L''(E,1)\ne0$ thì hạng giải tích là bao nhiêu?

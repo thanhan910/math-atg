@@ -20,6 +20,28 @@ Cộng và nhân theo từng thành phần. Ngoài hợp của hai tập ngoại
 :::example Phép nhúng đường chéo
 Cùng số hữu tỉ $7/12$ ở mọi chỗ chỉ không nguyên tại $2,3$. Bộ có thành phần $1/p$ tại mỗi số nguyên tố không nguyên ở mọi chỗ hữu hạn. Bộ có thành phần thực bằng một và mọi thành phần hữu hạn bằng không là một ađen, nhưng không có số hữu tỉ nào cho các ảnh ấy.
 
+### Mỗi ađen hữu hạn bằng một số hữu tỉ cộng một phần nguyên
+
+:::theorem
+Cho $x=(x_2,x_3,x_5,\ldots)$ là các thành phần hữu hạn của một ađen hữu tỉ. Tồn tại số hữu tỉ $r$ sao cho $x_p-r\in\mathbb Z_p$ với mọi số nguyên tố $p$.
+
+:::proof
+Chỉ có hữu hạn thành phần không nguyên. Với số nguyên tố $p$ như vậy, giữ lại các chữ số của $x_p$ đứng trước dấu phẩy. Chúng tạo thành phân số $r_p$ có mẫu là lũy thừa của $p$, và $x_p-r_p\in\mathbb Z_p$. Gọi $r$ là tổng các phân số này. Tại một số nguyên tố $p$ cố định, mọi phân số $r_q$ khác đều nguyên vì $p$ không chia hết mẫu của chúng. Do đó $x_p-r$ nguyên tại mọi $p$.
+
+:::example Hai số nguyên tố xấu
+Lấy $x_2=\frac{1}{2}$, $x_3=\frac{1}{3}$ và $x_p=0$ tại mọi số nguyên tố khác. Khi đó $r=\frac{1}{2}+\frac{1}{3}=\frac{5}{6}$. Tại $2$ hiệu là $\frac{1}{2}-\frac{5}{6}=-\frac{1}{3}$, có mẫu lẻ. Tại $3$ hiệu là $\frac{1}{3}-\frac{5}{6}=-\frac{1}{2}$, có mẫu không chia hết cho $3$. Tại mọi số nguyên tố khác hiệu là $-\frac{5}{6}$, nguyên ở đó.
+
+### Hình ảnh của một lưới
+
+Sau khi trừ $r$, ta vẫn có thể trừ thêm một số nguyên mà không làm hỏng tính nguyên tại số nguyên tố nào. Chọn nó sao cho thành phần thực rơi vào khoảng từ $0$ đến $1$. Vậy mỗi ađen bằng một số hữu tỉ cộng một phần tử của $[0,1)\times\prod_p\mathbb Z_p$, và chỉ có một cách viết như vậy.
+
+| | Nhóm con rời rạc | Nhóm chứa nó | Tập đại diện bị chặn |
+|---|---|---|---|
+| Cổ điển | $\mathbb Z$ | $\mathbb R$ | $[0,1)$ |
+| Ađen | $\mathbb Q$ | $\mathbb A_\mathbb Q$ | $[0,1)\times\prod_p\mathbb Z_p$ |
+
+Các số hữu tỉ nằm trong vành ađen giống như các số nguyên nằm trên đường thẳng thực. Đây là lý do chính của định nghĩa. Các phát biểu về số nguyên và số thực trở thành phát biểu về số hữu tỉ và ađen, trong đó mọi số nguyên tố được đối xử ngang hàng với chỗ thực.
+
 :::check
 Có bao nhiêu thành phần hữu hạn không nguyên trong ađen đường chéo $18/70$?
 Rút gọn phân số.
@@ -50,6 +72,25 @@ Trước hết giả sử mọi giá trị đích tại chỗ hữu hạn thuộ
 Trong trường hợp tổng quát, chọn số nguyên dương $D$ sao cho mỗi $Da_p$ nguyên tại số nguyên tố tương ứng. Áp dụng trường hợp trên cho $Dt$ với sai số $D\epsilon$ và các đích hữu hạn $Da_p$ ở mức chính xác $k_p+v_p(D)$. Chia số hữu tỉ thu được cho $D$ làm mất đúng số chữ số đã thêm.
 
 Ảnh chéo của các số hữu tỉ trù mật trong mỗi tích hữu hạn như trên nhưng rời rạc trong [vành ađen](#adeles). Một lân cận ađen có thể yêu cầu tính nguyên ở mọi số nguyên tố còn lại. Khi ấy ta mất quyền tự do chọn mẫu số. Xem [MIT 18.785, Bài 3](https://math.mit.edu/classes/18.785/2016fa/ProblemSet4.pdf#page=3).
+
+### Chạy phép dựng trên một ví dụ khác
+
+Tìm một số hữu tỉ sai lệch dưới $\frac1{10}$ so với $\frac{1}{2}$ trên đường thẳng thực và đồng dư với $2$ theo môđun $5$.
+
+1. Thặng dư là $r=2$ và môđun là $M=5$.
+2. Điều kiện về khoảng cách là $\frac{M}{2N}<\frac1{10}$, nên cần $N>25$. Lấy $j=5$ và $N=1+5\cdot5=26$.
+3. Các ứng viên là $\frac{2+5m}{26}$. Ứng viên gần $\frac{1}{2}=\frac{13}{26}$ nhất là $\frac{12}{26}=\frac6{13}$.
+
+Sai số thực là $\frac1{26}<\frac1{10}$. Theo môđun $5$, mẫu $26$ bằng $1$ và tử $12$ bằng $2$, nên thặng dư đúng.
+
+### Cái giá nằm ở mẫu số
+
+Định lý không nói gì về độ lớn của tử và mẫu. Trong ví dụ đầu, sai số cho phép $\frac1{50}$ đã đòi hỏi mẫu $361$. Độ chính xác cao hơn tại nhiều chỗ hơn buộc các số phải lớn hơn. Một phần của chi phí này không thể tránh khỏi.
+
+:::proof Cận dưới của chi phí
+Cho $x=\frac uN$ khác không, ở dạng tối giản, với $N$ nguyên tố cùng nhau với $M$ và $x\equiv0$ theo môđun $M$. Khi đó $M$ chia hết $u$, nên $|u|\ge M$. Nếu thêm $|x|<\epsilon$ thì $N>M/\epsilon$. Nhỏ đồng thời tại nhiều chỗ buộc mẫu số phải lớn tại một chỗ khác.
+
+Đây là [công thức tích](#heights) trong thực tế. Một số hữu tỉ khác không không thể nhỏ ở mọi nơi. [Cận chính](#lower) của hình học tensor số học dùng cùng sự giằng co giữa tính chia hết và độ lớn thực, với ma trận thay cho từng số riêng lẻ.
 
 :::check
 Cần yêu cầu bao nhiêu chữ số chính xác trước khi chia cho $D=12$ nếu sau đó cần ba chữ số tại $2$?
@@ -84,6 +125,31 @@ Chuẩn thực bằng $10$. Tại hai, giá trị lớn nhất trong $1/2,1/8$ l
 
 Với trường số $K$, chuẩn hóa các giá trị tuyệt đối để mở rộng các giá trị trên $\mathbb Q$. Gán cho mỗi logarit trọng số $n_v=[K_v:\mathbb Q_w]/[K:\mathbb Q]$, với $w$ là chỗ dưới $v$. Với $K=\mathbb Q(i)$, chỗ phức duy nhất có trọng số $2/2=1$. Tại một số nguyên tố hữu tỉ tách hoàn toàn, mỗi chỗ trong hai chỗ có trọng số $1/2$.
 
+### Một tensor có phân số
+
+Cho $T$ là mảng đường chéo $2$ nhân $2$ với các phần tử $\frac{1}{2},\frac{1}{3}$. Các kích thước địa phương như sau.
+
+| Chỗ | Chuẩn của $T$ |
+|---|---|
+| Thực | $\sqrt{\frac{1}{4}+\frac{1}{9}}=\frac{\sqrt{13}}6$ |
+| $2$ | $\max(2,1)=2$ |
+| $3$ | $\max(1,3)=3$ |
+| Số nguyên tố khác | $1$ |
+
+Tích của chúng là $\sqrt{13}$, nên $h(T)=\frac{1}{2}\ln13$. Khử mẫu cho mảng nguyên tối giản với các phần tử $3,2$, có độ dài cũng bằng $\sqrt{13}$. Các mẫu số làm chuẩn thực nhỏ đi được trả lại tại $2$ và $3$.
+
+### Hữu hạn mảng dưới một cận
+
+:::theorem
+$h(T)\ge0$ với mọi mảng hữu tỉ khác không. Với hình dạng cố định và một số $B$ cố định, sai khác phép nhân vô hướng chỉ có hữu hạn mảng thỏa $h(T)\le B$.
+
+:::proof
+Nhân $T$ với một số để được mảng nguyên tối giản. Mọi chuẩn hữu hạn trở thành $1$, nên $h(T)=\ln F_\infty(T)$. Mảng nguyên khác không có độ dài ít nhất $1$, do đó độ cao không âm. Nếu $h(T)\le B$ thì mọi phần tử là số nguyên có độ lớn không quá $e^B$, chỉ còn hữu hạn lựa chọn.
+
+### Đổi cơ sở
+
+Cho $g$ là ma trận nguyên có định thức $\pm1$, tác động tại một vị trí. Khi đó $F_p(gT)=F_p(T)$ với mọi số nguyên tố. [Bất đẳng thức tam giác mạnh](#absvalue) cho thấy $g$ không thể làm tăng giá trị lớn nhất, và $g^{-1}$ cũng là ma trận nguyên nên giá trị ấy cũng không thể giảm. Chuẩn thực thì nói chung có thay đổi. Vậy độ cao phụ thuộc vào cách chọn tọa độ thực, nhưng tại mỗi số nguyên tố nó chỉ nhìn thấy lưới các mảng nguyên mà không phụ thuộc cơ sở được chọn cho lưới ấy.
+
 :::check
 Giá trị $\exp(h((9,12)))$ bằng bao nhiêu?
 Bỏ thừa số chung.
@@ -94,6 +160,64 @@ Vectơ nguyên tối giản là $(3,4)$, có độ dài $5$.
 Chứng minh $h(T\otimes U)=h(T)+h(U)$ với hai mảng hữu tỉ khác không.
 Các phần tử là tất cả các tích $t_i u_j$.
 Giá trị tuyệt đối lớn nhất tách thành tích ở chỗ hữu hạn vì tồn tại cặp đạt cực đại. Tại vô cùng, tổng bình phương tách thành tích hai tổng. Lấy logarit rồi cộng.
+
+## Nghiệm nguyên nhỏ | siegel | Small integer solutions | Elementary proof
+
+Hệ phương trình tuyến tính có nhiều ẩn hơn số phương trình luôn có nghiệm hữu tỉ khác không. Một nghiệm nguyên phải lớn đến đâu? Câu trả lời dùng nguyên lý chuồng bồ câu và cho một nghiệm có [độ cao](#tensor-height) được kiểm soát.
+
+### Trước hết là một phương trình
+
+Xét $17x-23y=0$. Mọi nghiệm nguyên là bội của $(23,17)$, nên nghiệm nhỏ nhất lớn cỡ các hệ số. Bây giờ thêm ẩn thứ ba và xét $17x-23y+5z=0$. Vectơ $(1,-1,-8)$ là nghiệm, vì $17+23-40=0$. Vectơ $(2,3,7)$ còn nhỏ hơn, vì $34-69+35=0$. Có thêm ẩn thì có thêm chỗ, và các nghiệm nhỏ hơn xuất hiện.
+
+### Định lý
+
+:::theorem Bổ đề Siegel
+Cho $A$ là ma trận nguyên có $M$ hàng và $N>M$ cột, với mọi phần tử có giá trị tuyệt đối không quá $a$, trong đó $a\ge1$ là số nguyên. Tồn tại vectơ nguyên khác không $x$ thỏa $Ax=0$ và
+$$\max_i|x_i|\le(Na)^{M/(N-M)}.$$
+
+:::proof
+Gọi $B$ là số nguyên lớn nhất không vượt quá vế phải. Xét mọi vectơ có các phần tử từ $0$ đến $B$. Có $(B+1)^N$ vectơ như vậy.
+
+Xét một hàng. Nếu tổng các phần tử dương của nó là $s$ và tổng giá trị tuyệt đối các phần tử âm là $t$ thì giá trị của hàng trên một vectơ như thế nằm giữa $-tB$ và $sB$. Vì $s+t\le Na$, có không quá $NaB+1$ giá trị. Với cả ma trận, có không quá $(NaB+1)^M$ giá trị của $Ax$.
+
+Theo cách chọn $B$, ta có $(B+1)^{N-M}>(Na)^M$. Nhân với $(B+1)^M$ và dùng $Na(B+1)\ge NaB+1$:
+
+$$(B+1)^N>(Na)^M(B+1)^M\ge(NaB+1)^M.$$
+
+Số vectơ nhiều hơn số giá trị. Vì thế có hai vectơ khác nhau cho cùng một ảnh. Hiệu của chúng là một nghiệm nguyên khác không, và các phần tử của nó có giá trị tuyệt đối không quá $B$.
+
+### Số mũ thay đổi ra sao
+
+| Số phương trình $M$ | Số ẩn $N$ | Số mũ | Cận với $a=10$ |
+|---|---|---|---|
+| $1$ | $2$ | $1$ | $20$ |
+| $1$ | $3$ | $1/2$ | $\sqrt{30}\approx5.5$ |
+| $1$ | $5$ | $1/4$ | $50^{1/4}\approx2.7$ |
+| $5$ | $6$ | $5$ | $60^5$ |
+
+Điều quan trọng là tỉ số giữa số phương trình và số ẩn tự do. Khi số ẩn gấp đôi số phương trình, số mũ bằng $1$, và nghiệm không lớn hơn cỡ của các hệ số nhân với $N$.
+
+### Vì sao bài này nằm ở đây
+
+- **Đa thức phụ trợ.** Các chứng minh siêu việt thường cần một đa thức nguyên khác không triệt tiêu tới cấp cao tại những điểm cho trước. Các điều kiện triệt tiêu là phương trình tuyến tính theo các hệ số. Bổ đề Siegel cho một đa thức có hệ số nhỏ. Sau đó một cận dưới số học, như trong [chặng tiếp theo](#liouville), dẫn tới mâu thuẫn.
+- **Nguyên lý chuồng bồ câu không mang tính xây dựng.** Chứng minh cho biết nghiệm nhỏ tồn tại nhưng không chỉ ra nó. Các thuật toán như rút gọn lưới tìm được những nghiệm khá nhỏ.
+- **Độ cao đo chi phí.** Định lý chặn độ cao của nghiệm bằng độ cao của hệ phương trình. Trong hình học tensor số học, câu hỏi cũng là dữ liệu của một phân rã có thể nhỏ đến mức nào.
+
+:::check
+Một phương trình ba ẩn có các hệ số với giá trị tuyệt đối không quá $12$. Bổ đề cho phép giá trị tuyệt đối lớn nhất của một phần tử là bao nhiêu?
+Tính $(3\cdot12)^{1/2}$.
+Cận là $\sqrt{36}=6$.
+6
+
+:::exercise
+Tìm một nghiệm nguyên khác không của $3x+5y-7z=0$ rồi so sánh với cận.
+Thử các giá trị nhỏ của $z$.
+Vectơ $(-1,2,1)$ là nghiệm vì $-3+10-7=0$. Ở đây $N=3$, $M=1$ và $a=7$, nên cận là $\sqrt{21}\approx4.6$. Phần tử lớn nhất của nghiệm này là $2$.
+
+:::exercise
+Vì sao chứng minh cần $N>M$? Cho một ma trận với $N=M$ mà kết luận sai.
+So sánh số vectơ với số giá trị.
+Với $N=M$, số giá trị có thể bằng số vectơ, nên không bắt buộc có trùng lặp. Ma trận đơn vị chỉ có nghiệm không.
 
 ## Đếm phần tử của hạt nhân khi tăng độ chính xác | kernel-counts | Counting kernels at increasing precision | Elementary proof
 
@@ -124,6 +248,43 @@ Các phép biến đổi hàng và cột nguyên trong quá trình đưa về d�
 | 4 | 4 | 4 |
 
 Theo môđun bốn, hai hạt nhân có $8,16$ phần tử tương ứng. Từ mức chính xác ba trở đi, cả hai logarit đều bằng $v_2(16)=4$. Nếu chỉ đo một lần ở độ chính xác cao, ta lại bỏ sót khác biệt. Trong [ví dụ so sánh](#adelic-gap), với ma trận đường chéo có các số mũ $0,m$, logarit của số nghiệm tăng mỗi bước một đơn vị cho tới mức chính xác $m$.
+
+### Một ma trận không chéo
+
+Lấy
+$$M=\begin{bmatrix}2&4\\6&8\end{bmatrix},\qquad\det M=-8.$$
+
+Ước chung lớn nhất của các phần tử là $2$, nên nhân tử Smith thứ nhất là $2$. Tích của hai nhân tử là $8$, nên nhân tử thứ hai là $4$. Các số mũ tại $2$ là $1,2$, và định lý dự đoán $c_1=2$, $c_2=3$, $c_3=3$.
+
+Đếm trực tiếp cho cùng kết quả. Theo môđun $2$, ma trận bằng không nên cả $4$ vectơ đều là nghiệm. Theo môđun $4$, hai phương trình là $2x=0$ và $2x=0$, vì $4y$ và $8y$ triệt tiêu còn $6x=2x$. Có $2$ lựa chọn cho $x$ và $4$ cho $y$, tổng cộng $8=2^3$.
+
+### Đếm bằng máy tính
+
+Với môđun nhỏ có thể chạy trực tiếp định nghĩa.
+
+```python
+from itertools import product
+from math import log2
+
+def c(M, k, p=2):
+    m = p**k
+    solutions = 0
+    for x in product(range(m), repeat=len(M)):
+        if all(sum(a*b for a, b in zip(row, x)) % m == 0 for row in M):
+            solutions += 1
+    return log2(solutions) / log2(p)
+
+M = [[2, 4], [6, 8]]
+print([c(M, k) for k in (1, 2, 3, 4)])  # [2.0, 3.0, 3.0, 3.0]
+```
+
+Các giá trị cuối ngừng tăng ở $v_2(\det M)=3$. Điều này đúng tổng quát: khi $k$ ít nhất bằng số mũ lớn nhất, $c_k$ là tổng mọi số mũ, tức định giá của định thức.
+
+### Ba phép đo của cùng một ma trận
+
+- Hạng theo môđun $p$ đếm số các số mũ bằng $0$. Nó bằng số hàng trừ $c_1$.
+- Định giá của định thức là tổng mọi số mũ.
+- Danh sách đầy đủ $c_1,c_2,\ldots$ xác định từng số mũ, nên nó chứa cả hai phép đo kia.
 
 :::check
 Tại $p=3$, phương trình $\operatorname{diag}(1,3,27)x=0$ có bao nhiêu nghiệm theo môđun $9$?
@@ -160,6 +321,25 @@ $$\sum_{p\in E}\ln p\le\ln|D|\le r\ln\frac{\Vert M\Vert_F}{\sqrt r}=r h(M)-\frac
 
 Thật vậy, chuẩn của khối vuông được chọn không vượt quá chuẩn của cả ma trận. Tính nguyên thủy khiến chuẩn hệ số tại mọi chỗ hữu hạn bằng một. Trong ví dụ trên, tích các số nguyên tố ngoại lệ là $2$ còn cận trên sau khi lấy hàm mũ là $137/2$. Đây là một ước lượng thô cho lát cắt đã chọn. Nó không đo mức độ giảm hạng hay hạng tensor.
 
+### Đọc ước chung lớn nhất như một độ sâu
+
+Số $g$ cho biết nhiều hơn danh sách các số nguyên tố ngoại lệ. Trong [dạng Smith](#modules) với các nhân tử $d_1,\ldots,d_r$, ước chung lớn nhất của các định thức con cỡ $r$ nhân $r$ là $g=d_1d_2\cdots d_r$. Phép biến đổi hàng và cột không làm thay đổi nó, và với dạng đường chéo, sai khác dấu, đó là định thức con khác không duy nhất cỡ ấy. Vậy $v_p(g)$ là tổng các số mũ tại $p$, tức giá trị cuối của [phép đếm hạt nhân](#kernel-counts).
+
+| Ma trận | $g$ | Số nguyên tố ngoại lệ | Hạng theo môđun tương ứng |
+|---|---|---|---|
+| $\operatorname{diag}(1,6)$ | $6$ | $2,3$ | $1,1$ |
+| $\operatorname{diag}(1,8)$ | $8$ | $2$ | $1$ |
+| $\operatorname{diag}(2,4)$ | $8$ | $2$ | $0$ |
+
+Hai hàng cuối có cùng $g$ nhưng mất lượng hạng khác nhau. Hạng theo môđun $p$ cho biết có bao nhiêu nhân tử chia hết cho $p$. Số $g$ cho biết tổng cộng $p$ chia hết chúng bao nhiêu lần. Ma trận cuối không phải mảng nguyên tối giản. Với mảng tối giản, nhân tử thứ nhất luôn bằng $1$.
+
+### Lát cắt khác nhau, số nguyên tố khác nhau
+
+Tensor trên ba vị trí có nhiều phép trải phẳng, và mỗi phép có tập ngoại lệ riêng. Lấy
+$$T=e_0\otimes e_0\otimes e_0+2\,e_1\otimes e_1\otimes e_0.$$
+
+Tách vị trí $1$ cho ma trận hạng $2$ có phần khác không là $\operatorname{diag}(1,2)$, nên hạng giảm tại $2$. Tách vị trí $3$ cho một hàng khác không duy nhất với các phần tử $1$ và $2$. Hạng của nó bằng $1$ theo mọi số nguyên tố vì phần tử $1$ không bao giờ triệt tiêu. Một số nguyên tố có thể vô hại với lát cắt này và ngoại lệ với lát cắt khác. Cận cho một chi phí hình học phải cộng các mất mát trên mọi lát cắt.
+
 :::check
 Thay $6,10$ bằng $12,18$ trong ví dụ. Tích các số nguyên tố ngoại lệ phân biệt bằng bao nhiêu?
 Tính ước chung lớn nhất trước.
@@ -191,6 +371,28 @@ gap
 ```
 
 Với $p=2,\lambda=1$, độ hụt tăng từ $\ln(4/3)$ tại $m=1$ tới giới hạn $\ln2$. Phép tính này kiểm tra hành vi của công thức. Xây dựng đồng thời các phiếm hàm mới là phần khó trong khẳng định.
+
+### Độ hụt bằng số
+
+Cố định $p=2$ và $\lambda=1$ trong công thức hai vị trí.
+
+| $m$ | $T_m$ | $\Gamma_v$ |
+|---|---|---|
+| $0$ | $\operatorname{diag}(1,1)$ | $0$ |
+| $1$ | $\operatorname{diag}(1,2)$ | $0.288$ |
+| $2$ | $\operatorname{diag}(1,4)$ | $0.470$ |
+| $3$ | $\operatorname{diag}(1,8)$ | $0.575$ |
+| $4$ | $\operatorname{diag}(1,16)$ | $0.632$ |
+
+Hạng theo môđun $2$ nhảy từ $2$ xuống $1$ tại $m=1$ rồi giữ nguyên. Độ hụt thay đổi dần và tiến tới $\ln2\approx0.693$, logarit của việc mất hẳn một trong hai hướng. Hệ số $\lambda$ lớn hơn làm quá trình này nhanh hơn.
+
+### Đối chiếu tổng với độ cao
+
+Với $T_1=\operatorname{diag}(1,2)$, mảng là nguyên tối giản nên $h(T_1)=\ln\sqrt5\approx0.805$. Với $\lambda=1$, bất đẳng thức cho phép tổng độ hụt trên mọi chỗ không quá $0.805$. Các chỗ trên $2$ có tổng trọng số $1$ và dùng hết $0.288$. Tại các số nguyên tố khác, cả hai phần tử khả nghịch và cùng công thức cho $0$. Như vậy còn nhiều nhất $0.517$ cho các chỗ vô cùng. Các con số phù hợp với khẳng định. Một ví dụ phù hợp chưa phải là bằng chứng cho phát biểu tổng quát.
+
+### Vì sao một bất đẳng thức như vậy hữu ích
+
+Mỗi $\Gamma_v$ không âm nên tổng chặn được từng số hạng. Tensor có độ cao nhỏ không thể có độ hụt lớn tại nhiều chỗ, và tại hầu hết các chỗ giá trị địa phương phải gần con số chung $H(T)$. Điều này biến thông tin về độ cao, một con số toàn cục, thành sự kiểm soát tại từng số nguyên tố. Cận trong [bài trước](#rank-drop) làm điều đó cho một phép trải phẳng. Bản thảo khẳng định điều đó cho một phiếm hàm hình học liên quan đến mọi lát cắt cùng lúc.
 
 :::check
 Giả sử $\lambda h(T)=6$. Cận này cho phép tổng trọng số lớn nhất bao nhiêu tại các chỗ có $\Gamma_v\ge2$?

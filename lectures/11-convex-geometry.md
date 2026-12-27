@@ -28,6 +28,35 @@ For a convex polygon of perimeter $P$, the average width over directions is $P/\
 :::proof
 The two boundary paths between extreme projections both cover the interval monotonically. The sum of projected edge lengths is twice the width. Each edge of length $\ell$ contributes an average $\ell\int_0^\pi|\cos t|\,dt/\pi=2\ell/\pi$. Sum over edges and divide by two.
 
+### One direction computed by hand
+
+Take the sites $(0,0)$, $(4,0)$, $(1,3)$, $(2,1)$ and the unit vector $u=(3/5,4/5)$. The projections are
+
+$$0,\qquad \frac{12}5,\qquad \frac{3+12}5=3,\qquad \frac{6+4}5=2.$$
+
+Hence $h_K(u)=3$, $h_K(-u)=0$ and the width is $3$. The fourth site lies inside the triangle of the other three, so it never attains the maximum in any direction. One pass over the list of sites finds both extreme values. No sorting is needed.
+
+### Support functions add
+
+:::definition Minkowski sum
+For two sets $K$ and $L$ in the plane, $K+L$ is the set of all sums $x+y$ with $x\in K$ and $y\in L$.
+
+:::theorem Additivity
+$$h_{K+L}(u)=h_K(u)+h_L(u),\qquad \Delta(K+L)=\Delta(K)+\Delta(L).$$
+
+:::proof
+The points $x$ and $y$ are chosen independently. The largest value of $u\cdot x+u\cdot y$ is therefore the sum of the two separate maxima. Adding the same identity for $-u$ shows that widths add. The average over directions is linear, so the normalized mean widths add too.
+
+:::example A rectangle and a hexagon
+A horizontal segment of length $a$ plus a vertical segment of length $b$ is an $a$ by $b$ rectangle. Each segment has normalized mean width equal to its length, and $a+b$ is half the perimeter of the rectangle. In the same way a unit equilateral triangle $K$ plus its reflection $-K$ is a regular hexagon of side $1$. Its half-perimeter is $3=\frac{3}{2}+\frac{3}{2}$.
+
+### Two properties that a price needs
+
+- **More sites never lower the price.** If $K\subset L$ then the maximum over $K$ is at most the maximum over $L$, so $w_K(u)\le w_L(u)$ in every direction and $\Delta(K)\le\Delta(L)$.
+- **Area would be a bad price.** Two sites always span area $0$, although moving a label between them is not free. Area also fails to add: the unit square is a sum of two segments of area $0$.
+
+The half-perimeter passes both tests. It equals the distance for two sites, which fixes the scale.
+
 :::check
 What is the normalized mean width of a $3$ by $4$ rectangle?
 Use its perimeter.
@@ -38,6 +67,11 @@ The perimeter is $14$, giving $7$. The diagonal length is $5$.
 Translate every site by $v$. What happens to $h_K(u)$ and $w_K(u)$?
 Expand $u\cdot(x+v)$.
 The support function gains $u\cdot v$. The opposite direction gains $-u\cdot v$, so the width stays fixed.
+
+:::exercise
+A regular hexagon of side $1$ is the sum of three unit segments. Find its half-perimeter in two ways.
+Add three lengths, then use the boundary.
+Each unit segment contributes $1$, so additivity gives $3$. The boundary has six sides of length $1$, and half of $6$ is again $3$.
 
 ## Gaussian projections and the integral over cuts | gaussian | Hình chiếu Gauss và tích phân theo lát cắt | Established
 
@@ -66,6 +100,30 @@ Take independent standard normal coordinates for $g$, each with mean zero and va
 $$\mathbb E|Z|=\frac{2}{\sqrt{2\pi}}\int_0^\infty z e^{-z^2/2}\,dz=\sqrt{2/\pi}.$$
 
 Consequently $\sqrt{\pi/2}\,\mathbb E W_g(I)$ equals distance for two sites. By the projected-edge proof in [support functions](#support) it equals half the perimeter in the plane. In higher dimensions this expectation still makes sense. The planar boundary argument uses a polygon and does not compute a polyhedron's surface area.
+
+### Follow the threshold through the example
+
+Return to the sites $0,2,5$ with the binary label on all three and the four-valued label on the last two. The labels that are cut change only when $t$ passes a site.
+
+| Threshold | Labels that cross | $r(t)$ | $\log_2 r(t)$ | Length |
+|---|---|---|---|---|
+| $t<0$ | none | $1$ | $0$ | no contribution |
+| $0<t<2$ | binary | $2$ | $1$ | $2$ |
+| $2<t<5$ | both | $8$ | $3$ | $3$ |
+| $t>5$ | none | $1$ | $0$ | no contribution |
+
+Reading the table by rows gives $1\cdot2+3\cdot3=11$. Reading it by labels gives $1\cdot5+2\cdot3=11$. The identity above says that these two orders of summation always agree.
+
+### Why a Gaussian vector and a random direction agree
+
+In the plane the density of $g$ is $\frac1{2\pi}e^{-\Vert g\Vert^2/2}$. It depends only on the length of $g$, so the direction $u=g/\Vert g\Vert$ is uniform and independent of the length. Since $W_g(I)=\Vert g\Vert\,W_u(I)$, the expectation factors:
+
+$$\mathbb E W_g(I)=\mathbb E\Vert g\Vert\cdot\mathbb E W_u(I),\qquad \mathbb E\Vert g\Vert=\int_0^\infty r^2e^{-r^2/2}\,dr=\sqrt{\pi/2}.$$
+
+Multiplying by $\sqrt{\pi/2}$ gives $\frac\pi2\mathbb E W_u(I)$, which is the normalized mean width of the previous lecture. The Gaussian version has one advantage. The same formula makes sense in every dimension, with no new constant.
+
+:::example A tetrahedron
+For the four vertices of a regular tetrahedron with unit edges, $\sqrt{\pi/2}\,\mathbb E W_g$ is about $1.825$. Half the perimeter of one face is $1.5$, so the fourth site raises the price. The surface area of the tetrahedron is $\sqrt3\approx1.732$, a different number.
 
 :::check
 A label of size $8$ projects onto an interval of length $4$. What is its contribution before Gaussian averaging?
@@ -99,6 +157,27 @@ A label contributes to $\log_2 r_j$ once per gap between its extremes. Summing o
 ### Return to the three sites
 
 Both cuts see $2\cdot4=8$ choices. The cost is $2\cdot3+3\cdot3=15$. Use two binary wires along the chain for the bit and one direct four-valued wire between the endpoints. The middle site never needs to see the second label.
+
+### Check the middle map on one bit
+
+Put binary wires $\sum_a e_a\otimes e_a$ between the first two sites and $\sum_b e_b\otimes e_b$ between the last two. The product of the wires is
+
+$$\sum_{a,b}e_a\otimes(e_a\otimes e_b)\otimes e_b.$$
+
+The bracket is the space held by the middle site. The map $e_a\otimes e_b\mapsto e_a$ for $a=b$, and zero otherwise, kills the two mixed terms. What remains is $e_0\otimes e_0\otimes e_0+e_1\otimes e_1\otimes e_1$, one bit shared by all three sites. The construction is exact, with no error of either kind.
+
+### Two layouts for the same bit
+
+| Layout for the shared bit at $0,2,5$ | Wires crossing the gaps | Cost |
+|---|---|---|
+| Chain $0$ to $2$ to $5$ | $1$ and $1$ | $5$ |
+| Star $0$ to $2$ and $0$ to $5$ | $2$ and $1$ | $7$ |
+
+The star sends two binary wires through the first gap, although the target has rank $2$ there. The difference of $2$ in the cost is the length of that gap times the one wasted bit. In general every gap has positive length, so a layout is optimal exactly when the sizes of the crossing wires multiply to the target rank at **every** gap.
+
+### What the line hides
+
+On a line one chain is best at all cuts at the same time. In the plane there is a family of cuts for every direction. For three sites at the vertices of a triangle, a chain through the vertices carries two bits across every line that separates the middle vertex from the other two. The target needs only one bit there. No layout of whole binary wires avoids this waste, which is why the [triangle construction](#triangle-rate) needs many copies and larger wires.
 
 :::check
 Move the middle site from $2$ to $4$. What is the new optimum?
@@ -137,6 +216,27 @@ Integrate over thresholds between the extreme projections of $S$. The constant l
 ### What changes with the number of copies?
 
 The layout may change with $n$. If $\epsilon\to0$, $b/q\to0$ and $q\ge1$, then $a\to1$. With $\log_2 m=o(n)$ the loss divided by $n$ tends to zero. For varying layouts within one sum the same proof bounds an integral of the largest crossing budget. That integral can exceed every individual cost, as in [the cut obstruction](#cuts). The general preprint claim needs another argument.
+
+### Put numbers into the bound
+
+Share one bit between the vertices of a unit equilateral triangle, so $w(Y)=\Delta(S)=3/2$. Suppose the sum has $m=n^2$ terms and the errors leave $a=1/2$. Dividing the theorem by $n$ gives a lower bound for the cost per copy:
+
+$$\frac Cn\ge\frac{3}{2}-\frac{3}{2}\cdot\frac{\log_2(2n^2)}n.$$
+
+| Copies $n$ | Lower bound for $C/n$ |
+|---|---|
+| $10$ | $0.353$ |
+| $100$ | $1.286$ |
+| $1000$ | $1.469$ |
+
+For ten copies the bound says little. For a thousand it is within about $2$ percent of $3/2$. A number of terms growing like a fixed power of $n$ costs nothing in the limit. A number of terms like $2^{n/10}$ would cost $\frac{3}{2}\cdot\frac1{10}$ per copy forever.
+
+### Where each hypothesis is used
+
+- **Same layout for every term.** On each cut all $m$ terms have rank at most the same $2^B$. Without this, the right side would contain the largest crossing budget among the terms.
+- **Both errors under control.** They enter only through $a$. The fixed-cut theorem gives rank at least $ar^n$ even though $Z$ is not equal to the target.
+- **Sites in the plane.** This is where the average width turns into the half-perimeter.
+- **Independent labels.** The logarithm of the rank of the target is then a sum over the labels that cross, which is what the integral over thresholds needs.
 
 :::check
 For a shared bit on a unit equilateral triangle take $n=10,m=4,a=1$. What lower bound follows?

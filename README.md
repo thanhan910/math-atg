@@ -18,7 +18,7 @@ For live editing run `npm start` and open http://127.0.0.1:4173. The server rere
 
 Without `node_modules`, the build falls back to a portable renderer (native MathML and simple SVG flowcharts) that handles most of the course.
 
-## The 18 stages and 115 lectures
+## The 18 stages and 121 lectures
 
 | Stage | Topic | What it builds |
 | --- | --- | --- |
@@ -33,12 +33,12 @@ Without `node_modules`, the build falls back to a portable renderer (native Math
 | 9 | Arithmetic geometry | Number fields, places and heights, then conics, varieties and elliptic curves |
 | 10 | Arithmetic tensor geometry | Two errors, fixed-cut rank, triangle constructions, spectral points, distances and an outline of the main proof |
 | 11 | Convex geometry | Projections, cut integrals, exact cost on a line and shared wire layouts |
-| 12 | Asymptotic spectrum | Semirings, Strassen duality and exact interpolation of W powers |
-| 13 | Entropy and quantum functionals | Reduced matrices, single-site weights, slice rank and subrank bounds |
-| 14 | Adeles and comparison | Weak approximation, tensor heights, rank loss at primes and local comparison gaps |
-| 15 | Algebraic independence | Polynomial relations, transcendence bases and the Jacobian test |
-| 16 | Periods and Hodge structures | Integrating along cycles, filtrations and rational tensors of type (1,1) |
-| 17 | Reading applications | Matrix multiplication, Schanuel, abc and the rank part of BSD |
+| 12 | Asymptotic spectrum | Semirings, Strassen duality, exact interpolation of W powers and the Shannon capacity of graphs |
+| 13 | Entropy and quantum functionals | Reduced matrices, single-site weights, slice rank, subrank bounds and cap sets |
+| 14 | Adeles and comparison | Weak approximation, tensor heights, small integer solutions, rank loss at primes and local comparison gaps |
+| 15 | Algebraic independence | Polynomial relations, transcendence bases, the Jacobian test and an explicit transcendental number |
+| 16 | Periods and Hodge structures | Integrating along cycles, filtrations, rational tensors of type (1,1) and maps of a torus |
+| 17 | Reading applications | Matrix multiplication, Schanuel, abc for integers and polynomials, and the rank part of BSD |
 | 18 | Research | Open questions and reading the manuscript |
 
 The first 10 stages form the core. Follow stages 11–13 for geometry and complexity or 14–16 for arithmetic and periods. Stage 17 separates worked deductions from the claims in four manuscripts, and stage 18 plans a reading of the preprint. Each lecture includes a check and a worked exercise.

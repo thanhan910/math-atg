@@ -176,21 +176,27 @@ const topicMap={
     [10,'X8','trace-bound','From the bound to number theory','Từ cận dưới đến lý thuyết số'],
     [11,'C1','support','Support functions, Gaussian cuts','Hàm tựa, lát cắt Gauss'],
     [12,'S1','semiring','Semirings, duality','Nửa vành, đối ngẫu'],
+    [12,'S2','capacity','Shannon capacity of graphs','Dung lượng Shannon của đồ thị'],
     [13,'E1','entropy','Entropy and reduced states','Entropy và trạng thái rút gọn'],
     [13,'E2','quantum','Quantum functionals','Phiếm hàm lượng tử'],
+    [13,'E3','slice-rank','Slice rank, cap sets','Hạng lát cắt, tập cap'],
     [14,'V1','adeles','Completions, adeles, heights','Đầy đủ hóa, ađen, độ cao'],
+    [14,'V3','siegel','Small integer solutions','Nghiệm nguyên nhỏ'],
     [14,'V2','adelic-gap','Local comparison','So sánh địa phương'],
     [15,'F1','alg-independence','Independence, transcendence degree','Độc lập, bậc siêu việt'],
+    [15,'F2','liouville','Explicit transcendental number','Số siêu việt cụ thể'],
     [16,'H1','periods','Periods and Hodge filtrations','Chu kỳ và lọc Hodge'],
+    [16,'H2','torus-maps','Maps of a torus','Ánh xạ của xuyến'],
     [17,'Z1','omega','Matrix multiplication exponent','Số mũ nhân ma trận'],
     [17,'Z2','schanuel','Schanuel','Schanuel'],
     [17,'Z3','abc','abc','abc'],
+    [17,'Z5','abc-polynomials','abc for polynomials','abc cho đa thức'],
     [17,'Z4','bsd','BSD','BSD'],
     [18,'Y1','open','Open questions, reading','Câu hỏi mở, đọc bản thảo'],
   ],
   // Stage overview: the tensor branch (2-5) and the arithmetic branch (6-9) meet in stage 10.
   stages:[[1,2],[2,3],[3,4],[4,5],[1,6],[6,7],[7,8],[8,9],[5,10],[9,10],[10,11],[10,12],[11,13],[12,13],[9,14],[7,15],[14,16],[15,16],[12,17],[16,17],[10,18],[17,18]],
-  edges:'LA1-LA2 LA2-LA3 LA3-D1 D1-D2 D2-D4 D4-D3 D1-T1 T1-T2 T1-R1 R0-R1 LA3-R1 R1-R2 T2-R2 R2-R3 T1-N1 R1-N1 N1-N2 LA3-NT1 NT1-NT2 NT2-A1 A1-A2 A2-A3 A2-A4 LA3-A4 NT2-NT3 A3-NT3 NT1-P1 P1-P2 NT2-P2 P2-P3 A4-P3 LA3-P3 A3-G4 P1-G4 D4-G4 A3-G1 G4-G1 G1-G2 NT3-G2 P2-G2 G1-G3 G2-G3 N1-X1 P1-X1 G4-X1 X1-X2 D2-X2 LA3-X2 P3-X2 X2-XC N2-XC XC-X3 R3-X5 T2-X5 X3-X5 X3-X4 R3-X4 X5-X6 X4-X6 X6-X7 XC-X7 X7-X8 G4-X8 X3-C1 X4-S1 R3-S1 D3-E1 E1-E2 S1-E2 C1-E2 G4-V1 V1-V2 X4-V2 A3-F1 V2-H1 F1-H1 S1-Z1 X5-Z1 F1-Z2 H1-Z2 X8-Z2 G4-Z3 G3-Z4 X7-Y1 X8-Y1'.split(' ').map(e=>e.split('-'))
+  edges:'LA1-LA2 LA2-LA3 LA3-D1 D1-D2 D2-D4 D4-D3 D1-T1 T1-T2 T1-R1 R0-R1 LA3-R1 R1-R2 T2-R2 R2-R3 T1-N1 R1-N1 N1-N2 LA3-NT1 NT1-NT2 NT2-A1 A1-A2 A2-A3 A2-A4 LA3-A4 NT2-NT3 A3-NT3 NT1-P1 P1-P2 NT2-P2 P2-P3 A4-P3 LA3-P3 A3-G4 P1-G4 D4-G4 A3-G1 G4-G1 G1-G2 NT3-G2 P2-G2 G1-G3 G2-G3 N1-X1 P1-X1 G4-X1 X1-X2 D2-X2 LA3-X2 P3-X2 X2-XC N2-XC XC-X3 R3-X5 T2-X5 X3-X5 X3-X4 R3-X4 X5-X6 X4-X6 X6-X7 XC-X7 X7-X8 G4-X8 X3-C1 X4-S1 R3-S1 D3-E1 E1-E2 S1-E2 C1-E2 G4-V1 V1-V2 X4-V2 A3-F1 V2-H1 F1-H1 S1-Z1 X5-Z1 F1-Z2 H1-Z2 X8-Z2 G4-Z3 G3-Z4 X7-Y1 X8-Y1 S1-S2 D2-S2 R3-E3 E1-E3 G4-V3 V3-F2 F1-F2 X8-F2 H1-H2 Z3-Z5 A3-Z5'.split(' ').map(e=>e.split('-'))
 }
 const topicLabel=n=>state.lang==='vi'?n[4]:n[3]
 const stageStarts=()=>[...new Set(course.map(l=>l.part))].map(part=>course.find(l=>l.part===part))
