@@ -138,14 +138,56 @@ test('the sum of three wires has the same cut ranks as one shared label',()=>{
   }
 })
 
-test('words with many small letters have the stated total size',()=>{
-  const choose=(n,k)=>k?choose(n,k-1)*(n-k+1)/k:1
-  for(const e of [0.05,0.3,1])for(const v of [0.2,0.5,0.9]){
-    const n=30
-    let total=0
-    for(let j=0;j<=n;j++) if(j>v*n) total+=choose(n,j)*e**j*(1+e)**(n-j)
-    assert.ok(total<=(2**-v*(1+3*e))**n)
+test('the small-error estimate counts L positions before splitting the other factors',()=>{
+  // Enumerate words directly. With three independent letter choices the
+  // original argument would overcount by 2^(n-j) at each fixed j.
+  const n=6, e=0.05, v=0.3
+  const bound=(2**-v*(1+3*e))**n
+  function sum(alphabet, length, cutoff) {
+    let total=0, count=0
+    function visit(i,j,weight) {
+      if(i===length) {
+        if(j>cutoff) { total+=weight; count++ }
+        return
+      }
+      for(const letter of alphabet) visit(i+1,j+(letter==='L'),weight*(letter==='L'?e:1+e))
+    }
+    visit(0,0,1)
+    return {total,count}
   }
+  assert.ok(sum('LB',n,v*n).total <= bound)
+  assert.ok(sum('LZG',n,v*n).total > bound)
+  const exactlyOne=alphabet=>sum(alphabet,3,0).count-sum(alphabet,3,1).count
+  assert.equal(exactlyOne('LB'),3)
+  assert.equal(exactlyOne('LZG'),12)
+  const lesson=course.get('proof-outline')
+  for(const {body} of [lesson,lesson.tr.vi]) {
+    assert.ok(body.includes('B=Z+G=Y-L'))
+    assert.ok(body.includes('LBB,BLB,BBL'))
+  }
+})
+
+test('67 is the first denominator meeting all three approximation conditions',()=>{
+  const solutions=[]
+  for(let d=1; d<=67; d++) {
+    if(d%2===0 || d%3===0) continue
+    for(let a=-d; a<=d; a++){
+      if(50*Math.abs(a)<d && (a-d)%4===0 && (a-2*d)%9===0) solutions.push([a,d])
+    }
+  }
+  assert.deepEqual(solutions,[[-1,67]])
+  const lesson=course.get('weak-approximation')
+  for(const {body} of [lesson,lesson.tr.vi]) assert.ok(body.includes('-1/67'))
+})
+
+test('BSD example checks membership and rules out torsion separately',()=>{
+  const a=-25,b=0,x=-4,y=6
+  assert.equal(y**2,x**3+a*x+b)
+  const D=-4*a**3-27*b**2
+  assert.equal(D,62500)
+  assert.ok(y!==0 && D%y!==0)
+  const lesson=course.get('bsd')
+  for(const {body} of [lesson,lesson.tr.vi]) assert.ok(body.includes('6\\nmid62500'))
 })
 
 test('the trace excludes the two targets and the multipliers behave as stated',()=>{

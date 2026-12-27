@@ -85,7 +85,12 @@ Sai số thực là $\frac1{26}<\frac1{10}$. Theo môđun $5$, mẫu $26$ bằng
 
 ### Cái giá nằm ở mẫu số
 
-Định lý không nói gì về độ lớn của tử và mẫu. Trong ví dụ đầu, sai số cho phép $\frac1{50}$ đã đòi hỏi mẫu $361$. Độ chính xác cao hơn tại nhiều chỗ hơn buộc các số phải lớn hơn. Một phần của chi phí này không thể tránh khỏi.
+Cách dựng trên dùng $361$ để mẫu số đồng dư với một theo môđun $36$. Các điều kiện ban đầu cho phép nhiều lựa chọn hơn. Thực ra mẫu số dương nhỏ nhất là $67$.
+
+:::proof Tìm mẫu số nhỏ nhất
+Viết $x=a/N$ dưới dạng tối giản. Hai điều kiện đồng dư buộc $N$ nguyên tố cùng nhau với $36$. Khử mẫu cho $a\equiv N\pmod4$ và $a\equiv2N\pmod9$. Ghép lại ta được $a\equiv-7N\pmod{36}$. Nhân với $5$ cho $N\equiv5a\pmod{36}$.
+
+Với $N\le67$, cận thực cho $0<|a|<N/50<2$. Nếu $a=1$ thì mẫu số đầu tiên thỏa đồng dư và lớn hơn $50$ là $77$. Nếu $a=-1$ thì mẫu số đó là $67$. Thật vậy, $-1/67$ có giá trị tuyệt đối nhỏ hơn $1/50$, đồng thời $-1-67=-68$ chia hết cho bốn và $-1-2\cdot67=-135$ chia hết cho chín.
 
 :::proof Cận dưới của chi phí
 Cho $x=\frac uN$ khác không, ở dạng tối giản, với $N$ nguyên tố cùng nhau với $M$ và $x\equiv0$ theo môđun $M$. Khi đó $M$ chia hết $u$, nên $|u|\ge M$. Nếu thêm $|x|<\epsilon$ thì $N>M/\epsilon$. Nhỏ đồng thời tại nhiều chỗ buộc mẫu số phải lớn tại một chỗ khác.

@@ -57,51 +57,118 @@ const symbols = {
   times:'×', cdot:'·', otimes:'⊗', oplus:'⊕', ne:'≠', neq:'≠', le:'≤', ge:'≥', lesssim:'≲',
   in:'∈', notin:'∉', equiv:'≡', to:'→', mapsto:'↦', Rightarrow:'⇒', infinity:'∞', infty:'∞',
   sum:'∑', prod:'∏', mid:'∣', pm:'±', ldots:'…', cdots:'⋯', approx:'≈', perp:'⊥',
-  subset:'⊂', cap:'∩', cup:'∪', Vert:'‖', lVert:'‖', rVert:'‖', prime:'′'
+  subset:'⊂', cap:'∩', cup:'∪', Vert:'‖', lVert:'‖', rVert:'‖', prime:'′',
+  dots:'…', langle:'⟨', rangle:'⟩', lvert:'|', rvert:'|', lfloor:'⌊', rfloor:'⌋',
+  nmid:'∤', subseteq:'⊆', supseteq:'⊇', setminus:'∖', ni:'∋', preceq:'≼', circ:'∘', partial:'∂', bigotimes:'⨂',
+  longmapsto:'⟼', Longrightarrow:'⟹', Longleftrightarrow:'⟺', leftrightarrow:'↔'
 }
-const greek = {theta:'θ',rho:'ρ',omega:'ω',Gamma:'Γ',Theta:'Θ',Omega:'Ω',Lambda:'Λ',Sigma:'Σ',tau:'τ',varphi:'φ',epsilon:'ε', delta:'δ', alpha:'α', beta:'β', Delta:'Δ', lambda:'λ', phi:'φ', sigma:'σ', pi:'π', eta:'η'}
+const greek = {theta:'θ',rho:'ρ',omega:'ω',Gamma:'Γ',Theta:'Θ',Omega:'Ω',Lambda:'Λ',Sigma:'Σ',tau:'τ',varphi:'φ',epsilon:'ε', delta:'δ', alpha:'α', beta:'β', Delta:'Δ', lambda:'λ', phi:'φ', sigma:'σ', pi:'π', eta:'η',gamma:'γ',xi:'ξ',varepsilon:'ε',mu:'μ',nu:'ν',iota:'ι'}
+// The offline reader only needs the TeX subset used by the course. Keep the
+// token stream shared across nested groups, including matrices inside alignments.
 function mathRow(tex) {
   let pos = 0
-  tex = tex.replace(/\\(mathbb|mathcal|mathrm)\s*([A-Za-z])(?![a-zA-Z])/g,'\\$1{$2}')
-  const tokens = tex.match(/\\begin\{[bp]matrix\}[\s\S]*?\\end\{[bp]matrix\}|\\(?:text|mathbb|mathcal|operatorname|mathrm)\{[^}]*\}|\\[a-zA-Z]+|\\.|[0-9]+(?:\.[0-9]+)?|[^\s]/gu) || []
-  function atom() {
-    const t = tokens[pos++]
-    if (!t) throw Error('Missing argument in ' + tex)
-    if (t === '{') return row(true)
-    if (t.startsWith('\\begin')) {
-      const square = t.startsWith('\\begin{b')
-      const rows = t.slice(t.indexOf('}')+1,t.lastIndexOf('\\end')).split('\\\\')
-      return '<mrow><mo>'+(square?'[':'(')+'</mo><mtable>'+rows.map(r => '<mtr>'+r.split('&').map(c =>
-        '<mtd>'+mathRow(c)+'</mtd>').join('')+'</mtr>').join('')+'</mtable><mo>'+(square?']':')')+'</mo></mrow>'
+  tex = tex.replace(/\\(mathbb|mathcal|mathfrak|mathrm)\s*([A-Za-z])(?![a-zA-Z])/g,'\\$1{$2}')
+  const tokens = tex.match(/\\(?:begin|end|text|mathbb|mathcal|mathfrak|operatorname|mathrm)\{[^}]*\}|\\[a-zA-Z]+|\\.|[0-9]+(?:\.[0-9]+)?|[^\s]/gu) || []
+  function table(env) {
+    const fences = {bmatrix:'[]',pmatrix:'()',cases:'{',aligned:'',array:''}
+    if (!Object.hasOwn(fences,env)) throw Error('Unsupported math environment')
+    let spec=''
+    if(env==='array') {
+      if(tokens[pos++]!=='{') throw Error('Missing column specification')
+      while(/^[clr|]$/.test(tokens[pos])) spec+=tokens[pos++]
+      if(tokens[pos++]!=='}') throw Error('Invalid array columns')
     }
-    if (t === '\\frac') return '<mfrac>'+atom()+atom()+'</mfrac>'
-    if (t === '\\sqrt') return '<msqrt>'+atom()+'</msqrt>'
+    const end='\\end{'+env+'}'
+    let rows=''
+    while(pos<tokens.length && tokens[pos]!==end) {
+      let cells='',col=0
+      do {
+        if(col) pos++ // column separator
+        if(spec[col]==='|') {
+          cells+='<mtd><mo>∣</mo></mtd>'
+          col++
+        }
+        const side=env==='aligned'?(col%2?'left':'right'):env==='cases'?'left':({l:'left',r:'right'}[spec[col]]||'center')
+        cells+='<mtd style="text-align:'+side+'">'+row(['&','\\\\',end])+'</mtd>'
+        col++
+      } while(tokens[pos]==='&')
+      rows+='<mtr>'+cells+'</mtr>'
+      if(tokens[pos]==='\\\\') pos++
+    }
+    if(tokens[pos++]!==end) throw Error('Unclosed math environment')
+    const [left,right]=fences[env]
+    const fence=c=>c?'<mo>'+c+'</mo>':''
+    return '<mrow>'+fence(left)+'<mtable>'+rows+'</mtable>'+fence(right)+'</mrow>'
+  }
+  function atom(argument=true) {
+    const t = tokens[pos++]
+    if (!t || t==='}') throw Error('Missing argument in ' + tex)
+    if (t === '{') {
+      const content=row(['}'])
+      if(tokens[pos++]!=='}') throw Error('Unclosed group')
+      return content
+    }
+    // An unbraced TeX argument takes one digit, even in \frac12 or x^23.
+    if (/^\d/.test(t)) {
+      if(argument && t.length>1) tokens[--pos]=t.slice(1)
+      return '<mn>'+(argument?t[0]:t)+'</mn>'
+    }
     if (t.startsWith('\\')) {
       const key = t.slice(1)
       const group = key.match(/^(\w+)\{(.*)\}$/)
       if (group) {
-        if(group[1]==='mathcal') return '<mi mathvariant="script">'+esc(group[2])+'</mi>'
-        const v = group[1] === 'mathbb' ? ({Q:'ℚ',Z:'ℤ',R:'ℝ',C:'ℂ',F:'𝔽',N:'ℕ',E:'𝔼',A:'𝔸'}[group[2]] || group[2]) : group[2]
+        const [,name,value]=group
+        if(name==='begin') return table(value)
+        if(name==='end') throw Error('Unexpected environment end')
+        if(name==='mathcal') return '<mi mathvariant="script">'+esc(value)+'</mi>'
+        if(name==='mathfrak') return '<mi mathvariant="fraktur">'+esc(value)+'</mi>'
+        const v = name === 'mathbb' ? ({Q:'ℚ',Z:'ℤ',R:'ℝ',C:'ℂ',F:'𝔽',N:'ℕ',E:'𝔼',A:'𝔸',P:'ℙ'}[value] || value) : value
         return '<mtext>'+esc(v)+'</mtext>'
       }
-      if (['bar','overline','widetilde'].includes(key))
-        return '<mover accent="true">'+atom()+'<mo>'+(key==='widetilde'?'~':'¯')+'</mo></mover>'
+      if (['frac','tfrac','dfrac'].includes(key)) return '<mfrac>'+atom()+atom()+'</mfrac>'
+      if (key==='binom') return '<mrow><mo>(</mo><mfrac linethickness="0">'+atom()+atom()+'</mfrac><mo>)</mo></mrow>'
+      if (key==='sqrt') {
+        if(tokens[pos]!=='[') return '<msqrt>'+atom()+'</msqrt>'
+        pos++
+        const index=row([']'])
+        if(tokens[pos++]!==']') throw Error('Missing root index')
+        return '<mroot>'+atom()+index+'</mroot>'
+      }
+      if (key==='pmod') return '<mrow><mo>(</mo><mtext>mod </mtext>'+atom()+'<mo>)</mo></mrow>'
+      if (key==='not') {
+        const negated={'\\equiv':'≢','\\le':'≰'}[tokens[pos++]]
+        if(!negated) throw Error('Unsupported negation')
+        return '<mo>'+negated+'</mo>'
+      }
+      if (key==='xrightarrow') return '<mover><mo stretchy="true">⟶</mo>'+atom()+'</mover>'
+      if (key==='phantom') return '<mphantom>'+atom()+'</mphantom>'
+      if (key==='underline'||key==='underbrace') {
+        const under='<munder>'+atom()+'<mo stretchy="true">'+(key==='underbrace'?'⏟':'_')+'</mo></munder>'
+        if(key==='underbrace' && tokens[pos]==='_') {
+          pos++
+          return '<munder>'+under+atom()+'</munder>'
+        }
+        return under
+      }
+      const accents={bar:'¯',overline:'¯',widetilde:'~',tilde:'~',hat:'^'}
+      if (Object.hasOwn(accents,key)) return '<mover accent="true">'+atom()+'<mo>'+accents[key]+'</mo></mover>'
       if (key==='qquad') return '<mspace width="2em"/>'
-      if (key in greek) return '<mi>'+greek[key]+'</mi>'
-      if (key in symbols) return '<mo>'+symbols[key]+'</mo>'
+      if (Object.hasOwn(greek,key)) return '<mi>'+greek[key]+'</mi>'
+      if (Object.hasOwn(symbols,key)) return '<mo>'+symbols[key]+'</mo>'
+      if (key==='!') return '<mspace width="-0.16em"/>'
       if (['quad',',',';',' '].includes(key)) return '<mspace width="'+(key==='quad'?'1em':'0.25em')+'"/>'
-      if (['left','right'].includes(key)) return ''
+      if (['left','right','big','bigl','bigr','Big','Bigl','Bigr'].includes(key)) return atom()
+      if (key==='bmod') return '<mo>mod</mo>'
       if (/^(log|lim|det|deg|dim|ker|sin|cos|max|min|inf|sup|gcd|mod|ln|exp)$/.test(key)) return '<mi mathvariant="normal">'+key+'</mi>'
       if (key.length === 1) return '<mo>'+esc(key)+'</mo>'
       throw Error('Unsupported command ' + t)
     }
-    if (/^\d/.test(t)) return '<mn>'+t+'</mn>'
     return /^[a-zA-Z]$/.test(t) ? '<mi>'+t+'</mi>' : '<mo>'+esc(t==='-'?'−':t)+'</mo>'
   }
-  function row(group) {
+  function row(stops=[]) {
     let out = ''
-    while (pos < tokens.length && tokens[pos] !== '}') {
-      const base = atom()
+    while (pos < tokens.length && !stops.includes(tokens[pos])) {
+      const base = atom(false)
       let lo, hi
       while (tokens[pos]==='_' || tokens[pos]==='^') {
         if (tokens[pos++]==='_') lo = atom()
@@ -110,12 +177,9 @@ function mathRow(tex) {
       out += lo && hi ? '<msubsup>'+base+lo+hi+'</msubsup>' :
         lo ? '<msub>'+base+lo+'</msub>' : hi ? '<msup>'+base+hi+'</msup>' : base
     }
-    if (group && tokens[pos++]!=='}') throw Error('Unclosed group')
     return '<mrow>'+out+'</mrow>'
   }
-  const result = row(false)
-  if (pos !== tokens.length) throw Error('Extra brace')
-  return result
+  return row()
 }
 function math(tex, display = false) {
   try {

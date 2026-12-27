@@ -737,18 +737,26 @@ Trước hết lấy một dây nối trên đường thẳng, tức $Y=I_d$ v�
 
 $$I_d=I_d\,I_d\cdots I_d.$$
 
-Thay $I_d=Z+G+L$ vào mỗi thừa số rồi khai triển. Kết quả là một tổng gồm $3^R$ từ viết bằng các chữ Z, G và L. Có thể bỏ đi hai loại từ.
+Nếu khai triển cả ba chữ cùng lúc thì có $3^R$ từ. Để ước lượng chuẩn, trước tiên viết $Y=L+B$ với $B=Z+G=Y-L$. Mỗi vị trí chỉ có **hai** lựa chọn. Lợi ích là $\Vert B\Vert_F\le(1+\epsilon)\Vert Y\Vert_F$ với $\epsilon=\Vert L\Vert_F/\Vert Y\Vert_F$, ngay cả khi chuẩn riêng của $Z$ và $G$ đều lớn.
 
-:::theorem Các từ có nhiều sai số
-Giả sử một từ có độ dài $n$ chứa $g$ chữ G và $l$ chữ L.
-1. Nếu $g>un$ với $u>\beta$, các phần tử của nó chia hết cho $2^{cn}$ với một $c>0$ cố định.
-2. Giả sử mỗi chữ L đóng góp một thừa số $\epsilon$ vào độ lớn của từ và mỗi chữ khác nhiều nhất $1+\epsilon$. Khi đó các từ có $l>vn$ có tổng độ lớn nhiều nhất $\bigl(2^{-v}(1+3\epsilon)\bigr)^n$, và đại lượng này tiến tới không theo hàm mũ khi $v>\alpha=\log_2(1+3\epsilon)$.
+:::example Ba thừa số
+Với đúng một chữ $L$, các từ sau khi nhóm là $LBB,BLB,BBL$. Nếu tách cả hai vị trí còn lại trong mỗi từ thì ta được $3\cdot2^2=12$ số hạng. Cận cho chuẩn của mỗi từ đã nhóm có thể tận dụng sự triệt tiêu giữa $Z$ và $G$.
 
-:::proof
-1. Mỗi chữ G đóng góp thừa số $2^q$. Các chữ Z và L có mẫu nhiều nhất $2^b$, vì $L=Y-Z-G$. Từ đó chia hết cho $2^{qg-b(n-g)}$, và số mũ lớn hơn $(uq-(1-u)b)n$. Đại lượng này dương đúng khi $u>b/(b+q)$.
-2. Tổng nhiều nhất là $\sum_{j>vn}\binom nj\epsilon^j(1+\epsilon)^{n-j}$. Với $j>vn$ ta có thể chèn thêm thừa số $2^{j-vn}\ge1$. Khi đó định lý nhị thức cho cận $2^{-vn}(2\epsilon+1+\epsilon)^n$.
+:::theorem Hai ước lượng liên tiếp
+Với $n$ thừa số, chọn $v>\alpha$ và $u>\beta$ sao cho $u+v<1$. Giả sử mỗi từ đã nhóm có $j$ chữ $L$ có độ lớn sau chuẩn hóa không quá $\epsilon^j(1+\epsilon)^{n-j}$. Tổng độ lớn của các từ bị loại do $j>vn$ không vượt quá $\bigl(2^{-v}(1+3\epsilon)\bigr)^n$. Sau khi tách các thừa số $B$ còn lại, mỗi từ chứa $g>un$ chữ $G$ có mọi phần tử chia hết cho $2^{qg-b(n-g)}$.
 
-Vậy số ô lát $n$ tạo ra độ chính xác, dù $\epsilon$ và $q$ được giữ cố định. Giả thiết trong phần thứ hai không đúng với mọi ma trận. Bản thảo làm cho nó đúng theo nghĩa trung bình bằng cách đổi nhãn các chỉ số bên trong với dấu và hoán vị ngẫu nhiên.
+:::proof Đếm sai số nhỏ trước
+Chọn $j$ vị trí cho chữ $L$ là xác định được toàn bộ từ đã nhóm. Với $j>vn$, nhân từng cận với $2^{j-vn}\ge1$ rồi lấy tổng trên mọi số lượng có thể. Theo định lý nhị thức, ta được
+$$\sum_{j>vn}\binom nj\epsilon^j(1+\epsilon)^{n-j}\le2^{-vn}(2\epsilon+1+\epsilon)^n.$$
+Biểu thức này giảm theo hàm mũ vì $v>\log_2(1+3\epsilon)$.
+
+:::proof Sau đó xét tính chia hết
+Chỉ trong các từ được giữ lại, thay mỗi $B$ bằng $Z+G$ rồi khai triển. Mỗi chữ $G$ đóng góp thừa số $2^q$. Mẫu số của cả $Z$ và $L=Y-Z-G$ đều là ước của $2^b$. Do đó từng tích và mọi tổng các tích có cùng số lượng từng chữ đều chia hết cho lũy thừa đã nêu. Số mũ thỏa mãn
+$$qg-b(n-g)>(uq-(1-u)b)n>0,$$
+vì $u>b/(b+q)$.
+
+:::claim Nguồn gốc của giả thiết về chuẩn
+Trong [Mục 8 của bản thảo](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2226-L2279), các dấu và hoán vị ngẫu nhiên cho ước lượng trên đối với căn bậc hai của trung bình bình phương chuẩn sau khi chia cho thừa số biên $2^{A/2}$, với $A$ là số bit đi vào. Bất đẳng thức tam giác cho cận tương ứng đối với tổng bị loại. Có ít nhất một cách chọn dấu và hoán vị sao cho chuẩn của tổng không vượt quá cận đó.
 
 Trong mặt phẳng, cùng ý tưởng đó dùng một hộp gồm $R\times R$ bản sao thu nhỏ, gọi là các ô lát (tile). Với một chỉ số được ba vị trí trở lên dùng chung, một chuỗi là không đủ. Bản thảo nối các ô lát kề nhau bằng các **phép kiểm tra chẵn lẻ** (parity check): tại mỗi điểm lưới, các ký hiệu cỡ $q_\nu$ đi tới đó phải có tổng bằng không modulo $q_\nu$. Nếu biết mọi ký hiệu trừ một, ký hiệu cuối cùng được xác định.
 
@@ -800,7 +808,7 @@ B --> N["Trường số<br/>Mục 16"]
 |---|---|
 | Cận hạng trên một lát cắt | Đã chứng minh: [loss](#loss), [lower](#lower), [compare](#compare), [onecut](#onecut) |
 | Quy tắc cho tổng, khoảng cách, cận trên cho ba vị trí | Đã chứng minh: [spectral](#spectral), [site-distance](#site-distance), [triangle-rate](#triangle-rate) |
-| Tính chia hết và độ lớn của các từ | Đã chứng minh ở trên, với giả thiết về độ lớn của L |
+| Tính chia hết và độ lớn của các từ | Đã chứng minh ở trên với giả thiết về chuẩn sau khi nhóm |
 | Không gian phẳng, giá của chỉ số chung trên đó, thông lượng qua biên, phép nén | Khẳng định của bản thảo, chưa được kiểm chứng ở đây |
 
 :::check
