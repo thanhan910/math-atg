@@ -54,12 +54,12 @@ const tr = s => (uiLang === 'vi' && uiText.vi[s]) || s
 const esc = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const symbols = {
   int:'∫', bigoplus:'⨁', cong:'≅', longrightarrow:'⟶', ell:'ℓ',
-  times:'×', cdot:'·', otimes:'⊗', oplus:'⊕', ne:'≠', neq:'≠', le:'≤', ge:'≥',
+  times:'×', cdot:'·', otimes:'⊗', oplus:'⊕', ne:'≠', neq:'≠', le:'≤', ge:'≥', lesssim:'≲',
   in:'∈', notin:'∉', equiv:'≡', to:'→', mapsto:'↦', Rightarrow:'⇒', infinity:'∞', infty:'∞',
   sum:'∑', prod:'∏', mid:'∣', pm:'±', ldots:'…', cdots:'⋯', approx:'≈', perp:'⊥',
   subset:'⊂', cap:'∩', cup:'∪', Vert:'‖', lVert:'‖', rVert:'‖', prime:'′'
 }
-const greek = {theta:'θ',rho:'ρ',omega:'ω',Gamma:'Γ',Lambda:'Λ',Sigma:'Σ',tau:'τ',varphi:'φ',epsilon:'ε', delta:'δ', alpha:'α', beta:'β', Delta:'Δ', lambda:'λ', phi:'φ', sigma:'σ', pi:'π', eta:'η'}
+const greek = {theta:'θ',rho:'ρ',omega:'ω',Gamma:'Γ',Theta:'Θ',Omega:'Ω',Lambda:'Λ',Sigma:'Σ',tau:'τ',varphi:'φ',epsilon:'ε', delta:'δ', alpha:'α', beta:'β', Delta:'Δ', lambda:'λ', phi:'φ', sigma:'σ', pi:'π', eta:'η'}
 function mathRow(tex) {
   let pos = 0
   tex = tex.replace(/\\(mathbb|mathcal|mathrm)\s*([A-Za-z])(?![a-zA-Z])/g,'\\$1{$2}')
@@ -91,7 +91,7 @@ function mathRow(tex) {
       if (key in symbols) return '<mo>'+symbols[key]+'</mo>'
       if (['quad',',',';',' '].includes(key)) return '<mspace width="'+(key==='quad'?'1em':'0.25em')+'"/>'
       if (['left','right'].includes(key)) return ''
-      if (/^(log|lim|det|dim|ker|sin|cos|max|min|inf|sup|gcd|mod|ln|exp)$/.test(key)) return '<mi mathvariant="normal">'+key+'</mi>'
+      if (/^(log|lim|det|deg|dim|ker|sin|cos|max|min|inf|sup|gcd|mod|ln|exp)$/.test(key)) return '<mi mathvariant="normal">'+key+'</mi>'
       if (key.length === 1) return '<mo>'+esc(key)+'</mo>'
       throw Error('Unsupported command ' + t)
     }

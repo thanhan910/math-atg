@@ -20,6 +20,28 @@ Addition and multiplication act componentwise. Outside the union of two finite e
 :::example The diagonal embedding
 The same rational $7/12$ at every place fails integrality only at $2,3$. The tuple whose component at each prime is $1/p$ fails everywhere finite. The tuple with real component one and all finite components zero is an adele, but no rational has these images.
 
+### Every finite adele is a rational plus an integral part
+
+:::theorem
+Let $x=(x_2,x_3,x_5,\ldots)$ be the finite components of a rational adele. There is a rational number $r$ with $x_p-r\in\mathbb Z_p$ for every prime $p$.
+
+:::proof
+Only finitely many components fail to be integral. For such a prime $p$ keep the digits of $x_p$ in front of the point. They form a fraction $r_p$ whose denominator is a power of $p$, and $x_p-r_p\in\mathbb Z_p$. Let $r$ be the sum of these fractions. At a fixed prime $p$ all other fractions $r_q$ are integral, because $p$ does not divide their denominators. Hence $x_p-r$ is integral at every $p$.
+
+:::example Two bad primes
+Take $x_2=\frac{1}{2}$, $x_3=\frac{1}{3}$ and $x_p=0$ at all other primes. Then $r=\frac{1}{2}+\frac{1}{3}=\frac{5}{6}$. At $2$ the difference is $\frac{1}{2}-\frac{5}{6}=-\frac{1}{3}$, which has an odd denominator. At $3$ it is $\frac{1}{3}-\frac{5}{6}=-\frac{1}{2}$, whose denominator is not divisible by $3$. At every other prime it is $-\frac{5}{6}$, which is integral there.
+
+### The picture of a lattice
+
+After subtracting $r$ we may still subtract an integer without spoiling integrality at any prime. Choose it so that the real component lands in the interval from $0$ to $1$. So every adele is a rational number plus an element of $[0,1)\times\prod_p\mathbb Z_p$, and this can be done in only one way.
+
+| | Discrete subgroup | Ambient group | Bounded set of representatives |
+|---|---|---|---|
+| Classical | $\mathbb Z$ | $\mathbb R$ | $[0,1)$ |
+| Adelic | $\mathbb Q$ | $\mathbb A_\mathbb Q$ | $[0,1)\times\prod_p\mathbb Z_p$ |
+
+The rationals sit in the adeles as the integers sit in the real line. This is the main reason for the definition. Statements about integers and real numbers become statements about rationals and adeles, with all primes treated on the same footing as the real place.
+
 :::check
 How many finite components of the diagonal adele $18/70$ are nonintegral?
 Reduce the fraction.
@@ -50,6 +72,25 @@ First suppose every target at a finite place lies in $\mathbb Z_p$. Take its res
 In general choose a positive integer $D$ making every $Da_p$ integral at its prime. Apply the first case to $Dt$ with tolerance $D\epsilon$ and finite targets $Da_p$ at precisions $k_p+v_p(D)$. Dividing the resulting rational by $D$ loses exactly those extra digits.
 
 The diagonal rationals are dense in any such finite product, yet discrete in the [adele ring](#adeles). An adelic neighborhood can require integrality at every other prime. Our free choice of denominator would then disappear. Compare [MIT 18.785, Problem 3](https://math.mit.edu/classes/18.785/2016fa/ProblemSet4.pdf#page=3).
+
+### Run the construction on another example
+
+Find a rational number within $\frac1{10}$ of $\frac{1}{2}$ on the real line that agrees with $2$ modulo $5$.
+
+1. The residue is $r=2$ and the modulus is $M=5$.
+2. The spacing condition is $\frac{M}{2N}<\frac1{10}$, so we need $N>25$. Take $j=5$ and $N=1+5\cdot5=26$.
+3. The candidates are $\frac{2+5m}{26}$. The one nearest to $\frac{1}{2}=\frac{13}{26}$ is $\frac{12}{26}=\frac6{13}$.
+
+The real error is $\frac1{26}<\frac1{10}$. Modulo $5$ the denominator $26$ is $1$ and the numerator $12$ is $2$, so the residue is right.
+
+### The price is paid in the denominator
+
+The theorem says nothing about the size of the numerator and the denominator. In the first example a tolerance of $\frac1{50}$ already required the denominator $361$. Higher precision at more places forces larger numbers. Part of this cost cannot be avoided.
+
+:::proof A lower bound for the cost
+Let $x=\frac uN$ be nonzero, in lowest terms, with $N$ prime to $M$ and $x\equiv0$ modulo $M$. Then $M$ divides $u$, so $|u|\ge M$. If also $|x|<\epsilon$, then $N>M/\epsilon$. Being small at several places at the same time forces a large denominator at some other place.
+
+This is the [product formula](#heights) in action. A nonzero rational number cannot be small everywhere. The [main bound](#lower) of arithmetic tensor geometry uses the same tension between divisibility and real size, with matrices in place of single numbers.
 
 :::check
 How many digits of precision do we request before dividing by $D=12$ if we need three digits at $2$ afterwards?
@@ -84,6 +125,31 @@ The real norm is $10$. At two, the maximum of $1/2,1/8$ is $1/2$. All other fini
 
 For a number field $K$ normalize absolute values to extend those of $\mathbb Q$. Weight each log by $n_v=[K_v:\mathbb Q_w]/[K:\mathbb Q]$, with $w$ the place below $v$. For $K=\mathbb Q(i)$ the unique complex place has weight $2/2=1$. At a split rational prime each of the two places has weight $1/2$.
 
+### A tensor with fractions
+
+Let $T$ be the diagonal $2$ by $2$ array with entries $\frac{1}{2},\frac{1}{3}$. The local sizes are as follows.
+
+| Place | Norm of $T$ |
+|---|---|
+| Real | $\sqrt{\frac{1}{4}+\frac{1}{9}}=\frac{\sqrt{13}}6$ |
+| $2$ | $\max(2,1)=2$ |
+| $3$ | $\max(1,3)=3$ |
+| Other primes | $1$ |
+
+Their product is $\sqrt{13}$, so $h(T)=\frac{1}{2}\ln13$. Clearing denominators gives the primitive array with entries $3,2$, whose length is $\sqrt{13}$ as well. The denominators that made the real norm small are repaid at $2$ and $3$.
+
+### Finitely many arrays below a bound
+
+:::theorem
+$h(T)\ge0$ for every nonzero rational array. For a fixed shape and a fixed number $B$ there are, up to scaling, only finitely many arrays with $h(T)\le B$.
+
+:::proof
+Scale $T$ to a primitive integer array. Every finite norm becomes $1$, so $h(T)=\ln F_\infty(T)$. A nonzero integer array has length at least $1$, hence the height is nonnegative. If $h(T)\le B$, then every entry is an integer of size at most $e^B$, which leaves finitely many choices.
+
+### Changing the basis
+
+Let $g$ be an integer matrix with determinant $\pm1$, acting at one site. Then $F_p(gT)=F_p(T)$ for every prime. The [strong triangle inequality](#absvalue) shows that $g$ cannot increase the maximum, and $g^{-1}$ is an integer matrix too, so it cannot decrease either. The real norm does change in general. The height therefore depends on the choice of real coordinates, but at each prime it sees only the lattice of integral arrays and not the basis chosen for it.
+
 :::check
 What is $\exp(h((9,12)))$?
 Remove the common factor.
@@ -94,6 +160,64 @@ The primitive vector is $(3,4)$ and its length is $5$.
 Prove $h(T\otimes U)=h(T)+h(U)$ for nonzero rational arrays.
 The entries are all products $t_i u_j$.
 The maximum absolute value factors at finite places because a maximizing pair exists. At infinity the sum of squares factors into two sums. Take logs and add.
+
+## Small integer solutions | siegel | Nghiệm nguyên nhỏ | Elementary proof
+
+A system of linear equations with more unknowns than equations has nonzero rational solutions. How large must an integer solution be? The answer uses the pigeonhole principle and gives a solution of controlled [height](#tensor-height).
+
+### One equation first
+
+Consider $17x-23y=0$. Every integer solution is a multiple of $(23,17)$, so the smallest one is about as large as the coefficients. Now add a third unknown and consider $17x-23y+5z=0$. The vector $(1,-1,-8)$ solves it, since $17+23-40=0$. The vector $(2,3,7)$ is even smaller, since $34-69+35=0$. With more unknowns there is more room, and smaller solutions appear.
+
+### The theorem
+
+:::theorem Siegel's lemma
+Let $A$ be an integer matrix with $M$ rows and $N>M$ columns, and let every entry have absolute value at most $a$, where $a\ge1$ is an integer. There is a nonzero integer vector $x$ with $Ax=0$ and
+$$\max_i|x_i|\le(Na)^{M/(N-M)}.$$
+
+:::proof
+Let $B$ be the largest integer that is at most the right side. Consider all vectors with entries from $0$ to $B$. There are $(B+1)^N$ of them.
+
+Look at one row. If the sum of its positive entries is $s$ and the sum of the absolute values of its negative entries is $t$, then the value of the row on such a vector lies between $-tB$ and $sB$. Since $s+t\le Na$, there are at most $NaB+1$ possible values. For the whole matrix there are at most $(NaB+1)^M$ possible values of $Ax$.
+
+By the choice of $B$ we have $(B+1)^{N-M}>(Na)^M$. Multiply by $(B+1)^M$ and use $Na(B+1)\ge NaB+1$:
+
+$$(B+1)^N>(Na)^M(B+1)^M\ge(NaB+1)^M.$$
+
+There are more vectors than values. Two different vectors therefore have the same image. Their difference is a nonzero integer solution, and its entries have absolute value at most $B$.
+
+### How the exponent behaves
+
+| Equations $M$ | Unknowns $N$ | Exponent | Bound for $a=10$ |
+|---|---|---|---|
+| $1$ | $2$ | $1$ | $20$ |
+| $1$ | $3$ | $1/2$ | $\sqrt{30}\approx5.5$ |
+| $1$ | $5$ | $1/4$ | $50^{1/4}\approx2.7$ |
+| $5$ | $6$ | $5$ | $60^5$ |
+
+What counts is the ratio of equations to free unknowns. With twice as many unknowns as equations the exponent is $1$, and the solution is no larger than about the size of the coefficients times $N$.
+
+### Why this belongs here
+
+- **Auxiliary polynomials.** Proofs of transcendence often need a nonzero integer polynomial that vanishes to high order at given points. The vanishing conditions are linear equations in the coefficients. Siegel's lemma gives a polynomial with small coefficients. An arithmetic lower bound, as in the [next stage](#liouville), then produces a contradiction.
+- **Pigeonhole is not constructive.** The proof shows that a small solution exists without finding it. Algorithms such as lattice reduction find reasonably small ones.
+- **Heights measure cost.** The theorem bounds the height of a solution by the height of the equations. In arithmetic tensor geometry, too, the question is how small the data of a decomposition can be.
+
+:::check
+One equation in three unknowns has coefficients of absolute value at most $12$. What is the largest absolute value of an entry that the lemma allows?
+Compute $(3\cdot12)^{1/2}$.
+The bound is $\sqrt{36}=6$.
+6
+
+:::exercise
+Find a nonzero integer solution of $3x+5y-7z=0$ and compare it with the bound.
+Try small values of $z$.
+The vector $(-1,2,1)$ works because $-3+10-7=0$. Here $N=3$, $M=1$ and $a=7$, so the bound is $\sqrt{21}\approx4.6$. The largest entry of our solution is $2$.
+
+:::exercise
+Why does the proof need $N>M$? Give a matrix with $N=M$ for which the conclusion fails.
+Count vectors against values.
+For $N=M$ there may be as many values as vectors, so no collision is forced. The identity matrix has only the zero solution.
 
 ## Counting kernels at increasing precision | kernel-counts | Đếm phần tử của hạt nhân khi tăng độ chính xác | Elementary proof
 
@@ -124,6 +248,43 @@ The integer row and column operations in Smith reduction remain invertible at ev
 | 4 | 4 | 4 |
 
 Modulo four the kernels have sizes $8,16$. At all precisions from three onward both log counts equal $v_2(16)=4$. A single late measurement misses the difference again. In the [comparison example](#adelic-gap), the same counts for a diagonal with exponents $0,m$ grow by one per step until precision $m$.
+
+### A matrix that is not diagonal
+
+Take
+$$M=\begin{bmatrix}2&4\\6&8\end{bmatrix},\qquad\det M=-8.$$
+
+The greatest common divisor of the entries is $2$, so the first Smith factor is $2$. The product of the two factors is $8$, so the second is $4$. The exponents at $2$ are $1,2$, and the theorem predicts $c_1=2$, $c_2=3$, $c_3=3$.
+
+A direct count agrees. Modulo $2$ the matrix is zero, so all $4$ vectors are solutions. Modulo $4$ the equations are $2x=0$ and $2x=0$, since $4y$ and $8y$ vanish and $6x=2x$. There are $2$ choices for $x$ and $4$ for $y$, which gives $8=2^3$.
+
+### Count with a computer
+
+For small moduli the definition can be run directly.
+
+```python
+from itertools import product
+from math import log2
+
+def c(M, k, p=2):
+    m = p**k
+    solutions = 0
+    for x in product(range(m), repeat=len(M)):
+        if all(sum(a*b for a, b in zip(row, x)) % m == 0 for row in M):
+            solutions += 1
+    return log2(solutions) / log2(p)
+
+M = [[2, 4], [6, 8]]
+print([c(M, k) for k in (1, 2, 3, 4)])  # [2.0, 3.0, 3.0, 3.0]
+```
+
+The last values stop growing at $v_2(\det M)=3$. This holds in general: once $k$ is at least the largest exponent, $c_k$ is the sum of all exponents, which is the valuation of the determinant.
+
+### Three measurements of the same matrix
+
+- The rank modulo $p$ counts the exponents equal to $0$. It is the number of rows minus $c_1$.
+- The valuation of the determinant is the total of all exponents.
+- The full list $c_1,c_2,\ldots$ determines every exponent, so it contains both of the others.
 
 :::check
 At $p=3$ how many solutions does $\operatorname{diag}(1,3,27)x=0$ have modulo $9$?
@@ -160,6 +321,25 @@ $$\sum_{p\in E}\ln p\le\ln|D|\le r\ln\frac{\Vert M\Vert_F}{\sqrt r}=r h(M)-\frac
 
 Indeed the selected square block has norm at most the full norm. Primitivity makes every finite coefficient norm one. For the displayed example the product of exceptional primes is $2$, while the upper bound after exponentiation is $137/2$. This is a coarse estimate for a chosen cut. It measures neither the depth of the loss nor the tensor rank.
 
+### Read the gcd as a depth
+
+The number $g$ knows more than the list of exceptional primes. In [Smith form](#modules) with factors $d_1,\ldots,d_r$, the greatest common divisor of the $r$ by $r$ minors is $g=d_1d_2\cdots d_r$. Row and column operations do not change it, and for the diagonal form it is the only nonzero minor of that size up to sign. So $v_p(g)$ is the sum of the exponents at $p$, the final value of the [kernel counts](#kernel-counts).
+
+| Matrix | $g$ | Exceptional primes | Rank modulo them |
+|---|---|---|---|
+| $\operatorname{diag}(1,6)$ | $6$ | $2,3$ | $1,1$ |
+| $\operatorname{diag}(1,8)$ | $8$ | $2$ | $1$ |
+| $\operatorname{diag}(2,4)$ | $8$ | $2$ | $0$ |
+
+The last two rows have the same $g$ and lose different amounts of rank. The rank modulo $p$ sees how many factors are divisible by $p$. The number $g$ sees how often $p$ divides them in total. The last matrix is not primitive. For a primitive array the first factor is always $1$.
+
+### Different cuts, different primes
+
+A tensor on three sites has several flattenings, and each has its own exceptional set. Take
+$$T=e_0\otimes e_0\otimes e_0+2\,e_1\otimes e_1\otimes e_0.$$
+
+Separating site $1$ gives a matrix of rank $2$ whose nonzero part is $\operatorname{diag}(1,2)$, so the rank drops at $2$. Separating site $3$ gives a single nonzero row with entries $1$ and $2$. Its rank is $1$ modulo every prime, since the entry $1$ never vanishes. A prime can be harmless for one cut and exceptional for another. A bound for a geometric cost has to add up the losses over all cuts.
+
 :::check
 Replace $6,10$ by $12,18$ in the example. What is the product of the distinct exceptional primes?
 Compute the gcd first.
@@ -191,6 +371,28 @@ gap
 ```
 
 For $p=2,\lambda=1$, the gap grows from $\ln(4/3)$ at $m=1$ toward $\ln2$. This calculation checks the behavior of the formula. Constructing the functionals simultaneously is the difficult assertion.
+
+### The gap in numbers
+
+Fix $p=2$ and $\lambda=1$ in the two-site formula.
+
+| $m$ | $T_m$ | $\Gamma_v$ |
+|---|---|---|
+| $0$ | $\operatorname{diag}(1,1)$ | $0$ |
+| $1$ | $\operatorname{diag}(1,2)$ | $0.288$ |
+| $2$ | $\operatorname{diag}(1,4)$ | $0.470$ |
+| $3$ | $\operatorname{diag}(1,8)$ | $0.575$ |
+| $4$ | $\operatorname{diag}(1,16)$ | $0.632$ |
+
+The rank modulo $2$ jumps from $2$ to $1$ at $m=1$ and then stays there. The gap moves gradually and approaches $\ln2\approx0.693$, the logarithm of the full loss of one of two directions. A larger $\lambda$ makes the approach faster.
+
+### Check the total against the height
+
+For $T_1=\operatorname{diag}(1,2)$ the array is primitive, so $h(T_1)=\ln\sqrt5\approx0.805$. With $\lambda=1$ the inequality allows a total gap of at most $0.805$ over all places. The places above $2$ have total weight $1$ and use $0.288$ of it. At the other primes both entries are units and the same formula gives $0$. This leaves at most $0.517$ for the infinite places. The numbers are consistent with the claim. One consistent example is not evidence for the general statement.
+
+### Why such an inequality would be useful
+
+Each $\Gamma_v$ is nonnegative, so the sum bounds every term. A tensor of small height cannot have a large gap at many places, and at most places the local value must be close to the common number $H(T)$. This turns information about a height, which is one global number, into control at individual primes. The bound of the [previous lecture](#rank-drop) does the same for one flattening. The preprint claims it for a geometric functional that involves all cuts at once.
 
 :::check
 Suppose $\lambda h(T)=6$. What is the largest total weight of places with $\Gamma_v\ge2$ allowed by this bound?

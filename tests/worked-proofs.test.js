@@ -156,3 +156,103 @@ test('the trace excludes the two targets and the multipliers behave as stated',(
   assert.ok(Math.abs(5/14*r-0.5)<0.006)
   assert.equal(Math.round(81/8),10)
 })
+
+// Independent calculations for the expanded advanced stages 11 to 17.
+const near=(a,b,tol=1e-3)=>assert.ok(Math.abs(a-b)<=tol,a+' is not close to '+b)
+const integrate=(f,a,b,n=20000)=>{const h=(b-a)/n;let s=0;for(let i=0;i<n;i++)s+=f(a+(i+0.5)*h);return s*h}
+const binomial=(n,k)=>k?binomial(n,k-1)*(n-k+1)/k:1
+
+test('support functions add and the tetrahedron has the quoted Gaussian width',()=>{
+  const project=pts=>Math.max(...pts.map(([x,y])=>(3*x+4*y)/5))
+  assert.equal(project([[0,0],[4,0],[1,3],[2,1]]),3)
+  const h=(pts,t)=>Math.max(...pts.map(([x,y])=>x*Math.cos(t)+y*Math.sin(t)))
+  const half=pts=>Math.PI/2*integrate(t=>h(pts,t)+h(pts,t+Math.PI),0,Math.PI,4000)/Math.PI
+  const K=[[0,0],[1,0],[0.5,Math.sqrt(3)/2]], minus=K.map(([x,y])=>[-x,-y])
+  near(half(K),1.5); near(half(K.flatMap(([a,b])=>minus.map(([c,d])=>[a+c,b+d]))),3)
+  // Four unit-distance vertices: differences of independent normals divided by the square root of two.
+  const density=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)
+  let F=0,range=0
+  for(let x=-9;x<9;x+=0.001){F+=density(x+0.0005)*0.001;range+=(1-F**4-(1-F)**4)*0.001}
+  near(range*Math.sqrt(Math.PI)/2,1.825)
+  for(const [n,v] of [[10,0.353],[100,1.286],[1000,1.469]]) near(1.5-1.5*Math.log2(2*n*n)/n,v)
+})
+
+test('interpolation weights, term counts and the pentagon code',()=>{
+  assert.deepEqual([0,1,2].map(k=>3-3*2**k+3**k),[1,0,0])
+  const wins=[1,2,3,4,5,6,7,8].filter(n=>(2*n+1)*2**n<3**n)
+  assert.equal(wins[0],7)
+  const near5=(a,b)=>[0,1,4].includes((a-b+5)%5)
+  const code=[0,1,2,3,4].map(i=>[i,2*i%5])
+  assert.equal(code.map(w=>w.join('')).join(),'00,12,24,31,43')
+  for(const x of code)for(const y of code) if(x!==y) assert.ok(!(near5(x[0],y[0])&&near5(x[1],y[1])))
+  const cos2=1/Math.sqrt(5), u=k=>[Math.sqrt(cos2),Math.sqrt(1-cos2)*Math.cos(2*Math.PI*k/5),Math.sqrt(1-cos2)*Math.sin(2*Math.PI*k/5)]
+  for(let j=0;j<5;j++)for(let k=0;k<5;k++) if(!near5(j,k)) near(u(j).reduce((s,x,i)=>s+x*u(k)[i],0),0,1e-12)
+  checkAnswer('capacity',code.length**2)
+})
+
+test('entropy bounds, slices of W and monomials for cap sets',()=>{
+  const H=p=>p===0||p===1?0:-p*Math.log2(p)-(1-p)*Math.log2(1-p)
+  for(let n=1;n<=30;n++)for(let k=0;k<=n;k++){
+    const count=binomial(n,k), top=2**(n*H(k/n))
+    assert.ok(count<=top*(1+1e-9)&&count>=top/(n+1)*(1-1e-9))
+  }
+  near(H((3+Math.sqrt(5))/6),0.550); near(2**H(1/3),1.890)
+  const light=n=>Array.from({length:Math.floor(n/3)+1},(_,k)=>Math.round(binomial(n,k))).reduce((a,b)=>a+b)
+  assert.deepEqual([3,6,9,12,15].map(n=>3*light(n)),[12,66,390,2382,14832])
+  const monomials=n=>{
+    let c=[1]
+    for(let i=0;i<n;i++){const d=Array(c.length+2).fill(0);c.forEach((x,j)=>{d[j]+=x;d[j+1]+=x;d[j+2]+=x});c=d}
+    return c.slice(0,Math.floor(2*n/3)+1).reduce((a,b)=>a+b)
+  }
+  assert.deepEqual([3,6,9].map(n=>3*monomials(n)),[30,504,9183])
+  for(let n=1;n<=20;n++) assert.ok(monomials(n)<=(1.96/0.6**(2/3))**n)
+  near(1.96/0.6**(2/3),2.7552,1e-4)
+  checkAnswer('capset',monomials(3))
+})
+
+test('local examples: rational approximation, kernels, gaps and small solutions',()=>{
+  assert.ok(26%5===1&&12%5===2&&Math.abs(12/26-0.5)<0.1)
+  const kernel=m=>{let s=0;for(let x=0;x<m;x++)for(let y=0;y<m;y++)if((2*x+4*y)%m===0&&(6*x+8*y)%m===0)s++;return Math.log2(s)}
+  assert.deepEqual([2,4,8,16].map(kernel),[2,3,3,3])
+  ;[0,0.288,0.470,0.575,0.632].forEach((v,m)=>near(Math.log(2)-Math.log(1+2**-m),v))
+  near(Math.log(5)/2-(Math.log(2)-Math.log(1.5)),0.517)
+  assert.equal(17-23*-1+5*-8,0); assert.equal(17*2-23*3+5*7,0); assert.equal(-3+10-7,0)
+  // Every equation in three unknowns with coefficients up to 4 has a solution within the bound.
+  for(let a=-4;a<=4;a++)for(let b=-4;b<=4;b++)for(let c=-4;c<=4;c++){
+    const top=Math.max(1,Math.abs(a),Math.abs(b),Math.abs(c)), B=Math.floor(Math.sqrt(3*top)+1e-9)
+    let found=false
+    for(let x=-B;x<=B;x++)for(let y=-B;y<=B;y++)for(let z=-B;z<=B;z++) if((x||y||z)&&a*x+b*y+c*z===0) found=true
+    assert.ok(found)
+  }
+  checkAnswer('siegel',Math.sqrt(36))
+})
+
+test('fractions keep their distance and the special periods are correct',()=>{
+  for(const [p,q,error,bound] of [[3,2,0.08579,0.08333],[7,5,0.01421,0.01333],[17,12,0.00245,0.00231],[41,29,0.00042,0.0004]]){
+    near(Math.abs(Math.SQRT2-p/q),error,1e-5); near(1/(3*q*q),bound,1e-5)
+    assert.ok(Math.abs(Math.SQRT2-p/q)>=1/(3*q*q))
+  }
+  const digits=Array.from({length:24},(_,i)=>[1,2,6,24].includes(i+1)?1:0).join('')
+  assert.ok(course.get('liouville').body.includes('0.'+digits+'\\ldots'))
+  // With x = 1/u^2 and u = sin(s) the period integral becomes smooth.
+  near(4*integrate(s=>1/Math.sqrt(1+Math.sin(s)**2),0,Math.PI/2),5.244)
+  // Multiplication by 2+i on the square torus: count residues of a+bi modulo 2+i.
+  let kernel=0
+  for(let a=0;a<5;a++)for(let b=0;b<5;b++) if((2*a-b)%5===0&&(a+2*b)%5===0) kernel++
+  checkAnswer('torus-maps',kernel)
+})
+
+test('operation counts, abc triples and point counts match the tables',()=>{
+  let additions=0
+  for(let k=1;k<=10;k++){additions=7*additions+18*4**(k-1);assert.equal(additions,6*7**k-6*4**k)}
+  const rad=n=>{let r=1;for(let p=2;p*p<=n;p++) if(n%p===0){r*=p;while(n%p===0)n/=p}return n>1?r*n:r}
+  for(const [a,b,c,r,q] of [[5,27,32,30,1.019],[1,48,49,42,1.041],[1,8,9,6,1.226],[1,80,81,30,1.292],[2,3**10*109,23**5,15042,1.63],[4,5,9,30,0.65]]){
+    assert.equal(a+b,c); assert.equal(rad(a)*rad(b)*rad(c),r); near(Math.log(c)/Math.log(r),q,5e-3)
+  }
+  for(let k=1;k<=4;k++) assert.equal((3n**(2n**BigInt(k))-1n)%(2n**BigInt(k+2)),0n)
+  const points=(A,p)=>{const s=Array(p).fill(0);for(let y=0;y<p;y++)s[y*y%p]++;let t=1;for(let x=0;x<p;x++)t+=s[(((x**3+A*x)%p)+p)%p];return t}
+  assert.deepEqual([3,5,7,11,13,17,29].map(p=>points(-1,p)),[4,8,8,12,8,16,40])
+  const product=(A,X)=>{let r=1;for(let p=2;p<=X;p++){let prime=true;for(let d=2;d*d<=p;d++)if(p%d===0){prime=false;break}if(prime)r*=points(A,p)/p}return r}
+  for(const [X,a,b] of [[10,3.66,2.74],[100,2.47,10.93],[1000,3.36,15.07]]){near(product(-1,X),a,5e-3);near(product(-25,X),b,6e-3)}
+  checkAnswer('abc-polynomials',4)
+})

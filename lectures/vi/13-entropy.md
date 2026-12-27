@@ -28,6 +28,29 @@ entropy
 
 Với các lựa chọn độc lập, xác suất đồng thời là $p_iq_j$. Tách logarit mỗi tích rồi cộng cho $H(p\otimes q)=H(p)+H(q)$. Do đó số lựa chọn hiệu dụng $2^{H(p)}$ có tính nhân.
 
+### Entropy đếm số từ
+
+Với người học khoa học máy tính, entropy có một ý nghĩa cụ thể. Nó là số bit trên mỗi ký hiệu cần để gọi tên một từ dài có tần suất chữ cho trước.
+
+:::theorem Các từ có $k$ bit một
+Gọi $N(n,k)$ là số từ nhị phân dài $n$ có đúng $k$ bit một, và đặt $H=H(k/n,1-k/n)$. Khi đó
+$$\frac{2^{nH}}{n+1}\le N(n,k)\le2^{nH}.$$
+
+:::proof
+Sinh các bit độc lập với xác suất $p=k/n$ cho bit một. Khi đó mọi từ có $k$ bit một có cùng xác suất $p^k(1-p)^{n-k}=2^{-nH}$. Tổng xác suất của các từ này không vượt quá $1$, đó là cận trên.
+
+Để có cận dưới, so sánh xác suất có $j$ và $j+1$ bit một. Tỉ số của chúng là $\frac{(n-j)p}{(j+1)(1-p)}$. Nó ít nhất bằng $1$ khi $j<k$ và không quá $1$ khi $j\ge k$. Vậy $k$ là số bit một có khả năng cao nhất trong $n+1$ trường hợp, và xác suất $N(n,k)2^{-nH}$ của nó ít nhất bằng $\frac1{n+1}$.
+
+Với $n=4$ và $k=2$, các cận là $16/5\le6\le16$. Thừa số $n+1$ ở đây có vẻ lớn. Logarit của nó chia cho $n$ tiến về không, nên trong giới hạn số bit trên mỗi ký hiệu đúng bằng $H$.
+
+### Hai lựa chọn phụ thuộc nhau
+
+Gọi $r_{ij}$ là các xác suất đồng thời của hai lựa chọn, với các xác suất riêng $p_i=\sum_jr_{ij}$ và $q_j=\sum_ir_{ij}$. Dùng $\ln x\le x-1$ một lần nữa, lần này với $x=p_iq_j/r_{ij}$ tại những chỗ $r_{ij}>0$. Nhân với $r_{ij}$ rồi cộng:
+
+$$\sum_{i,j}r_{ij}\ln\frac{p_iq_j}{r_{ij}}\le\sum_{i,j}p_iq_j-1=0.$$
+
+Vế trái bằng $(H(r)-H(p)-H(q))\ln2$. Do đó $H(r)\le H(p)+H(q)$, dấu bằng chỉ xảy ra khi hai lựa chọn độc lập. Biết một lựa chọn chỉ có thể làm giảm lượng thông tin còn lại trong lựa chọn kia.
+
 :::check
 Phân phối $(1/2,1/4,1/4)$ có bao nhiêu bit?
 Các lượng thông tin là $1,2,2$.
@@ -54,6 +77,24 @@ Vết bằng một vì các phần tử đường chéo trước khi chuẩn hó
 
 :::example Biên độ không đều
 Với $T=3e_0\otimes e_0+4e_1\otimes e_1$, ma trận trải phẳng có đường chéo $3,4$. Các xác suất là $9/25,16/25$. Entropy xấp xỉ $0.943$ bit. Nhân vectơ cơ sở thứ nhất tại một vị trí với $4/3$ cho hai xác suất bằng nhau và một bit trong khi hạng không đổi.
+
+### Một ma trận không chéo
+
+Lấy $M$ có các hàng $(1,1)$ và $(0,1)$. Khi đó $\Vert M\Vert_F^2=3$ và
+
+$$\rho=\frac{1}{3}\begin{bmatrix}2&1\\1&1\end{bmatrix}.$$
+
+Vết bằng $1$ và định thức bằng $\frac{2\cdot1-1\cdot1}9=\frac{1}{9}$. Các trị riêng là nghiệm của $x^2-x+\frac{1}{9}=0$, tức là $\frac{3\pm\sqrt5}6$, xấp xỉ $0.873$ và $0.127$. Entropy xấp xỉ $0.550$ bit. Hạng bằng $2$ chỉ cho biết entropy không quá $1$ bit. Entropy ghi lại hai hướng được dùng không đều đến mức nào.
+
+### Hai phía của một lát cắt cho cùng entropy, các vị trí khác nhau thì chưa chắc
+
+Hai ma trận $MM^*$ và $M^*M$ có cùng các trị riêng khác không, là bình phương các giá trị kỳ dị. Vì vậy entropy của một lát cắt không phụ thuộc vào việc ta tính trên hàng hay trên cột.
+
+Với ba vị trí có ba lát cắt khác nhau. Với $T=e_0\otimes(e_0\otimes e_0+e_1\otimes e_1)$, vị trí thứ nhất giữ một vectơ cố định và có entropy $0$. Hai vị trí kia đều có entropy $1$. Tensor trên nhiều vị trí có một danh sách entropy, mỗi vị trí một số, và bài sau sẽ kết hợp chúng bằng các trọng số.
+
+### Phép đổi cục bộ nào có ảnh hưởng
+
+Nhân bên trái $M$ với một ma trận unita $Q$, tức ma trận thỏa $Q^*Q=I$. Khi đó $\rho$ trở thành $Q\rho Q^*$, có cùng các trị riêng. Phép quay cơ sở tại một vị trí không đổi entropy nào. Phép co giãn thì có, như ví dụ với biên độ $3$ và $4$ cho thấy. Hạng không đổi dưới mọi phép đổi khả nghịch, còn entropy chỉ không đổi dưới các phép đổi unita.
 
 :::check
 Entropy tính bằng bit của ma trận đơn vị cỡ $8$ sau chuẩn hóa là bao nhiêu?
@@ -83,6 +124,30 @@ Các phiếm hàm này là [điểm phổ](#spectral) cho tensor phức với tr
 Với dây nhị phân nối $i,j$, chỉ hai vị trí đó có entropy khác không, mỗi giá trị nhiều nhất một bit theo hạng lát cắt. Dây ban đầu đạt đồng thời cả hai cực đại. Do đó $\log_2 F_\theta=\theta_i+\theta_j$. Nhân với một hệ số chung cho khoảng cách $d_{ij}=a_i+a_j$.
 
 Với bốn đỉnh theo thứ tự vòng quanh, các tổng khoảng cách ghép cặp phải bằng nhau. Trong hình vuông Euclid cạnh một, $d_{12}+d_{34}=2$ còn $d_{13}+d_{24}=2\sqrt2$. Vậy họ này không thể biểu diễn cách đặt điểm đó. Đây là động cơ cho bài toán tương thích trong [hình học tensor Euclid](https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026).
+
+### Trọng số ở góc cho hạng trải phẳng
+
+Đặt toàn bộ trọng số vào một vị trí, chẳng hạn $\theta_1=1$. Khi đó chỉ ma trận trải phẳng thứ nhất $M$ có vai trò. Nếu nó có hạng $r$, một phép đổi khả nghịch tại vị trí $1$ biến $M$ thành ma trận có $r$ hàng trực chuẩn và các hàng còn lại bằng không. Khi ấy $\rho_1$ có $r$ trị riêng bằng $1/r$, entropy của nó là $\log_2r$, và không phép đổi nào cho kết quả lớn hơn. Vậy
+
+$$F_{(1,0,0)}(T)=\operatorname{rank}M.$$
+
+Các phiếm hàm lượng tử lấp đầy khoảng giữa ba hạng trải phẳng. Các góc là sơ cấp. Các trọng số bên trong cho những phép thử mới.
+
+### Trọng số bên trong nhìn thấy gì ở $W$
+
+Với $W=e_{100}+e_{010}+e_{001}$, ma trận trải phẳng thứ nhất có hai hàng trực giao. Hàng của $e_0$ có bình phương độ dài $2$ và hàng của $e_1$ có bình phương độ dài $1$. Do đó $\rho_1$ có các phần tử đường chéo $\frac{2}{3},\frac{1}{3}$, và hai vị trí kia cũng vậy theo tính đối xứng. Với mọi trọng số $\theta$, điều này cho
+
+$$F_\theta(W)\ge2^{H(1/3,2/3)}\approx1.890.$$
+
+Với các trọng số bằng nhau, bài báo đã trích dẫn ở trên cho biết giá trị đúng bằng con số này. Với tensor đường chéo $D_2$, cùng phiếm hàm cho $2$. Vậy các trọng số bằng nhau phân biệt được hai tensor có cùng các hạng trải phẳng.
+
+### Những tam giác nào khớp
+
+Với ba vị trí, hệ phương trình $d_{ij}=a_i+a_j$ luôn có nghiệm
+
+$$a_1=\frac{d_{12}+d_{13}-d_{23}}2,$$
+
+và tương tự cho hai số còn lại. Bất đẳng thức tam giác làm cho cả ba số không âm. Với các cạnh $3,4,5$, chúng là $1,2,3$. Một bit chung cho cả ba vị trí khi đó nhận $1+2+3=6$, đúng nửa chu vi. Vậy một phiếm hàm lượng tử duy nhất tái tạo được hình học của mọi tam giác. Với bốn vị trí có sáu khoảng cách và chỉ bốn tham số, và hình vuông cho thấy chúng có thể mâu thuẫn.
 
 :::check
 Với ba trọng số bằng nhau, logarit giá trị của một dây nhị phân trước khi đổi tỉ lệ là bao nhiêu?
@@ -117,6 +182,20 @@ Ta chọn được phiếm hàm $f$ có ít nhất $d-a$ tọa độ khác khôn
 [Co tensor](#contraction) tại vị trí đầu với $f$. Tensor đường chéo trở thành ma trận có các phần tử $f(e_i)$ trên đường chéo, nên hạng ít nhất bằng $d-a$. Nhóm đầu biến mất và mỗi lát còn lại cho ma trận hạng nhiều nhất một. Vậy $d-a\le b+c$, điều phải chứng minh.
 
 Suy ra $Q(T)\le\operatorname{sr}(T)\le R(T)$. Bất đẳng thức đầu dùng tính đơn điệu và bổ đề. Bất đẳng thức sau đúng vì mỗi tensor đơn là một lát. Xem [lập luận đường chéo của Tao](https://terrytao.wordpress.com/2016/05/18/a-symmetric-formulation-of-the-croot-lev-pach-ellenberg-gijswijt-capset-bound/).
+
+### Hạng lát cắt so với một phép trải phẳng
+
+Trải phẳng $T$ với vị trí thứ nhất làm hàng, và giả sử hạng bằng $r$. Một [phân tích theo hạng](#factor) viết $T$ thành tổng của $r$ tích, mỗi tích gồm một vectơ tại vị trí $1$ và một ma trận trên hai vị trí còn lại. Đó là các lát dạng thứ nhất. Do đó hạng lát cắt không vượt quá từng hạng trong ba hạng trải phẳng:
+
+$$Q(T)\le\operatorname{sr}(T)\le\min(R_1,R_2,R_3),$$
+
+trong đó $R_i$ là hạng của ma trận trải phẳng tách riêng vị trí $i$. Vì vậy cận cho hạng dưới bằng số lát không bao giờ kém cận từ phép trải phẳng. Nó có thể tốt hơn hẳn khi các mảnh được gán cho những vị trí khác nhau, như sẽ xảy ra với nhiều bản sao của $W$ ở bài sau.
+
+### Chọn phiếm hàm trong một trường hợp nhỏ
+
+Lấy $d=3$ trên trường hai phần tử, và giả sử một lát dạng thứ nhất dùng vectơ $(1,1,0)$. Phiếm hàm $f=(f_1,f_2,f_3)$ triệt tiêu nó khi $f_1+f_2=0$. Một cơ sở rút gọn của các phiếm hàm này là $(1,1,0)$ và $(0,0,1)$. Tổng $(1,1,1)$ của chúng có ba tọa độ khác không, trong khi chứng minh bảo đảm ít nhất $d-a=2$.
+
+Việc cộng các hàng đã rút gọn là quan trọng. Trên trường nhỏ, một tổ hợp ngẫu nhiên có thể triệt tiêu, chẳng hạn $(1,1,0)+(1,1,0)=(0,0,0)$. Ở dạng rút gọn, mỗi cột trụ chỉ chứa một số $1$, nên không gì bị triệt tiêu tại đó.
 
 :::check
 Một phân rã của $D_{11}$ dùng ba lát dạng đầu và hai lát dạng thứ hai. Cần ít nhất bao nhiêu lát dạng thứ ba?
@@ -154,6 +233,34 @@ $$Q(W^{\otimes n})\le3N_n\le3\cdot2^{nH},\qquad\widetilde Q(W)\le2^H=\frac{3}{2^
 
 Thật vậy, có ba cách chọn vị trí và [bổ đề đường chéo](#slice-rank) chặn hạng dưới bởi số lát. Lấy căn bậc $n$ và dùng $3^{1/n}\to1$. Bất đẳng thức nghiêm vì đồng xu lệch. Lập luận này cho cận trên. Muốn chứng minh đẳng thức cần một cách trích đường chéo đạt cùng tốc độ.
 
+### Cách gán với ba bản sao
+
+Với $n=3$, giới hạn là $n/3=1$. Dưới đây là ba trong số $27$ hệ số khác không.
+
+| $x$ | $y$ | $z$ | Số bit một của $x,y,z$ | Vị trí được gán |
+|---|---|---|---|---|
+| $100$ | $010$ | $001$ | $1,1,1$ | thứ nhất |
+| $110$ | $001$ | $000$ | $2,1,0$ | thứ hai |
+| $110$ | $000$ | $001$ | $2,0,1$ | thứ hai |
+
+Hai hàng cuối có các xâu khác nhau tại vị trí thứ hai nên thuộc hai lát khác nhau. Mọi hệ số có $y=001$ và được gán cho vị trí thứ hai nằm chung một lát, bất kể $x$ và $z$ của chúng là gì.
+
+### Khi nào phép đếm thắng lát cắt?
+
+| Số bản sao $n$ | Số lát $3N_n$ | Trải phẳng một vị trí $2^n$ |
+|---|---|---|
+| $3$ | $12$ | $8$ |
+| $6$ | $66$ | $64$ |
+| $9$ | $390$ | $512$ |
+| $12$ | $2382$ | $4096$ |
+| $15$ | $14832$ | $32768$ |
+
+Thừa số $3$ che mất lợi ích khi $n$ nhỏ. Từ chín bản sao trở đi, cách đếm lát cho cận tốt hơn. Tỉ số của hai cột giảm ít nhất nhanh như $3\cdot(1.890/2)^n$.
+
+### Điều này nói gì về $W$
+
+Trong giới hạn, $W$ giống một đường chéo cỡ $2$ khi nhìn từ trên và cỡ không quá $1.890$ khi nhìn từ dưới. Một tensor đường chéo có hạng tiệm cận bằng hạng dưới tiệm cận. Vậy $W$ không tương đương với đường chéo nào, kể cả khi cho phép nhiều bản sao và mất mát nhỏ. Giá trị $1.890$ được biết là chính xác. Phép trích còn thiếu là của Strassen, và bài báo trích dẫn trong mục [phiếm hàm lượng tử](#quantum) đặt nó vào lý thuyết tổng quát.
+
 :::check
 Với $n=6$, có bao nhiêu xâu có trọng số không quá hai?
 Chọn không, một hoặc hai vị trí.
@@ -164,3 +271,66 @@ Có $1+6+15=22$ xâu. Ở kích thước này cận $66$ vẫn lớn hơn cận 
 Với chín bản sao, chứng minh phép đếm chính xác đã cho cận tốt hơn mọi phép trải phẳng theo một vị trí.
 Đếm tập con có nhiều nhất ba vị trí.
 Ta có $N_9=1+9+36+84=130$. Vì thế $Q(W^{\otimes9})\le390<512=2^9$. Ba vị trí có thể dùng ba họ lát khác nhau.
+
+## Tập cap: hạng lát cắt giải một bài toán đếm | capset | Cap sets: slice rank solves a counting problem | Elementary proof
+
+Hạng lát cắt có một ứng dụng nổi tiếng bên ngoài lý thuyết tensor. Nó trả lời một câu hỏi về tập các vectơ có ba giá trị phần tử, vốn để ngỏ suốt nhiều thập kỷ. Chứng minh chỉ dùng [bổ đề đường chéo](#slice-rank) và một phép đếm đơn thức.
+
+### Câu hỏi
+
+:::definition Tập cap
+Gọi $\mathbb F_3^n$ là tập các vectơ dài $n$ có phần tử $0,1,2$ với phép cộng theo môđun $3$. **Tập cap** là một tập con $A$ mà trong đó $x+y+z=0$ với $x,y,z\in A$ chỉ xảy ra khi $x=y=z$.
+
+Với ba vectơ khác nhau, $x+y+z=0$ có nghĩa là tại mỗi vị trí, ba phần tử hoặc bằng nhau cả, hoặc khác nhau từng đôi. Người chơi bài biết quy tắc này từ trò SET, ứng với $n=4$.
+
+Mọi vectơ có phần tử $0$ và $1$ tạo thành một tập cap. Tại mỗi vị trí, tổng ba phần tử như thế bằng $0$ theo môđun $3$ chỉ khi là $0+0+0$ hoặc $1+1+1$. Ta được tập cap cỡ $2^n$, trong khi toàn không gian có $3^n$ vectơ. Cỡ lớn nhất tăng như $3^n$, sai khác các thừa số chậm hơn, hay với một cơ số nhỏ hơn?
+
+### Biến tập thành tensor đường chéo
+
+Với $x,y,z\in A$, định nghĩa mảng trên $\mathbb F_3$
+
+$$T(x,y,z)=\prod_{i=1}^n\left(1-(x_i+y_i+z_i)^2\right).$$
+
+Phần tử khác không của $\mathbb F_3$ có bình phương bằng $1$. Vậy một thừa số bằng $1$ nếu $x_i+y_i+z_i=0$ và bằng $0$ trong trường hợp còn lại. Tích bằng $1$ đúng khi $x+y+z=0$. Trên một tập cap, điều này nghĩa là $x=y=z$. Do đó $T$ là tensor đường chéo cỡ $|A|$, và hạng lát cắt của nó bằng $|A|$.
+
+### Đếm số lát
+
+Khai triển tích thành các đơn thức. Mỗi thừa số có bậc $2$, nên mỗi đơn thức có bậc toàn phần không quá $2n$ theo $3n$ biến. Số mũ của từng biến là $0,1,2$. Trong mỗi đơn thức, ít nhất một trong ba nhóm $x,y,z$ có bậc không quá $2n/3$.
+
+:::theorem Croot, Lev, Pach, Ellenberg, Gijswijt
+Gọi $M_n$ là số đơn thức theo $n$ biến có số mũ $0,1,2$ và bậc toàn phần không quá $2n/3$. Mọi tập cap thỏa $|A|\le3M_n$, và $3M_n\le3\cdot2.756^n$.
+
+:::proof
+Gán mỗi đơn thức cho nhóm đầu tiên có bậc không quá $2n/3$. Gom các đơn thức được gán cho $x$ và có cùng phần $m(x)$. Tổng của chúng bằng $m(x)$ nhân với một hàm của $y$ và $z$, tức là một lát. Mỗi nhóm có không quá $M_n$ lát, nên hạng lát cắt của $T$ không quá $3M_n$. Bổ đề đường chéo cho $|A|\le3M_n$.
+
+Để chặn $M_n$, lấy một số $0<t\le1$. Đơn thức có bậc $k\le2n/3$ thỏa $t^{k-2n/3}\ge1$. Cộng $t^k$ trên mọi đơn thức có số mũ $0,1,2$ được $(1+t+t^2)^n$. Do đó
+
+$$M_n\le\left(\frac{1+t+t^2}{t^{2/3}}\right)^n.$$
+
+Với $t=\frac{3}{5}$, cơ số là $1.96/0.6^{2/3}\approx2.7552$.
+
+### So sánh các con số
+
+| Số chiều $n$ | Chỉ dùng $0,1$ | Cận $3M_n$ | Mọi vectơ $3^n$ |
+|---|---|---|---|
+| $3$ | $8$ | $30$ | $27$ |
+| $6$ | $64$ | $504$ | $729$ |
+| $9$ | $512$ | $9183$ | $19683$ |
+
+Giống như với [các bản sao của $W$](#w-entropy), phương pháp cần kích thước đủ lớn mới thắng cận hiển nhiên. Cơ số tốt nhất nằm giữa $2$ và $2.756$. Chứng minh xuất hiện năm 2016 trong một [bài báo ngắn của Ellenberg và Gijswijt](https://arxiv.org/abs/1605.09223), dựa trên ý tưởng của Croot, Lev và Pach. Cách phát biểu bằng hạng lát cắt là của Tao.
+
+:::check
+Có bao nhiêu đơn thức theo $3$ biến với số mũ không quá $2$ và bậc toàn phần không quá $2$?
+Đếm riêng bậc không, bậc một và bậc hai.
+Có $1$ đơn thức bậc không, $3$ đơn thức bậc một, và $3+3=6$ đơn thức bậc hai. Tổng cộng là $10$.
+10
+
+:::exercise
+Chứng minh dùng tính đường chéo của $T$ trên $A$ ở đâu, và điều gì xảy ra với một tập chứa nghiệm của $x+y+z=0$ gồm các vectơ khác nhau?
+Cận trên của hạng lát cắt đúng với mọi tập. Hãy xem cận dưới.
+Cận trên $3M_n$ đúng với mọi $A$. Cận dưới dùng bổ đề đường chéo. Khi có thêm một nghiệm, mảng có phần tử khác không nằm ngoài đường chéo, nên bổ đề không còn áp dụng và hạng lát cắt có thể nhỏ hơn $|A|$.
+
+:::exercise
+Hai chứng minh trong chặng này dùng đồng xu lệch và tham số $t$. Chứng minh rằng $t=\frac{1}{2}$ trong $(1+t)^n/t^{n/3}$ cho đúng cận entropy $2^{nH(1/3,2/3)}$ của các xâu nhị phân ít bit một.
+Tính cơ số rồi so sánh với $3/2^{2/3}$.
+Cơ số là $\frac{3}{2}\cdot2^{1/3}=3\cdot2^{-2/3}$, cùng một con số. Trọng số $t^k$ chia cho tổng $(1+t)^n$ chính là xác suất của một từ khi tung đồng xu có tỉ lệ $t$ trên $1$.
