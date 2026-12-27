@@ -85,7 +85,12 @@ The real error is $\frac1{26}<\frac1{10}$. Modulo $5$ the denominator $26$ is $1
 
 ### The price is paid in the denominator
 
-The theorem says nothing about the size of the numerator and the denominator. In the first example a tolerance of $\frac1{50}$ already required the denominator $361$. Higher precision at more places forces larger numbers. Part of this cost cannot be avoided.
+The construction used $361$ to keep the denominator congruent to one modulo $36$. The original conditions allow more choices. In fact the smallest possible positive denominator is $67$.
+
+:::proof Finding the minimum
+Write $x=a/N$ in lowest terms. The two congruences force $N$ to be coprime to $36$. Clearing the denominator gives $a\equiv N\pmod4$ and $a\equiv2N\pmod9$. Together they say $a\equiv-7N\pmod{36}$. Multiplying by $5$ gives $N\equiv5a\pmod{36}$.
+
+For $N\le67$, the real bound gives $0<|a|<N/50<2$. If $a=1$ the first allowed denominator above $50$ is $77$. If $a=-1$ it is $67$. Indeed $-1/67$ has absolute value below $1/50$, and $-1-67=-68$ is divisible by four while $-1-2\cdot67=-135$ is divisible by nine.
 
 :::proof A lower bound for the cost
 Let $x=\frac uN$ be nonzero, in lowest terms, with $N$ prime to $M$ and $x\equiv0$ modulo $M$. Then $M$ divides $u$, so $|u|\ge M$. If also $|x|<\epsilon$, then $N>M/\epsilon$. Being small at several places at the same time forces a large denominator at some other place.

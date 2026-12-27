@@ -737,18 +737,26 @@ First take one wire on a line, so $Y=I_d$ with its ends at positions $0$ and $1$
 
 $$I_d=I_d\,I_d\cdots I_d.$$
 
-Substitute $I_d=Z+G+L$ into every factor and expand. The result is a sum of $3^R$ words in the letters Z, G and L. Two kinds of words can be discarded.
+There are $3^R$ words if we expand all three letters at once. For the norm estimate, first write $Y=L+B$ with $B=Z+G=Y-L$. This gives just **two** choices per position. The advantage is that $\Vert B\Vert_F\le(1+\epsilon)\Vert Y\Vert_F$ for $\epsilon=\Vert L\Vert_F/\Vert Y\Vert_F$, even when the separate norms of $Z$ and $G$ are large.
 
-:::theorem Words with many errors
-Suppose a word of length $n$ has $g$ letters G and $l$ letters L.
-1. If $g>un$ with $u>\beta$, its entries are divisible by $2^{cn}$ for a fixed $c>0$.
-2. Suppose each letter L contributes a factor $\epsilon$ to the size of a word and every other letter at most $1+\epsilon$. Then the words with $l>vn$ have total size at most $\bigl(2^{-v}(1+3\epsilon)\bigr)^n$, which tends to zero exponentially when $v>\alpha=\log_2(1+3\epsilon)$.
+:::example Three factors
+With exactly one $L$, the grouped words are $LBB,BLB,BBL$. Splitting both remaining positions in each word would give $3\cdot2^2=12$ terms. A bound on the norm of each grouped word can exploit cancellation between $Z$ and $G$.
 
-:::proof
-1. A letter G contributes the factor $2^q$. The letters Z and L have denominator at most $2^b$, because $L=Y-Z-G$. The word is divisible by $2^{qg-b(n-g)}$, and the exponent exceeds $(uq-(1-u)b)n$. This is positive exactly for $u>b/(b+q)$.
-2. The total is at most $\sum_{j>vn}\binom nj\epsilon^j(1+\epsilon)^{n-j}$. For $j>vn$ we may insert the factor $2^{j-vn}\ge1$. The binomial theorem then gives at most $2^{-vn}(2\epsilon+1+\epsilon)^n$.
+:::theorem Two successive estimates
+For $n$ factors choose $v>\alpha$ and $u>\beta$ with $u+v<1$. Suppose each grouped word with $j$ letters $L$ has normalized size at most $\epsilon^j(1+\epsilon)^{n-j}$. The sum of the sizes discarded for $j>vn$ is at most $\bigl(2^{-v}(1+3\epsilon)\bigr)^n$. After splitting the remaining $B$ factors, any word containing $g>un$ letters $G$ has entries divisible by $2^{qg-b(n-g)}$.
 
-So the number of tiles $n$ creates precision, although $\epsilon$ and $q$ stay fixed. The assumption in the second part does not hold for every matrix. The preprint arranges it on average by relabelling the internal indices with random signs and permutations.
+:::proof Count the small errors first
+Choosing the $j$ positions of $L$ determines the whole grouped word. For $j>vn$ multiply each bound by $2^{j-vn}\ge1$, then sum over all possible counts. The binomial theorem gives
+$$\sum_{j>vn}\binom nj\epsilon^j(1+\epsilon)^{n-j}\le2^{-vn}(2\epsilon+1+\epsilon)^n.$$
+This decays exponentially since $v>\log_2(1+3\epsilon)$.
+
+:::proof Now test divisibility
+Only in the retained words replace each $B$ by $Z+G$ and expand. Every $G$ supplies a factor $2^q$. The denominators of both $Z$ and $L=Y-Z-G$ divide $2^b$. Thus each product, and every sum of such products with the same counts, is divisible by the stated power. Its exponent satisfies
+$$qg-b(n-g)>(uq-(1-u)b)n>0,$$
+because $u>b/(b+q)$.
+
+:::claim Where the norm hypothesis comes from
+In [Section 8 of the manuscript](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2226-L2279), random signs and permutations give the grouped estimate in root mean square after dividing by the boundary factor $2^{A/2}$, where $A$ counts incoming bits. The triangle inequality then bounds the discarded sum in root mean square. One choice of signs and permutations attains at most that bound for the sum.
 
 In the plane the same idea uses a box of $R\times R$ scaled copies, called tiles. For a label with three or more readers a chain is not enough. The preprint connects neighbouring tiles through **parity checks**: at each lattice point the symbols of size $q_\nu$ that arrive there must sum to zero modulo $q_\nu$. If all but one are known, the last is determined.
 
@@ -800,7 +808,7 @@ B --> N["Number fields<br/>Section 16"]
 |---|---|
 | Rank bound on one cut | Proved: [loss](#loss), [lower](#lower), [compare](#compare), [onecut](#onecut) |
 | Sum rule, distances, three-site upper bound | Proved: [spectral](#spectral), [site-distance](#site-distance), [triangle-rate](#triangle-rate) |
-| Divisibility and size of words | Proved above, assuming the size rule for L |
+| Divisibility and size of words | Proved above under the grouped norm estimate |
 | Flats, flat diagonal law, boundary flux, compression | Preprint claims, not verified here |
 
 :::check

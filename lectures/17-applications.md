@@ -281,7 +281,12 @@ If a curve has many rational points, they should also produce more points modulo
 | $100$ | $2.47$ | $10.93$ |
 | $1000$ | $3.36$ | $15.07$ |
 
-The first curve has rank $0$. Its only rational points are the three with $y=0$ and the point at infinity. The second has rank $1$, with the point $(-4,6)$ of infinite order, since $-64+100=36$. The first product moves around a bounded value and the second tends to grow. The original conjecture says that the product behaves like a constant times $(\ln X)^r$ for primes up to $X$.
+The first curve has rank $0$. Its only rational points are the three with $y=0$ and the point at infinity. For the second curve, $-64+100=36$ shows that $P=(-4,6)$ lies on the curve. How do we know its order?
+
+:::proof Infinite order
+For $y^2=x^3+ax+b$ use the [Nagell–Lutz criterion](#mordell) with $D=-4a^3-27b^2$. Here $a=-25$, $b=0$, so $D=62500$. A rational torsion point with nonzero second coordinate must have $y\mid D$. But $6\nmid62500$. Thus $P$ has infinite order and the rank is at least one.
+
+The matching upper bound needs a separate argument. [Silverberg's example, p. 22](https://cacr.uwaterloo.ca/conferences/2001/ecc/silverberg.pdf#page=22) reports that a descent gives $P$ and the points of order two as generators. This gives rank $1$. In the table the first product fluctuates while the second increases. The original conjecture predicts growth like a constant times $(\ln X)^r$ for primes up to $X$.
 
 ```python
 def points(A, p):                      # y^2 = x^3 + A x modulo p

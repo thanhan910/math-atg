@@ -281,7 +281,12 @@ Nếu một đường cong có nhiều điểm hữu tỉ, chúng cũng nên t�
 | $100$ | $2.47$ | $10.93$ |
 | $1000$ | $3.36$ | $15.07$ |
 
-Đường cong thứ nhất có hạng $0$. Các điểm hữu tỉ duy nhất của nó là ba điểm có $y=0$ và điểm vô cùng. Đường cong thứ hai có hạng $1$, với điểm $(-4,6)$ có cấp vô hạn, vì $-64+100=36$. Tích thứ nhất dao động quanh một giá trị bị chặn còn tích thứ hai có xu hướng tăng. Giả thuyết ban đầu nói rằng tích này giống như một hằng số nhân với $(\ln X)^r$ khi lấy các số nguyên tố đến $X$.
+Đường cong thứ nhất có hạng $0$. Các điểm hữu tỉ duy nhất của nó là ba điểm có $y=0$ và điểm vô cùng. Với đường cong thứ hai, đẳng thức $-64+100=36$ cho thấy $P=(-4,6)$ nằm trên đường cong. Làm sao biết cấp của điểm này?
+
+:::proof Cấp vô hạn
+Với $y^2=x^3+ax+b$, áp dụng [tiêu chuẩn Nagell–Lutz](#mordell) với $D=-4a^3-27b^2$. Ở đây $a=-25$, $b=0$ nên $D=62500$. Điểm xoắn hữu tỉ có tung độ khác không phải thỏa $y\mid D$. Nhưng $6\nmid62500$. Vậy $P$ có cấp vô hạn và hạng ít nhất bằng một.
+
+Cận trên tương ứng cần một lập luận riêng. [Ví dụ của Silverberg, trang 22](https://cacr.uwaterloo.ca/conferences/2001/ecc/silverberg.pdf#page=22) cho biết phương pháp hạ bậc cho một hệ sinh gồm $P$ và các điểm cấp hai. Do đó hạng bằng $1$. Trong bảng, tích thứ nhất dao động còn tích thứ hai tăng. Giả thuyết ban đầu dự đoán tích tăng như một hằng số nhân với $(\ln X)^r$ khi xét các số nguyên tố đến $X$.
 
 ```python
 def points(A, p):                      # y^2 = x^3 + A x modulo p

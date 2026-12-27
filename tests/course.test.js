@@ -12,7 +12,7 @@ function renderer(withLibs) {
   if (withLibs) for (const lib of ['katex/dist/katex.min.js','markdown-it/dist/markdown-it.min.js'])
     vm.runInContext(readFileSync(root+'node_modules/'+lib,'utf8'), context)
   return vm.runInContext(read('src/render.js')+'\n'+read('src/labs.js')+
-    '\n;({render, math, flow, prose, twoOrder, weight, labs, mountLab, egcd, inverseMod, padicDigits, henselLifts, lowRank, picture, wireOutputs, projectedTriangle, rectangleWidth, binaryEntropy, localGap})', context)
+    '\n;({render, titleHTML, math, flow, prose, twoOrder, weight, labs, mountLab, egcd, inverseMod, padicDigits, henselLifts, lowRank, picture, wireOutputs, projectedTriangle, rectangleWidth, binaryEntropy, localGap})', context)
 }
 const api = renderer(enhanced)
 const portable = renderer(false)
@@ -221,7 +221,6 @@ test('advanced lectures keep matching formulas, links and lab order',()=>{
   })
   for(const l of course.filter(l=>parseInt(l.part)>=11&&parseInt(l.part)<=17)){
     assert.deepEqual(extract(l.body),extract(l.tr.vi.body),l.id)
-    for(const body of [l.body,l.tr.vi.body])assert.doesNotMatch(portable.render(body),/class="unsupported"/,l.id)
   }
 })
 
@@ -238,5 +237,34 @@ test('advanced experiments have the expected normalization and limits',()=>{
   for(const p of [2,3,5,7])for(let m=1;m<12;m++){
     assert.ok(localGap(p,m,1)<localGap(p,m+1,1))
     assert.ok(localGap(p,m,1)<Math.LN2)
+  }
+})
+
+test('portable math covers titles and complete lessons in both languages',()=>{
+  for(const l of course) for(const {title,body} of [l,l.tr.vi]){
+    const html=portable.titleHTML(title)+portable.render(body)
+    const unsupported=html.match(/<code class="unsupported">([^<]*)/)
+    assert.ok(!unsupported,l.id+' unsupported formula: '+unsupported?.[1])
+    assert.doesNotMatch(html,/NaN|undefined/,l.id)
+  }
+})
+
+test('portable math respects single-token arguments and nested structures',()=>{
+  const m=portable.math
+  assert.match(m('\\tfrac12+123'),/<mfrac><mn>1<\/mn><mn>2<\/mn><\/mfrac><mo>\+<\/mo><mn>123<\/mn>/)
+  assert.match(m('\\sqrt[3]2'),/<mroot><mn>2<\/mn><mrow><mn>3<\/mn><\/mrow><\/mroot>/)
+  assert.match(m('x\\not\\equiv0\\pmod{p^2}'),/≢.*mod .*<msup><mi>p<\/mi><mn>2/)
+  assert.match(m('6\\nmid62500'),/∤.*<mn>62500/)
+  assert.match(m('\\binom42'),/<mfrac linethickness="0"><mn>4<\/mn><mn>2/)
+  const nested=m('\\begin{aligned}A&=\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}\\\\B&=0\\end{aligned}')
+  assert.equal(nested.match(/<mtable>/g).length,2)
+  assert.equal(nested.match(/<mtr>/g).length,4)
+  assert.equal(nested.match(/<mtd\b/g).length,8)
+  assert.match(m('\\begin{cases}1&x>0\\\\0&x=0\\end{cases}'),/<mo>\{<\/mo><mtable>/)
+  assert.match(m('\\begin{array}{cc|c}1&0&2\\end{array}'),/<mo>∣<\/mo>/)
+  for(const bad of ['\\frac1','\\sqrt[3','\\begin{cases}1','\\begin{bmatrix}1\\end{array}','\\unknown{<b>}']){
+    const html=m(bad)
+    assert.match(html,/class="unsupported"/)
+    assert.doesNotMatch(html,/<b>/)
   }
 })
